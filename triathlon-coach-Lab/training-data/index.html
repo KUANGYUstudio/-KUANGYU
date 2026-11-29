@@ -1193,6 +1193,29 @@ const data = {
     note:"學習路線不代表所有學生都要先完成五階段才可訓練。實際課表仍須依訓練經驗、健康狀況、賽事目標、可用時間與恢復能力調整。"
   },
 
+  trainingframework:{
+    title:"訓練強度刺激與週期進展框架",en:"RPE · Training Volume · Intensity · Progression",tag:"週期課表設計參考",
+    desc:"整合 Comprehensive RPE Scale、週期規劃表與三鐵訓練量參考模型，協助教練把訓練階段、強度、刺激時間、頻率、恢復與漸進方式連結成可操作的課表決策。這是新增教學單元，不取代或刪除既有內容。",
+    heads:["資料","用途","使用方式"],rows:[["Comprehensive RPE Scale","定義主觀努力程度與訓練感受","搭配呼吸、談話能力、心率、配速或功率，確認實際強度是否符合課程目的。"],["週期規劃表","決定階段目標、每週頻率與運動項目時間配置","以 Macrocycle、Mesocycle、Microcycle 與 Daily Workout 層級逐步落實。"],["Triathlon 週期參考表","參考訓練量、頻率、強度與恢復的漸進模型","作為思考參考，不直接套用其時數或負荷百分比。"]],
+    example:"例如週期表安排自行車耐力訓練 3.5 小時、跑步 3 小時，Training Zone 2–3。實際課表仍需決定是否全程低強度、是否安排 IM Race Pace、是否進行 Brick，以及各強度的累積時間。週期表決定方向，強度規則決定當堂課的刺激細節。",
+    coach:"使用順序：①確認賽事目標與目前能力；②定義本 Mesocycle 的能力目標；③決定每週時間、頻率與運動項目配置；④定義單堂課強度、工作時間、重複次數與恢復；⑤觀察完成品質、RPE、心率、配速／功率及恢復；⑥決定下週增加、維持、調整或減量。",
+    note:"RPE、生理百分比、心率區間、功率或配速區間並非所有運動項目或選手都可一對一換算。原圖數值是參考尺度，不是通用生理公式。進展需依個人訓練史、測試品質、課程目的、恢復與實際反應決定。",
+    frameworkContent:`
+      <section class="section magnitude"><h4>一｜Comprehensive RPE Scale｜完整翻譯</h4><p class="magnitude-caption">改編自 Champions Everywhere。RPE是主觀努力程度，應搭配呼吸、談話能力及適用的生理數據判讀。</p>
+      ${makeTable(["RPE","英文描述","中文強度感受","呼吸","談話能力"],[["0","Very very easy","極極輕鬆","放鬆","正常交談"],["1","Very easy","非常輕鬆","正常","正常交談"],["2","Easy","輕鬆","正常","正常交談"],["3","Moderate","中等","舒適","輕鬆交談"],["4","Somewhat hard","稍有難度","呼吸開始明顯","談話有些困難"],["5","Hard","偏硬","深而穩定","談話困難"],["6","Between hard and really hard","硬至很硬","深且稍急促","很難交談"],["7","Really hard","很硬","深且快速","非常難交談"],["8","Strong","強烈","非常深且快速","極度困難"],["9","Really really hard","非常非常硬","非常深且快速","無法交談"],["10","Just like my hardest race!","極限強度","極度喘促","無法交談"]])}</section>
+      <section class="section magnitude"><h4>原圖生理參考數值（保留原始數字）</h4>
+      ${makeTable(["RPE","% VO₂max","% Threshold Speed","% HRR","訓練描述","競賽強度參考"],[["0","0–35%","—","—","休息","—"],["1","35%","&lt;95%","&lt;60%","恢復與初期有氧建立","—"],["2","45%","&lt;95%","&lt;60%","恢復與初期有氧建立","—"],["3","84%","&lt;95%","60%","可長時間維持的配速區","超長距離"],["4","88%","95%","70%","次閾值／高有氧訓練","馬拉松至半馬"],["5","89%","101%","75%","閾值配速（約1小時競賽配速）","15K／10英里"],["6","92%","104%","80%","初階無氧訓練","10K"],["7","96%","109%","85%","無氧訓練","5K"],["8","100%","113%","90%","VO₂max訓練","3K"],["9","108%","119%","95%","中距離、糖解性無氧配速","—"],["10","118%","133%","100%","極短距離高強度","1英里及更快"]])}
+      <p class="magnitude-caption">注意：原圖百分比是參考值，不是所有運動者通用的精準換算公式。不同運動項目、測試方法、個人閾值及資料設定會影響數值；VO₂max百分比與HRR不應簡單以RPE對號入座。</p></section>
+      <section class="section magnitude"><h4>RPE的訓練用途</h4>${makeTable(["RPE範圍","定位","主要用途","課表意義"],[["1–2","Recovery／Very Easy","恢復、低壓力活動","呼吸自然、可正常聊天"],["2–3","Aerobic Endurance","有氧基礎、耐力與持續能力","大量低強度累積"],["3–4","Steady／Moderate","持續輸出與耐力","穩定、可控，不需咬牙"],["4–5","Tempo／Threshold附近","較高強度持續能力","規劃工作時間與恢復"],["6–8","高強度／VO₂max相關","高強度有氧、速度與耐受","選擇性安排，重視品質與恢復"],["9–10","極限努力／短時間","短距離、特定速度或競賽","非一般耐力課常態"]])}<p class="magnitude-caption">Full Ironman訓練通常以大量低至中低強度累積為核心，並在適當階段導入有目的的中高強度。</p></section>
+      <section class="section magnitude"><h4>二｜三張資料的分工</h4>${makeTable(["工具","主要回答","規劃層級","用途"],[["RPE尺度","刺激有多強？","Daily Workout","定義感受與呼吸，交叉確認HR／Pace／Power"],["週期規劃表","何時培養什麼能力？","Macro／Meso／Micro","安排階段目標、頻率、運動項目與時間"],["Triathlon參考模型","訓練量如何累積及恢復？","Macro／Meso","參考負荷漸進概念，依選手修正"]])}</section>
+      <section class="section magnitude"><h4>三｜週期規劃的四個層級</h4>${makeTable(["層級","決定事項","主要問題"],[["Macrocycle｜宏週期","整個賽季能力發展方向","比賽前需要培養哪些能力？各階段如何銜接？"],["Mesocycle｜中週期","數週能力與訓練主題","主要刺激是什麼？如何累積？"],["Microcycle｜微週期","每週安排","如何配置頻率、時間、強度及恢復？"],["Daily Workout｜單堂課","刺激細節","多硬、多久、幾組、恢復多久？"]])}</section>
+      <section class="section magnitude"><h4>四｜強度的階段性導入</h4>${makeTable(["階段","主要方向","刺激","考量"],[["早期／基礎","建立頻率、耐力、習慣與時間","低強度為主，少量可控Steady／技巧","先穩定時間與頻率"],["基礎進階","增加持續能力與耐力容量","低強度為主，逐步導入Steady、Tempo","避免強度與長時間同時大幅增加"],["Specific Preparation","轉向比賽需求","IM Race Pace、適量Tempo／Threshold、Brick與長時間特定刺激","重視長時間穩定輸出與補給"],["Peak／Specific","驗證比賽能力與特定耐力","競賽強度、特定Brick、有限品質刺激","重點是刺激品質"],["Taper","減少疲勞、保留能力","降低總量、保留少量短強度／比賽感","避免新大刺激及追趕量"]])}<p class="magnitude-caption">這是階段方向，不代表固定週數或每人必須照同一順序；依背景、比賽需求與反應調整。</p></section>
+      <section class="section magnitude"><h4>五｜強度刺激拆解成變數</h4>${makeTable(["變數","定義","漸進／調整"],[["Intensity｜強度","速度、功率、HR或主觀努力","選擇符合訓練目的的強度"],["Duration｜時間","單段或整堂訓練時間","逐步延長工作段或總時間"],["Repetition｜次數","工作段組數／次數","增加重複，維持品質"],["Recovery｜恢復","組間／課間恢復","依目的調整，勿只縮短休息"],["Total stimulus｜總刺激","指定強度累積工作時間或負荷","觀察累積量、品質及恢復"],["Frequency｜頻率","每週刺激次數","適應良好時再逐步調整"],["Specificity／Brick","轉換後特定運動情境","逐步延長時間或特定強度，練補給"]])}<p class="magnitude-caption">例如Threshold 3×5、3×10或2×20分鐘，強度類型相似但累積時間、疲勞及完成難度不同。</p></section>
+      <section class="section magnitude"><h4>六｜漸進原則：不必每週所有變數一起增加</h4>${makeTable(["變數","可能進展","觀察"],[["總訓練時間","逐步增加週時數","完成率、疲勞、睡眠、RPE與各項分布"],["單次時間","延長長騎、長跑或游泳耐力課","後段輸出、心率漂移、補給與技術"],["強度累積時間","增加Tempo／Threshold／比賽強度工作時間","工作段穩定度及RPE"],["間歇次數","增加工作段","後段品質與恢復"],["單段時間","延長工作段","輸出穩定度與恢復需求"],["頻率","增加週內次數","恢復與課程間干擾"],["Brick","增加轉換後時間或特定強度","起始感受、Pace／HR／RPE及補給"]])}<p class="magnitude-caption">進展也可能是同強度延長時間、穩定輸出、降低疲勞或長課後維持品質，不一定提高速度或功率。</p></section>
+      <section class="section magnitude"><h4>七｜每週課表決策流程</h4>${makeTable(["步驟","教練決策"],[["1｜確認目標與階段","距離目標賽事多久？目前屬基礎、特定準備、峰值或減量？"],["2｜本週能力目標","耐力容量、穩定輸出、閾值、高強度、特定耐力或恢復？"],["3｜配置時間與頻率","游泳、自行車、跑步、肌力與休息如何安排？"],["4｜定義每堂刺激","指定RPE／Pace／Power／HR、工作時間、組數、恢復與累積時間"],["5｜監控品質","完成時間、TSS、RPE、HR、Pace／Power、技術、補給及恢復"],["6｜調整下一週","依完成品質及恢復，增加、維持、調整或減量，不機械式追求TSS"]])}</section>
+      <section class="section magnitude"><h4>八｜判讀提醒</h4><ul style="padding-left:22px;line-height:1.9"><li>TSS上升速度高於時數，可能代表每單位時間負荷增加；回看強度、密度與課表內容，並非過量判定標準。</li><li>不同運動項目的IF、TSS、Zone與閾值設定不宜直接互比，先確認算法與設定。</li><li>長課、強度課及恢復要互相配合，不是所有變數每週同步增加。</li><li>使用RPE、HR、Pace／Power、睡眠、HRV、主觀疲勞及完成品質交叉判讀。</li><li>此框架是規劃思路，不是固定處方；依選手實際反應調整。</li></ul></section>
+    `
+  },
 };
 
 function makeTable(headers, rows) {
@@ -1414,6 +1437,8 @@ function render(key) {
     </section>
   ` : "";
 
+  const frameworkSection = d.frameworkContent ? `<section class="section magnitude" style="margin-top:18px">${d.frameworkContent}</section>` : "";
+
   const sourceList = (d.sources || []).map(source =>
     `<li><a href="${source[1]}" target="_blank" rel="noopener noreferrer">${source[0]}</a></li>`
   ).join("");
@@ -1456,6 +1481,7 @@ function render(key) {
 
     ${extraTable}
     ${tssAnalysis}
+    ${frameworkSection}
 
     ${key === "runzones" ? `
       <section class="tsb-calc" id="runHrCalc" aria-labelledby="runHrCalcTitle">
@@ -1782,7 +1808,8 @@ const categoryConfig = {
   planning: {
     label:"TRAINING PLAN｜訓練週期與賽季規劃",
     items:[
-      ["cycle","Training Cycle｜訓練週期"],["atp","ATP｜年度訓練計畫"]
+      ["cycle","Training Cycle｜訓練週期"],["atp","ATP｜年度訓練計畫"],
+      ["trainingframework","強度刺激與訓練量漸進框架"]
     ]
   },
 
