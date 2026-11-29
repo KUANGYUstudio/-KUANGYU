@@ -452,6 +452,27 @@ const data = {
       ["高負荷日與恢復日","是否有足夠恢復空間？是否連續堆疊高負荷？"],
       ["完成率與主觀反應","睡眠、疲勞、痠痛、情緒與表現是否穩定？"]
     ],
+    analysisTitle:"延伸判讀｜比較 TSS 增幅與訓練時數",
+    analysisIntro:"這不是判斷 TSS 是否過量的標準，而是協助教練辨認訓練負荷增加來源的方法。若 TSS 上升速度高於訓練時數，可能代表每單位時間累積的負荷提高；接著要回到各堂課內容確認原因。",
+    analysisFormula:"每小時訓練負荷 = 週 TSS ÷ 週訓練時數",
+    analysisExampleRows:[
+      ["前一週","5 小時","250","50 TSS／小時"],
+      ["本週","5.5 小時（↑10%）","325（↑30%）","59.1 TSS／小時（約 ↑18.2%）"]
+    ],
+    analysisConclusion:"訓練時間只增加 10%，TSS 卻增加 30%；每小時累積的負荷也提高約 18.2%。這是值得追查的訊號，但不能單憑這個比值就斷定強度一定提高或訓練已經過量。",
+    analysisChecklist:[
+      "是否增加了間歇訓練？",
+      "是否增加了閾值或 VO₂max 訓練？",
+      "原本的輕鬆跑／騎是否變成中高強度？",
+      "是否縮短組間或課間恢復時間，讓訓練密度提高？",
+      "是否同時改變游泳、自行車、跑步等項目的強度分配？"
+    ],
+    analysisCompareRows:[
+      ["TSS 上升","訓練負荷增加"],
+      ["TSS 上升速度高於時數","每單位時間累積的負荷增加；需回看強度、密度與課表內容"],
+      ["ATL 上升、TSB 下降、RPE 持續升高","近期負荷與主觀疲勞訊號可能同時升高，需進一步評估恢復與表現"]
+    ],
+    analysisCaution:"沒有固定的 TSS 增加百分比可以直接判定選手訓練過量。同樣的增幅，可能因訓練基礎、近期訓練史、運動項目、課表分布與恢復能力不同，而產生不同反應。TSS／小時適合在相同運動項目、相同算法與閾值設定一致的情況下，作為個人前後週的粗略比較；不要直接拿不同運動項目的 TSS／小時互相比較。",
     sources:[
       ["TrainingPeaks：TSS – Training Stress Score","https://help.trainingpeaks.com/hc/en-us/articles/204071744-TSS-Training-Stress-Score"],
       ["TrainingPeaks：Normalized Power, IF and TSS","https://www.trainingpeaks.com/learn/articles/normalized-power-intensity-factor-training-stress/"]
@@ -682,26 +703,17 @@ const data = {
     extraCaption:"紀錄時請標明資料來源與日期，避免把不同期間或不同運動項目的負荷直接混為一談。"
   },
   lt:{
-    title:"LT｜乳酸閾值",en:"Lactate Threshold",tag:"理解生理轉折與訓練應用",
-    desc:"乳酸閾值不是乳酸突然「堆積」的單一開關，而是運動強度提高時，血乳酸濃度與清除／利用能力之間的動態平衡逐漸改變，所呈現出的轉折區域。常用 LT1 與 LT2 描述兩個不同強度層級；實際位置會受測試協定、取樣頻率、判讀模型、運動項目與個體狀態影響。",
-    heads:["概念","生理意義與教練判讀"],
+    title:"LT｜乳酸閾值",en:"Lactate Threshold",tag:"個人生理測試參考",
+    desc:"乳酸閾值描述運動強度增加時，血乳酸濃度出現特定變化的強度點或區域。常見討論包括 LT1 與 LT2，但定義與判讀會受測試協定、取樣方式及分析模型影響。",
+    heads:["概念","教練如何理解"],
     rows:[
-      ["LT1｜第一乳酸閾值","在漸增強度測試中，血乳酸開始持續高於低強度基線的第一個轉折。可作為低強度有氧範圍與中等強度範圍的參考；通常仍能相對穩定地長時間運動。"],
-      ["LT2｜第二乳酸閾值","較高強度下，血乳酸上升速度明顯加快的第二個轉折或相關判讀點。常用來描述高強度持續能力的上緣；接近或高於此強度時，維持時間通常縮短。"],
-      ["閾值心率／配速／功率","是測試時與 LT1 或 LT2 對應的外在／內在指標。跑步、騎車、游泳要分項建立；同一人的不同項目數值不可直接互換。"],
-      ["乳酸生成與清除","乳酸持續生成，也會被其他肌纖維與器官利用或氧化。血乳酸濃度反映生成、轉運、利用與清除的整體結果，不是單純比較「生成是否大於代謝」就能完整解釋。"]
+      ["LT1","較低強度的乳酸轉折，可協助描述低至中等強度耐力範圍"],
+      ["LT2","較高強度的乳酸轉折，與較高強度持續運動能力相關"],
+      ["閾值心率／配速／功率","是在特定測試條件下，與閾值相對應的個人化指標"]
     ],
-    example:"假設某跑者測得 LT1 約 145 bpm、LT2 約 170 bpm。低於 145 bpm 可先視為 LT1 以下的低強度範圍；145–170 bpm 是兩閾值之間；接近或高於 170 bpm 則進入 LT2 附近或以上的高強度範圍。這只是示範，實際區間仍須依測試方法與個人反應設定。",
-    coach:"判讀時先問：測的是哪個運動項目？使用何種測試協定？閾值是以乳酸曲線、通氣閾值還是場地估算得出？再把閾值對應到心率、配速或功率。心率有反應延遲，短間歇不宜只靠心率控強度；配速會受坡度、氣候與路面影響；功率也要確認設備與測試條件。",
-    note:"LT1 不等於 Tempo，LT2 也不等於所有系統中的 FTP、CP 或 MLSS。Tempo 是訓練術語，各教練與課表系統的定義可能不同，常落在 LT1–LT2 之間的某個範圍，也可能接近 LT2。沒有乳酸測試時，可用談話測試、RPE、通氣反應或場地表現作估算，但應清楚標示為估算／代理指標，而不是直接宣稱測得 LT。",
-    extraTitle:"LT1 與 LT2 之間｜三個生理強度區域",
-    extraHeads:["區域","相對位置","訓練與體感上的常見特徵"],
-    extraRows:[
-      ["Zone 1｜低強度","低於 LT1","通常可完整交談、呼吸較可控；適合累積有氧時間與恢復。長時間運動仍需看補給、肌肉負荷與個人耐受。"],
-      ["Zone 2｜中等／重度範圍","LT1 至 LT2 之間","呼吸與主觀用力逐漸提高，說話變得較短；可包含穩定耐力、Tempo 或部分閾值導向訓練，不能把整段一概稱為 Tempo。"],
-      ["Zone 3｜高強度範圍","高於 LT2","呼吸明顯急促，通常只能說短句；較難長時間維持，常以間歇方式安排。" ]
-    ],
-    extraCaption:"這是以 LT1／LT2 為界的三區生理模型（常稱三區模型），不是跑步 Friel 七區、Coggan 功率區或平台自訂 Zone。不同分區系統的 Zone 1、2、3 名稱可能相同，但界線不一定相同。",
+    example:"若某次跑步測試估計 LT2 心率為 170 bpm，這是該選手在該測試協定下的結果，不是所有跑者的標準。",
+    coach:"記錄測試日期、測試模式、階段長度、乳酸採樣與判讀方法。LT1、LT2、VT1、VT2、MLSS、FTP 與 CP 相關但不可不加區分地視為同一概念。",
+    note:"LT 沒有適用所有選手的絕對數字量級表。應呈現個人測試結果與測試方法；沒有乳酸測試時，請清楚標示估算方式。",
     sources:[
       ["TrainingPeaks Glossary","https://help.trainingpeaks.com/hc/en-us/articles/115001271712-Glossary"]
     ]
@@ -1181,36 +1193,6 @@ const data = {
     note:"學習路線不代表所有學生都要先完成五階段才可訓練。實際課表仍須依訓練經驗、健康狀況、賽事目標、可用時間與恢復能力調整。"
   },
 
-  intensityplan:{
-    title:"Training Intensity Planning｜運動強度設定與循序漸進",
-    en:"From Physiological Targets to Coaching Decisions",
-    tag:"生理基準 × 訓練目標 × 個體反應",
-    desc:"安排訓練強度時，不應只靠教練直覺，也不應完全照公式或固定百分比。較完整的做法是先確認訓練目標，再以個人閾值與專項測試建立強度參考，接著觀察外在輸出、內在反應、主觀感受與恢復狀態，最後決定維持、增加或降低負荷。",
-    heads:["強度參考區域（LT 三區模型）","主要訓練目的與常見反應","教練安排時的重點"],
-    rows:[
-      ["低於 LT1｜低強度","累積有氧訓練時間、建立有氧基礎；通常能以較可控的呼吸維持較長時間。","適合穩定累積與部分恢復性訓練；仍需考慮總時間、肌肉負荷、補給與個人耐受。"],
-      ["LT1 至 LT2 之間｜中等至較高強度","提升持續輸出能力；呼吸與主觀用力程度逐漸增加。","可安排穩定耐力、Tempo 或閾值導向訓練，但這個區間很寬，不能全部視為同一種訓練。"],
-      ["高於 LT2｜高強度","刺激高強度有氧能力、VO₂max 相關能力或更高速度輸出；通常較難長時間持續。","常以間歇方式安排，需明確設定工作段、組數、恢復時間與品質標準。"],
-      ["跨項目設定","跑步、騎車、游泳的閾值與外在輸出不同。","各項分別建立心率、配速或功率基準，不可把某一項的閾值直接套用到另一項。"]
-    ],
-    example:"假設某跑者測得 LT1 心率約 145 bpm、LT2 心率約 170 bpm；LT1 配速約 6:00/km、LT2 配速約 4:45/km。可先用這些數值辨識低於 LT1、兩閾值之間與高於 LT2 的大致範圍。但心率與配速不會在每次訓練中完全同步：炎熱、坡度、疲勞、睡眠與補水都可能改變反應。因此，這些數值是強度參考，不是每次訓練都必須死守的界線。",
-    coach:"先問「這堂課想刺激什麼能力」，再決定強度、時間、組數與恢復。配速或功率通常較適合控制外在輸出；心率與 RPE 可協助確認身體實際反應。短間歇時心率有延遲，不宜只靠心率追強度；長時間訓練則要觀察心率漂移、配速／功率穩定度與主觀感受。",
-    note:"LT 三區是以 LT1、LT2 為界的生理模型，不等同於所有平台的 Zone 1／2／3 或 Friel、Coggan 等五區／七區系統。訓練強度應依運動項目、測試方法、運動員訓練史與當日狀態調整。每週增加 10% 是常見經驗法則，不是適用所有人的安全保證，也不能單獨預測傷害風險。若有持續或加劇的疼痛、疾病症狀、異常疲勞或表現持續下降，應降低或暫停相關訓練並尋求適當專業評估。",
-    extraTitle:"強度安排的四個控制維度｜一次先調整一個主要變項",
-    extraHeads:["控制維度","如何逐步調整","例子"],
-    extraRows:[
-      ["訓練頻率","先確認現有頻率可穩定完成，再視恢復增加次數。","每週跑 3 次，適應後才考慮增加第 4 次。"],
-      ["單次時間／總量","先小幅延長低強度訓練時間，觀察後續恢復。","輕鬆跑由 30 分鐘增加至 35 分鐘。"],
-      ["強度訓練工作量","先增加同一強度下的工作時間或組數，不急著同時提高速度。","閾值間歇由 3 × 5 分鐘調整為 4 × 5 分鐘。"],
-      ["強度本身","在工作時間與恢復安排穩定後，再逐步提高配速或功率。","相同工作段時間下，依測試與完成品質小幅調整輸出。"]
-    ],
-    extraCaption:"以上是調整方向，不是每位運動員都必須依序增加的固定公式。不要同時大幅增加頻率、總量、強度與單次時間，否則難以辨認疲勞來源。",
-    sources:[
-      ["TrainingPeaks Help｜Ramp Rate","https://help.trainingpeaks.com/hc/en-us/articles/204071764-Form-TSB"],
-      ["ACSM｜Tips for Monitoring Aerobic Exercise Intensity","https://acsm.org/wp-content/uploads/2025/02/Exercise-intensity-infographic-PDF.pdf"]
-    ]
-  },
-
 };
 
 function makeTable(headers, rows) {
@@ -1262,24 +1244,6 @@ function diagramFor(key) {
     <text x="360" y="22" text-anchor="middle" class="diagram-small">${desc}</text>
   `);
   switch(key) {
-    case "lt":
-      return wrap("乳酸反應曲線｜LT1 與 LT2 是兩個不同轉折",
-        "示意圖呈現運動強度增加時血乳酸濃度的典型變化；曲線形狀與閾值位置因人、運動項目及測試方法而異。",
-        svg(`
-          <path d="M70 205 H660 M70 205 V28" class="diagram-axis"/>
-          <path d="M78 185 C175 181 230 173 295 156 S390 126 445 92 S535 42 640 24" stroke="#24496b" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <line x1="290" y1="158" x2="290" y2="205" stroke="#8eaf68" stroke-width="2" stroke-dasharray="5 5"/>
-          <line x1="465" y1="82" x2="465" y2="205" stroke="#d49b43" stroke-width="2" stroke-dasharray="5 5"/>
-          <circle cx="290" cy="158" r="6" fill="#8eaf68"/><circle cx="465" cy="82" r="6" fill="#d49b43"/>
-          <text x="290" y="143" text-anchor="middle" class="diagram-label">LT1</text>
-          <text x="465" y="66" text-anchor="middle" class="diagram-label">LT2</text>
-          <text x="178" y="230" text-anchor="middle" class="diagram-small">LT1 以下</text>
-          <text x="377" y="230" text-anchor="middle" class="diagram-small">LT1–LT2</text>
-          <text x="565" y="230" text-anchor="middle" class="diagram-small">LT2 以上</text>
-          <text x="80" y="18" class="diagram-small">血乳酸濃度 ↑</text>
-          <text x="660" y="248" text-anchor="end" class="diagram-small">運動強度 →</text>
-        `, "0 0 720 260"),
-        "乳酸不是廢物，也不是只在高強度才生成。此圖只用來說明濃度變化與轉折概念，不能從圖形讀取任何人的實際 LT 數值。");
     case "zones":
       return wrap("訓練強度金字塔｜由低強度到高強度",
         "以 LT1、LT2 作為生理強度分界的概念模型；金字塔高度代表強度層級，不代表每位選手都必須採用固定訓練比例。", pyramid,
@@ -1352,12 +1316,6 @@ function diagramFor(key) {
           ${[["有氧能力",360,48],["乳酸閾值",590,120],["VO₂max",500,258],["跑步經濟性",220,258],["速度／神經肌肉",130,120]].map(a=>`<circle cx="${a[1]}" cy="${a[2]}" r="43" fill="#e8eff8" stroke="#9db0c3"/><text x="${a[1]}" y="${a[2]+4}" text-anchor="middle" class="diagram-small">${a[0]}</text>`).join("")}
           <circle cx="360" cy="155" r="50" fill="#24496b"/><text x="360" y="160" text-anchor="middle" class="diagram-label" style="fill:#ffffff">跑步表現</text>
         `, "0 0 720 310"), "這是教學架構，不是完整的生理學分類。技術、肌耐力、補給、心理、環境與訓練史也會影響表現。");
-    case "intensityplan":
-      return wrap("訓練強度決策｜先定目標，再看反應", 
-        "強度設定不是只看配速或心率；需要把生理基準、課表目的與運動員反應放在一起。", svg(`
-          ${[["訓練目標", "#e8eff8"],["個人基準", "#dce8f2"],["課表劑量", "#dcebd0"],["身體反應", "#f4e5c8"],["調整決策", "#24496b"]].map((a,i)=>`<rect x="${14+i*142}" y="78" width="122" height="86" rx="10" fill="${a[1]}"/><text x="${75+i*142}" y="126" text-anchor="middle" class="diagram-label" style="fill:${i===4?"#ffffff":"#24364b"}">${a[0]}</text>${i<4?`<path d="M138 ${121} H154 M148 115 L154 121 L148 127" stroke="#8b9bad" stroke-width="2" fill="none"/>`:``}`).join("")}
-          <text x="360" y="210" text-anchor="middle" class="diagram-small">監控反應 → 維持／增加／降低 → 再次評估</text>
-        `), "這是一個循環決策流程，不是一次測試後就永久固定的強度處方。需依運動項目與訓練階段定期檢查基準。");
     case "practice":
       return wrap("教練判讀流程｜從資料到訓練決策",
         "把客觀負荷、訓練表現與選手回饋整合，才形成可追蹤的教練決策。", svg(`
@@ -1435,6 +1393,27 @@ function render(key) {
     </div>
   ` : "";
 
+  const tssAnalysis = d.analysisTitle ? `
+    <section class="section" style="margin-top:18px">
+      <h4>${d.analysisTitle}</h4>
+      <p>${d.analysisIntro}</p>
+      <div class="formula" style="margin:14px 0">
+        ${d.analysisFormula}
+        <small>用來比較同一選手不同週的平均負荷密度，不是另一種 TSS 計算公式。</small>
+      </div>
+      <h4>實際例子｜前後兩週比較</h4>
+      ${makeTable(["週期","訓練時數","週 TSS","TSS／小時"],d.analysisExampleRows)}
+      <p style="margin-top:12px">${d.analysisConclusion}</p>
+      <h4 style="margin-top:18px">教練回看課表時，可以檢查</h4>
+      <ul style="padding-left:22px;line-height:1.9">${d.analysisChecklist.map(item=>`<li>${item}</li>`).join("")}</ul>
+      <h4 style="margin-top:18px">三種訊號，不要混為一談</h4>
+      ${makeTable(["觀察項目","能告訴我們什麼"],d.analysisCompareRows)}
+      <div class="note" style="margin-top:14px;padding:13px 15px;border-radius:10px;background:#f3f6fa;border:1px solid #dfe6ef">
+        <strong>判讀提醒</strong><p style="margin:6px 0 0">${d.analysisCaution}</p>
+      </div>
+    </section>
+  ` : "";
+
   const sourceList = (d.sources || []).map(source =>
     `<li><a href="${source[1]}" target="_blank" rel="noopener noreferrer">${source[0]}</a></li>`
   ).join("");
@@ -1476,7 +1455,7 @@ function render(key) {
     </div>
 
     ${extraTable}
-
+    ${tssAnalysis}
 
     ${key === "runzones" ? `
       <section class="tsb-calc" id="runHrCalc" aria-labelledby="runHrCalcTitle">
@@ -1636,79 +1615,6 @@ function render(key) {
             ["3｜看近期負荷","搭配 ATL 與 TSB，確認近期負荷是否同步增加、負荷差距是否擴大。"],
             ["4｜找出來源","回看游泳、自行車、跑步的時數、強度、頻率與高負荷日分布。"],
             ["5｜對照反應並決策","搭配配速／功率、心率、RPE、睡眠、痠痛與訓練完成率，再決定維持、調整或恢復。"]
-          ]
-        )}
-      </div>
-    ` : ""}
-
-    ${key === "intensityplan" ? `
-      <div class="section magnitude">
-        <h4>訓練進階範例｜示範如何逐步增加刺激</h4>
-        ${makeTable(
-          ["階段","輕鬆跑","品質課","長距離","觀察重點"],
-          [
-            ["起始週","30 分鐘","4 × 3 分鐘","50 分鐘","確認基礎負荷與課表完成品質。"],
-            ["增加時間","35 分鐘","維持 4 × 3 分鐘","55 分鐘","主要增加低強度時間，品質課不變。"],
-            ["增加工作量","35 分鐘","4 × 4 分鐘","60 分鐘","在其他安排穩定時，增加品質課工作時間。"],
-            ["恢復／吸收","25 分鐘","降低刺激或改輕鬆跑","45 分鐘","降低近期負荷，觀察疲勞是否消退。"]
-          ]
-        )}
-        <p class="magnitude-caption">這是教學示例，不是通用四週課表。若運動員尚未適應、恢復不佳或出現疼痛，不應為了照表進度而勉強增加。</p>
-      </div>
-      <div class="section magnitude">
-        <h4>每週訓練量變化率｜計算可以參考，不能當安全保證</h4>
-        <div class="formula">變化率 ＝（本週訓練量 − 上週訓練量）÷ 上週訓練量 × 100%<small>例：上週 30 km、本週 33 km，變化率為（33 − 30）÷ 30 × 100% ＝ 10%。</small></div>
-        <p>「每週增加不超過 10%」是常見經驗法則，但不是對所有人都有效的安全門檻。訓練基礎、近期中斷、傷病史、跑步經驗、強度分布與恢復狀況，都會影響可承受的變化幅度。也要分別看跑量、騎乘時間、游泳距離與高強度工作量，不要只用一個總數掩蓋各項變化。</p>
-      </div>
-      <div class="section magnitude">
-        <h4>訓練反應檢查｜增加、維持或降低？</h4>
-        ${makeTable(
-          ["判斷狀態","常見觀察訊號","教練可採取的方向"],
-          [
-            ["可考慮增加","多次訓練穩定完成；相同配速／功率下 RPE 或心率反應穩定；恢復良好；無持續疼痛。","先增加一個主要變項，小幅調整後持續追蹤。"],
-            ["維持或調整","相同課表比平常更吃力；心率反應偏高；睡眠、精神或動作品質短期變差。","先維持或重新分配負荷，確認天氣、補水、睡眠與生活壓力等因素。"],
-            ["降低負荷／進一步評估","疼痛持續或加劇；異常疲勞；疾病症狀；表現持續下降或動作明顯失常。","降低或暫停相關訓練，必要時尋求醫療或其他適當專業評估。"]
-          ]
-        )}
-        <p class="magnitude-caption">單次心率偏高或一天睡不好，不必然代表需要停訓。應比較個人基準、連續趨勢與多項訊號；疼痛及疾病症狀則需個別謹慎處理。</p>
-      </div>
-      <div class="section magnitude">
-        <h4>把數據放在一起｜各指標回答不同問題</h4>
-        ${makeTable(
-          ["指標","主要回答的問題","使用限制"],
-          [
-            ["配速／功率","外在輸出做到了多少？","受地形、風、溫度、路面、設備與測試條件影響。"],
-            ["心率","身體對當下輸出的內在反應如何？","有延遲，且受熱、補水、疲勞、睡眠與壓力影響。"],
-            ["RPE／談話測試","運動員主觀感受與呼吸負荷如何？","需建立個人回報習慣，避免只用單次感受下結論。"],
-            ["TSS／CTL／ATL／TSB","單次、近期與較長期負荷趨勢如何？","負荷模型不是傷害預測器，也不能單獨決定當天能否訓練。"],
-            ["睡眠、痠痛、情緒、動作品質","恢復與功能狀態是否出現變化？","需看個人基準與持續趨勢，並留意疼痛或疾病訊號。"]
-          ]
-        )}
-      </div>
-      <div class="section magnitude">
-        <h4>教練決策流程｜從評估到下一次調整</h4>
-        ${makeTable(
-          ["步驟","教練要完成的判斷"],
-          [
-            ["1｜評估能力與背景","確認 LT1／LT2、FTP、CSS 或適當專項基準；同時了解訓練史、近期負荷、傷病與可用時間。"],
-            ["2｜設定主要目標","明確說明這堂課要發展有氧基礎、持續輸出、VO₂max、速度、技術或專項耐力。"],
-            ["3｜設定訓練劑量","決定強度、工作時間、組數、組間恢復、總時間與每週頻率。"],
-            ["4｜監控完成品質","比較目標配速／功率、心率、RPE、談話能力、動作品質與課表完成率。"],
-            ["5｜回顧恢復與趨勢","查看隔天及後續數日的疲勞、睡眠、痠痛、情緒與表現反應。"],
-            ["6｜決定下一步","依整體證據決定增加、維持、重新分配、減量或進一步評估，並記錄理由。"]
-          ]
-        )}
-      </div>
-      <div class="section magnitude">
-        <h4>常見誤判｜避免把單一數字當成處方</h4>
-        ${makeTable(
-          ["容易出現的誤判","更好的教練判讀"],
-          [
-            ["每週一定只能增加 10%","把變化率當作提醒，再依訓練史、近期負荷與恢復反應決定。"],
-            ["心率低就代表可以一直加速","同時看配速／功率、RPE、技術品質與當天環境。"],
-            ["TSB 負值就不能做強度","確認訓練階段、負值幅度與持續時間，再看運動員實際反應。"],
-            ["完成課表就代表已完全適應","還要看完成品質、恢復速度與多次訓練的穩定性。"],
-            ["每週都要比上週更累才會進步","訓練刺激與恢復交替，適應也可能表現在相同負荷下更輕鬆。"]
           ]
         )}
       </div>
@@ -1909,10 +1815,7 @@ const categoryConfig = {
   },
   practice: {
     label:"COACHING PRACTICE｜教練實戰與案例分析",
-    items:[
-      ["practice","個案分析流程與紀錄模板"],
-      ["intensityplan","運動強度設定與循序漸進"]
-    ]
+    items:[["practice","個案分析流程與紀錄模板"]]
   }
 };
 
