@@ -3014,11 +3014,20 @@
       };
 
       try {
-        await fetch(GAS_ENDPOINT_URL, {
+        const response = await fetch(GAS_ENDPOINT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
+
+        if (!response.ok) {
+          throw new Error("伺服器回應異常（狀態碼：" + response.status + "）");
+        }
+
+        const result = await response.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "資料寫入失敗");
+        }
 
         document.body.classList.remove("desktop-form-mode");
         document.getElementById("workspaceLayout").classList.remove("has-sidebar");
@@ -3032,11 +3041,12 @@
           dot.classList.add("done");
         }
         document.getElementById("successSummaryText").textContent =
-          `${payload.fullName || "學員"} 你好，你的每週可訓練總時數為 ${payload.totalHours} 小時（${payload.totalMinutes} 分鐘）。教練團隊檢視完畢後，將於 2 個工作天內透過 LINE 與你聯繫並傳送 TrainingPeaks 綁定連結。`;
+          `${payload.fullName || "學員"} 你好，你的每週可訓練總時數為 ${payload.totalHours} 小時（${payload.totalMinutes} 分鐘）。申請確認信已寄送至你的信箱，教練團隊檢視完畢後，將於 2 個工作天內透過 LINE 與你聯繫並傳送 TrainingPeaks 綁定連結。`;
         document.getElementById("successPanel").classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        alert("傳送時發生網路異常，請稍後再試一次。");
+        console.error("表單送出失敗：", err);
+        alert("資料傳送未完成，請稍後再試一次。（" + err.message + "）");
         submitBtn.disabled = false;
         submitBtn.textContent = "確認送出";
       }
