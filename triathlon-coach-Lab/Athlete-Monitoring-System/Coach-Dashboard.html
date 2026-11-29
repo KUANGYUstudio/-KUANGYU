@@ -1871,7 +1871,7 @@ button:active{transform:translateY(.5px)}
   .rpt-chart-card h4{font-size:11.5px;margin:0 0 6px;color:#33483a}
   .rpt-chart-card svg{display:block;width:100%;height:auto}
   .rpt-chart-note{font-size:9.5px;color:#718076;margin-top:4px}
-  .rpt-chart-card:first-child .rpt-chart-note{margin-top:14px}
+  .rpt-chart-card:first-child .rpt-chart-note{margin-top:26px}
   .rpt-chart-legend{display:flex;gap:16px;align-items:center;font-size:10px;color:#5d6c62;margin:-2px 0 5px}
   .rpt-chart-legend span{display:inline-flex;align-items:center;gap:5px}
   .rpt-chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
@@ -2227,7 +2227,7 @@ button:active{transform:translateY(.5px)}
 }
 
 @media print{
-  .rpt-page{min-height:0 !important;height:auto !important;max-height:none !important;overflow:visible !important;padding-top:0 !important;padding-bottom:18px !important;page-break-after:always;break-after:page}
+  .rpt-page{min-height:0 !important;height:auto !important;max-height:none !important;overflow:visible !important;padding-top:8mm !important;padding-bottom:16mm !important;page-break-after:always;break-after:page}
   .rpt-page:not(:first-child){padding-top:8mm !important}
   .rpt-page:last-child{page-break-after:auto;break-after:auto}
   .rpt-section{margin-bottom:8px !important}
@@ -2261,7 +2261,7 @@ button:active{transform:translateY(.5px)}
   .rpt-chart-card svg{max-height:100px}
   .rpt-explain{font-size:10px;line-height:1.4;margin:4px 0 7px;color:#526257}
   .rpt-ai-box{font-size:10px !important;line-height:1.45 !important;padding:9px 11px !important;white-space:pre-line}
-  .rpt-footer{position:absolute;bottom:0;left:0;right:0}
+  .rpt-footer{position:absolute;bottom:5mm;left:0;right:0}
 }
 
 
@@ -4483,10 +4483,10 @@ function buildTrainingAnalyticsHtml(workouts,startIso,endIso,palette){
   const svgStack=()=>{
     const W=760,H=270,L=42,R=16,T=18,B=70,PW=W-L-R,PH=H-T-B;const max=Math.max(60,...keys.map(k=>Object.values(weeks[k]).slice(0,5).reduce((a,v)=>a+v,0)));let out='';
     for(let g=0;g<=4;g++){const yy=T+PH*g/4;const v=Math.round(max*(1-g/4));out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5ece4"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#647268">${Math.round(v/60)}h</text>`;}
-    const slot=PW/keys.length,bw=Math.max(6,Math.min(32,slot*.6));keys.forEach((k,i)=>{let y=T+PH;const total=Object.keys(colors).reduce((sum,sp)=>sum+weeks[k][sp],0);Object.keys(colors).forEach(sp=>{const v=weeks[k][sp];if(v<=0)return;const h=v/max*PH;y-=h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"><title>${k} ${labels[sp]} ${Math.round(v)} min</title></rect>`;});out+=`<text x="${L+i*slot+slot/2}" y="${H-44}" text-anchor="middle" font-size="${keys.length>18?8:10}" fill="#647268">W${i+1}</text><text x="${L+i*slot+slot/2}" y="${H-24}" text-anchor="middle" font-size="${keys.length>18?7:9}" fill="#647268">${k}</text>`;if(keys.length<=12)out+=`<text x="${L+i*slot+slot/2}" y="${Math.max(T+12,y-3)}" text-anchor="middle" font-size="9" fill="#25332b">${(total/60).toFixed(1)}</text>`;});
+    const slot=PW/keys.length,bw=Math.max(6,Math.min(32,slot*.6));keys.forEach((k,i)=>{let y=T+PH;const total=Object.keys(colors).reduce((sum,sp)=>sum+weeks[k][sp],0);Object.keys(colors).forEach(sp=>{const v=weeks[k][sp];if(v<=0)return;const h=v/max*PH;y-=h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"><title>${k} ${labels[sp]} ${Math.round(v)} min</title></rect>`;});out+=`<text x="${L+i*slot+slot/2}" y="${H-44}" text-anchor="middle" font-size="${keys.length>18?8:10}" fill="#647268">W${i+1}</text><text x="${L+i*slot+slot/2}" y="${H-24}" text-anchor="middle" font-size="${keys.length>18?7:9}" fill="#647268">${k.slice(5).replace("-","/")}</text>`;if(keys.length<=12)out+=`<text x="${L+i*slot+slot/2}" y="${Math.max(T+12,y-3)}" text-anchor="middle" font-size="9" fill="#25332b">${(total/60).toFixed(1)}</text>`;});
     return `<svg viewBox="0 0 ${W} ${H}" class="rpt-analytics-svg" role="img" aria-label="每週各運動項目訓練時間堆疊圖">${out}</svg>`;
   };
-  const sportSvg=(sp)=>{const W=760,H=270,L=42,R=16,T=18,B=70,PW=W-L-R,PH=H-T-B;const vals=keys.map(k=>weeks[k][sp]);const max=Math.max(30,...vals);let out='';for(let g=0;g<=4;g++){const yy=T+PH*g/4;out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5ece4"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#647268">${Math.round(max*(1-g/4))}m</text>`;}const slot=PW/keys.length,bw=Math.max(6,Math.min(32,slot*.6));vals.forEach((v,i)=>{const h=v/max*PH,y=T+PH-h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"><title>${keys[i]} ${labels[sp]} ${Math.round(v)} min</title></rect>`;if(keys.length<=12&&v>0)out+=`<text x="${L+i*slot+slot/2}" y="${Math.max(T+12,y-3)}" text-anchor="middle" font-size="9">${Math.round(v)}</text>`;out+=`<text x="${L+i*slot+slot/2}" y="${H-44}" text-anchor="middle" font-size="${keys.length>18?8:10}" fill="#647268">W${i+1}</text><text x="${L+i*slot+slot/2}" y="${H-24}" text-anchor="middle" font-size="${keys.length>18?7:9}" fill="#647268">${keys[i]}</text>`;});return `<svg viewBox="0 0 ${W} ${H}" class="rpt-analytics-svg" role="img" aria-label="${labels[sp]}每週進展">${out}</svg>`;};
+  const sportSvg=(sp)=>{const W=760,H=270,L=42,R=16,T=18,B=70,PW=W-L-R,PH=H-T-B;const vals=keys.map(k=>weeks[k][sp]);const max=Math.max(30,...vals);let out='';for(let g=0;g<=4;g++){const yy=T+PH*g/4;out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5ece4"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#647268">${Math.round(max*(1-g/4))}m</text>`;}const slot=PW/keys.length,bw=Math.max(6,Math.min(32,slot*.6));vals.forEach((v,i)=>{const h=v/max*PH,y=T+PH-h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"><title>${keys[i]} ${labels[sp]} ${Math.round(v)} min</title></rect>`;if(keys.length<=12&&v>0)out+=`<text x="${L+i*slot+slot/2}" y="${Math.max(T+12,y-3)}" text-anchor="middle" font-size="9">${Math.round(v)}</text>`;out+=`<text x="${L+i*slot+slot/2}" y="${H-44}" text-anchor="middle" font-size="${keys.length>18?8:10}" fill="#647268">W${i+1}</text><text x="${L+i*slot+slot/2}" y="${H-24}" text-anchor="middle" font-size="${keys.length>18?7:9}" fill="#647268">${keys[i].slice(5).replace("-","/")}</text>`;});return `<svg viewBox="0 0 ${W} ${H}" class="rpt-analytics-svg" role="img" aria-label="${labels[sp]}每週進展">${out}</svg>`;};
   const totals={swim:0,bike:0,run:0,strength:0,other:0};rows.forEach(w=>totals[classifyWorkoutSport(w)]+=Number(w.duration)||0);const totalMins=Object.values(totals).reduce((a,v)=>a+v,0);
   const distribution=`<div class="rpt-analytics-table"><table><thead><tr><th>運動項目</th><th>訓練時間</th><th>占總時間</th><th>訓練次數</th></tr></thead><tbody>${Object.keys(totals).filter(sp=>totals[sp]>0).map(sp=>`<tr><td><i style="display:inline-block;width:9px;height:9px;background:${colors[sp]};border-radius:2px;margin-right:6px"></i>${labels[sp]}</td><td>${Math.round(totals[sp]/60)}h ${Math.round(totals[sp]%60)}m</td><td>${totalMins?Math.round(totals[sp]/totalMins*100):0}%</td><td>${rows.filter(w=>classifyWorkoutSport(w)===sp).length}</td></tr>`).join('')}</tbody></table></div>`;
   const bins=[{label:'IF < 0.60',min:0,max:.6},{label:'IF 0.60–0.69',min:.6,max:.7},{label:'IF 0.70–0.79',min:.7,max:.8},{label:'IF 0.80–0.89',min:.8,max:.9},{label:'IF 0.90–0.99',min:.9,max:1},{label:'IF ≥ 1.00',min:1,max:Infinity}];const binData=bins.map(b=>{const matched=rows.filter(w=>w.intensityFactor!==null&&w.intensityFactor!==undefined&&Number.isFinite(Number(w.intensityFactor))&&Number(w.intensityFactor)>=b.min&&Number(w.intensityFactor)<b.max);const mins=matched.reduce((sum,w)=>sum+(Number(w.duration)||0),0);return {...b,mins,count:matched.length};});const ifTotal=binData.reduce((a,b)=>a+b.mins,0);
@@ -5031,7 +5031,7 @@ function printWeeklyPdf(){
       </div>
 
       <div class="rpt-page">
-        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · TRAINING RHYTHM</small><h1>訓練節奏與體能趨勢</h1><p>${esc(a.name)} · ${fmtDate(dayStart(new Date((m.rangeStart||isoKey(m.startDate))+'T00:00:00')))} – ${fmtDate(dayStart(new Date((m.rangeEnd||isoKey(m.endDate))+'T00:00:00')))}</p></div></div>
+        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · TRAINING RHYTHM</small><h1>訓練節奏與體能趨勢</h1></div></div>
         <div class="rpt-section">
           <div class="rpt-section-title" style="color:${palette.bg}">訓練負荷與主觀疲勞追蹤<span>DAILY TSS + RPE</span></div>
           <div class="rpt-chart-legend"><span><i style="background:#6f9278"></i>TSS（長條）</span><span><i style="background:#bd8751"></i>RPE（折線）</span></div>
@@ -5045,7 +5045,7 @@ function printWeeklyPdf(){
       </div>
 
       <div class="rpt-page">
-        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · COACH REVIEW</small><h1>訓練量比較與教練建議</h1><p>${esc(a.name)} · ${fmtDate(dayStart(new Date((m.rangeStart||isoKey(m.startDate))+'T00:00:00')))} – ${fmtDate(dayStart(new Date((m.rangeEnd||isoKey(m.endDate))+'T00:00:00')))}</p></div></div>
+        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · COACH REVIEW</small><h1>訓練量比較與教練建議</h1></div></div>
         <div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">近八週預計與實際訓練量<span>PLANNED VS ACTUAL</span></div>${hoursSvg}<div class="rpt-chart-note">數值標示於各柱上方；淺色為預計、深色為實際。跑量僅在有紀錄時顯示。</div></div>
         <div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">負荷趨勢摘要<span>TRAINING LOAD TREND</span></div><div class="rpt-kpi-3">
           <div class="rpt-box"><small>CTL 長期負荷</small><strong>${m.ctl.toFixed(1)}</strong><span class="rpt-sub">${fmtDelta(m.dCtl)||'區間末值'}</span></div>
@@ -5057,17 +5057,18 @@ function printWeeklyPdf(){
       </div>
 
       <div class="rpt-page">
-        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · DEVICE & SPORT ANALYSIS</small><h1>各運動項目設備數據摘要</h1><p>${esc(a.name)} · ${fmtDate(dayStart(new Date((m.rangeStart||isoKey(m.startDate))+'T00:00:00')))} – ${fmtDate(dayStart(new Date((m.rangeEnd||isoKey(m.endDate))+'T00:00:00')))}</p></div></div>
+        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · DEVICE & SPORT ANALYSIS</small><h1>各運動項目設備數據摘要</h1></div></div>
         ${deviceSummary||'<div class="rpt-section"><p class="rpt-explain">本期沒有可用的心率或功率設備數據，因此隱藏設備分析。基本訓練摘要與負荷趨勢仍保留於前頁。</p></div>'}
         <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 4 / 5 頁</span></div>
       </div>
 
+
+      ${buildTrainingAnalyticsHtml(a.tpWorkouts,m.rangeStart||w.date,m.rangeEnd||w.date,palette)}
       <div class="rpt-page">
-        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · COACH REVIEW</small><h1>教練判讀與下週調整建議</h1><p>${esc(a.name)} · ${fmtDate(dayStart(new Date((m.rangeStart||isoKey(m.startDate))+'T00:00:00')))} – ${fmtDate(dayStart(new Date((m.rangeEnd||isoKey(m.endDate))+'T00:00:00')))}</p></div></div>
+        <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · COACH REVIEW</small><h1>教練判讀與下週調整建議</h1></div></div>
         <div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">教練建議<span>COACH REVIEW & NEXT STEPS</span></div><p class="rpt-explain">以下為依本期可取得資料整理的教練觀察與下週方向；請結合學員回報、課表內容與實際狀況，由負責教練確認後執行。</p><div class="rpt-ai-box" style="border-left:4px solid ${palette.bg}">${esc(adviceText)}</div></div>
         <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 5 / 5 頁</span></div>
       </div>
-      ${buildTrainingAnalyticsHtml(a.tpWorkouts,m.rangeStart||w.date,m.rangeEnd||w.date,palette)}
     </div>
   `;
 
