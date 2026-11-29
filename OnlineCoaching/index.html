@@ -417,10 +417,16 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .pricing-title-group h3 {
@@ -430,8 +436,8 @@
     }
 
     .pricing-title-group span {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--text-sub);
     }
 
@@ -439,7 +445,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 7px;
+      gap: 8px;
     }
 
     .price-pill {
@@ -451,6 +457,7 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.02em;
+      line-height: 1.3;
     }
 
     .price-pill small {
@@ -462,7 +469,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       text-align: left;
     }
 
@@ -475,21 +482,28 @@
       text-indent: -1em;
     }
 
-    /* 服務項目兩欄（標題＋具體說明） */
+    /* 服務項目兩欄三列（統一淺灰卡片 + 小項目條列） */
     .service-grid {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 14px;
+      gap: 12px 14px;
     }
 
-    .service-grid li {
+    .service-grid > li {
       background: var(--bg-page);
-      border-radius: 8px;
-      padding: 12px 14px;
+      border: 1px solid #edf0f2;
+      border-radius: 10px;
+      padding: 14px 16px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
 
     .service-dot {
@@ -498,28 +512,42 @@
       border-radius: 50%;
       background: var(--coral);
       flex-shrink: 0;
-      margin-top: 6px;
-    }
-
-    .service-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
     .service-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.4;
     }
 
-    .service-desc {
-      font-size: 12px;
+    .service-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 16px;
+    }
+
+    .service-points li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 12.5px;
       font-weight: 400;
       color: var(--text-sub);
-      line-height: 1.5;
+      line-height: 1.55;
       text-wrap: pretty;
+    }
+
+    .service-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #9aa7b2;
     }
 
     /* 申請流程三步驟 */
@@ -1189,119 +1217,215 @@
       margin: 0 auto 20px;
     }
 
-    /* ==================== 電腦版專屬優化（>= 960px） ==================== */
+    /* ==================== 電腦版專屬優化（>= 960px，等比例放大約 15%） ==================== */
     @media (min-width: 960px) {
-      /* 第 0 頁與完成頁：寬版置中展示 */
       .progress-header {
-        padding: 14px 28px;
+        padding: 15px 28px;
       }
 
       .progress-inner {
-        max-width: 1060px;
+        max-width: 1100px;
       }
 
       .brand-logo {
-        height: 28px;
+        height: 30px;
       }
 
       .brand-subtitle {
-        font-size: 14px;
+        font-size: 15.5px;
+      }
+
+      .remaining-badge {
+        font-size: 13.5px;
+        padding: 5px 14px;
       }
 
       .container {
-        max-width: 1060px;
-        margin: 32px auto 72px;
+        max-width: 1100px;
+        margin: 34px auto 76px;
         padding: 0 24px;
       }
 
       .card {
-        padding: 38px 40px;
+        padding: 42px 44px;
         border-radius: 16px;
       }
 
-      /* 第 0 頁質感強化 */
+      /* 第 0 頁質感強化與字體放大 */
       .intro-hero {
-        padding-bottom: 26px;
-        margin-bottom: 30px;
+        padding-bottom: 28px;
+        margin-bottom: 32px;
+      }
+
+      .intro-eyebrow {
+        font-size: 13.5px;
+        padding: 5px 15px;
+        margin-bottom: 12px;
       }
 
       .intro-hero h1 {
-        font-size: 28px;
+        font-size: 32px;
         letter-spacing: 0.02em;
         margin-bottom: 10px;
       }
 
       .intro-hero p {
-        font-size: 15px;
-        max-width: 640px;
+        font-size: 16.5px;
+        max-width: 680px;
       }
 
       .coach-profile-card {
-        padding: 28px 28px;
-        margin-bottom: 24px;
+        padding: 30px 32px;
+        margin-bottom: 26px;
         border-radius: 14px;
       }
 
       .coach-header-row {
-        gap: 28px;
-        margin-bottom: 22px;
+        gap: 30px;
+        margin-bottom: 24px;
       }
 
       .coach-photo-wrap {
-        width: 164px;
-        height: 204px;
+        width: 172px;
+        height: 214px;
         border-radius: 12px;
       }
 
+      .coach-role-en {
+        font-size: 13.5px;
+        margin-bottom: 3px;
+      }
+
       .coach-name {
-        font-size: 25px;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .coach-tags {
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .coach-tag {
+        font-size: 13.5px;
+        padding: 5px 14px;
       }
 
       .coach-philosophy {
-        font-size: 15px;
+        font-size: 16px;
+        line-height: 1.8;
       }
 
       .coach-credentials-box {
-        padding: 18px 22px;
+        padding: 20px 24px;
+      }
+
+      .credentials-title {
+        font-size: 15px;
+        margin-bottom: 10px;
       }
 
       .credentials-list {
-        gap: 8px 28px;
+        gap: 9px 30px;
       }
 
       .credentials-list li {
-        font-size: 13.5px;
+        font-size: 15px;
+        padding-left: 16px;
       }
 
-      /* 費用卡片：第 5 項橫跨兩欄，單字不孤單換行 */
+      .credentials-list li::before {
+        top: 10px;
+        width: 5.5px;
+        height: 5.5px;
+      }
+
+      /* 費用方案卡片：6 格對稱 + 字體等比例放大 */
       .pricing-card {
-        padding: 26px 26px;
-        margin-bottom: 24px;
+        padding: 30px 32px;
+        margin-bottom: 26px;
         border-radius: 14px;
+      }
+
+      .pricing-header {
+        padding-bottom: 20px;
+        margin-bottom: 22px;
       }
 
       .pricing-title-group h3 {
-        font-size: 20px;
+        font-size: 23px;
+      }
+
+      .pricing-title-group span {
+        font-size: 14.5px;
+      }
+
+      .price-group {
+        gap: 9px;
+      }
+
+      .price-pill {
+        font-size: 23px;
+        padding: 9px 22px;
+      }
+
+      .price-pill small {
+        font-size: 15px;
+      }
+
+      .price-sub-notes {
+        gap: 3px;
+      }
+
+      .price-sub-notes li {
+        font-size: 13.5px;
       }
 
       .service-grid {
-        gap: 12px 14px;
+        gap: 16px;
       }
 
-      .service-grid li {
-        padding: 14px 15px;
+      .service-grid > li {
+        padding: 18px 20px;
+        gap: 10px;
       }
 
-      .service-grid li.service-highlight {
-        grid-column: 1 / -1;
-        background: var(--brand-soft);
-        border: 1px solid rgba(0, 151, 178, 0.22);
+      .service-dot {
+        width: 8px;
+        height: 8px;
       }
 
+      .service-title {
+        font-size: 16px;
+      }
+
+      .service-points {
+        gap: 6px;
+        padding-left: 17px;
+      }
+
+      .service-points li {
+        font-size: 14px;
+        line-height: 1.6;
+        padding-left: 13px;
+      }
+
+      .service-points li::before {
+        top: 9px;
+        width: 4.5px;
+        height: 4.5px;
+      }
+
+      /* 申請流程與常見問題 */
       .process-box {
-        padding: 22px 26px;
-        margin-bottom: 24px;
+        padding: 26px 28px;
+        margin-bottom: 26px;
         border-radius: 14px;
+      }
+
+      .process-box-title {
+        font-size: 15px;
+        margin-bottom: 14px;
       }
 
       .process-steps {
@@ -1309,12 +1433,52 @@
       }
 
       .process-step-item {
-        padding: 16px 18px;
+        padding: 18px 20px;
+      }
+
+      .process-step-num {
+        font-size: 12.5px;
+        padding: 3px 9px;
+        margin-bottom: 8px;
+      }
+
+      .process-step-item h4 {
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .process-step-item p {
+        font-size: 14px;
+        line-height: 1.6;
       }
 
       .process-step-item:hover {
         border-color: rgba(0, 151, 178, 0.45);
         box-shadow: 0 4px 12px rgba(29, 36, 43, 0.04);
+      }
+
+      .faq-box-title {
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+
+      .faq-list {
+        gap: 10px;
+      }
+
+      .faq-item summary {
+        padding: 14px 18px;
+        font-size: 15.5px;
+      }
+
+      .faq-item summary::after {
+        font-size: 18px;
+      }
+
+      .faq-answer {
+        padding: 14px 18px;
+        font-size: 14.5px;
+        line-height: 1.75;
       }
 
       .faq-item:hover {
@@ -1326,9 +1490,126 @@
         color: var(--brand-dark);
       }
 
+      .btn {
+        padding: 13px 28px;
+        font-size: 16.5px;
+      }
+
       .btn-start-full {
         width: 100%;
-        max-width: 380px;
+        max-width: 400px;
+        padding: 15px 28px;
+        font-size: 17.5px;
+      }
+
+      /* 表單元件電腦版等比例放大 */
+      .section-intro {
+        margin-bottom: 28px;
+        padding-left: 16px;
+      }
+
+      .section-intro h2 {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+
+      .section-intro p {
+        font-size: 15px;
+      }
+
+      .form-group {
+        margin-bottom: 26px;
+      }
+
+      label.q-label {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .req-tag {
+        font-size: 16px;
+      }
+
+      .opt-tag {
+        font-size: 13.5px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        padding: 12px 15px;
+        font-size: 15.5px;
+      }
+
+      input[type="date"] {
+        height: 49px;
+      }
+
+      textarea {
+        min-height: 96px;
+      }
+
+      .pill-option span {
+        padding: 10px 18px;
+        font-size: 15px;
+      }
+
+      .info-callout {
+        font-size: 14.5px;
+        padding: 14px 18px;
+      }
+
+      .sub-input-box {
+        padding: 16px 18px;
+      }
+
+      .sub-label {
+        font-size: 14.5px;
+        margin-bottom: 10px;
+      }
+
+      .btn-add-item {
+        padding: 9px 16px;
+        font-size: 14.5px;
+      }
+
+      .btn-remove-item {
+        padding: 11px 14px;
+        font-size: 13.5px;
+      }
+
+      .error-msg {
+        font-size: 13.5px;
+      }
+
+      .total-summary-box {
+        padding: 16px 20px;
+      }
+
+      .total-hours-text {
+        font-size: 18px;
+      }
+
+      .sport-breakdown {
+        font-size: 14.5px;
+      }
+
+      .success-badge {
+        font-size: 14.5px;
+        padding: 7px 16px;
+      }
+
+      .success-panel h2 {
+        font-size: 26px;
+      }
+
+      .success-panel p {
+        font-size: 16px;
+        max-width: 540px;
       }
 
       /* 階段 1~4：切換為「左進度導覽＋右表單」雙欄模式 */
@@ -1337,32 +1618,32 @@
       }
 
       body.desktop-form-mode .container {
-        max-width: 1220px;
-        margin: 30px auto 72px;
+        max-width: 1260px;
+        margin: 32px auto 76px;
       }
 
       .workspace-layout.has-sidebar {
         display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-        gap: 24px;
+        grid-template-columns: 285px minmax(0, 1fr);
+        gap: 26px;
         align-items: start;
       }
 
       .workspace-layout.has-sidebar .desktop-sidebar {
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 20px;
         position: sticky;
         top: 28px;
         background: var(--bg-card);
         border: 1px solid var(--border);
         border-radius: 16px;
         box-shadow: var(--shadow);
-        padding: 24px 20px;
+        padding: 26px 22px;
       }
 
       .workspace-layout.has-sidebar .card {
-        padding: 34px 36px;
+        padding: 38px 40px;
       }
 
       .mobile-only-prev {
@@ -1372,7 +1653,7 @@
       .sidebar-brand {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
         padding-bottom: 16px;
         border-bottom: 1px solid var(--border);
       }
@@ -1384,14 +1665,14 @@
       }
 
       .sidebar-brand-logo {
-        height: 26px;
+        height: 28px;
         width: auto;
         object-fit: contain;
         display: block;
       }
 
       .sidebar-brand-title {
-        font-size: 14px;
+        font-size: 15.5px;
         font-weight: 700;
         color: var(--brand-dark);
         letter-spacing: 0.02em;
@@ -1401,7 +1682,7 @@
         background: #f9fbfb;
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 12px 14px;
+        padding: 14px 16px;
       }
 
       .sidebar-progress-head {
@@ -1412,24 +1693,24 @@
       }
 
       .sidebar-progress-label {
-        font-size: 12px;
+        font-size: 13.5px;
         font-weight: 700;
         color: var(--text-sub);
       }
 
       .sidebar-progress-percent {
-        font-size: 15px;
+        font-size: 17px;
         font-weight: 800;
         color: var(--brand);
       }
 
       .sidebar-progress-box .progress-track {
-        margin-bottom: 8px;
-        height: 7px;
+        margin-bottom: 9px;
+        height: 8px;
       }
 
       .sidebar-remaining-text {
-        font-size: 12px;
+        font-size: 13px;
         color: var(--text-sub);
         font-weight: 500;
       }
@@ -1442,7 +1723,7 @@
       .sidebar-steps {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 7px;
       }
 
       .sidebar-step-item {
@@ -1451,10 +1732,10 @@
         background: transparent;
         border: 1.5px solid transparent;
         border-radius: 10px;
-        padding: 10px 12px;
+        padding: 11px 13px;
         display: flex;
         align-items: flex-start;
-        gap: 11px;
+        gap: 12px;
         font-family: inherit;
         cursor: default;
         transition: all 0.18s ease;
@@ -1481,13 +1762,13 @@
       }
 
       .sidebar-step-badge {
-        width: 24px;
-        height: 24px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 700;
         background: #e6eaed;
         color: var(--text-sub);
@@ -1509,18 +1790,18 @@
       .sidebar-step-text {
         display: flex;
         flex-direction: column;
-        gap: 1px;
+        gap: 2px;
         min-width: 0;
       }
 
       .sidebar-step-title {
-        font-size: 13.5px;
+        font-size: 15px;
         font-weight: 700;
         line-height: 1.35;
       }
 
       .sidebar-step-meta {
-        font-size: 11.5px;
+        font-size: 12.5px;
         color: var(--text-sub);
         font-weight: 500;
       }
@@ -1530,17 +1811,17 @@
       }
 
       .sidebar-footer {
-        padding-top: 14px;
+        padding-top: 15px;
         border-top: 1px solid var(--border);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
       }
 
       .btn-sidebar-back {
         width: 100%;
-        padding: 9px 12px;
-        font-size: 13px;
+        padding: 10px 14px;
+        font-size: 14px;
         font-weight: 600;
         color: var(--text-sub);
         background: #ffffff;
@@ -1558,7 +1839,7 @@
       }
 
       .sidebar-tip {
-        font-size: 11.5px;
+        font-size: 12.5px;
         color: var(--text-sub);
         line-height: 1.5;
         text-align: center;
@@ -1568,22 +1849,34 @@
       .desktop-form-row.cols-name-gender {
         display: grid;
         grid-template-columns: 1.45fr 1fr;
-        gap: 20px;
+        gap: 22px;
         align-items: start;
       }
 
       .cols-name-gender .pill-option span {
-        min-height: 45px;
+        min-height: 49px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0 22px;
+        padding: 0 24px;
       }
 
-      /* 階段 4：第 14 題表格寬度調整，完整顯示所有選項 */
+      /* 階段 4：第 14 題表格欄寬與字體放大，確保「休息 / 恢復」完整顯示 */
       .schedule-grid {
-        grid-template-columns: 56px repeat(7, minmax(92px, 1fr));
-        min-width: 700px;
+        grid-template-columns: 62px repeat(7, minmax(102px, 1fr));
+        min-width: 776px;
+      }
+
+      .sg-header {
+        font-size: 15px;
+      }
+
+      .sg-row-label {
+        font-size: 14px;
+      }
+
+      .sg-row-label.sg-grid-bottom {
+        font-size: 12px;
       }
 
       .sg-cell {
@@ -1591,23 +1884,28 @@
       }
 
       .sg-cell select {
-        padding: 7px 19px 7px 6px;
-        font-size: 12.5px;
+        padding: 8px 20px 8px 6px;
+        font-size: 13.5px;
+      }
+
+      .sg-cell input[type="number"] {
+        padding: 8px 4px;
+        font-size: 14px;
       }
 
       /* 階段 4：第 15 題 2x2 整齊卡片化，未展開也不顯空洞 */
       .vertical-slot-list {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px 14px;
+        gap: 14px 16px;
       }
 
       .slot-item-row {
         background: #f9fbfb;
         border: 1px solid var(--border);
         border-radius: 10px;
-        padding: 8px 10px;
-        min-height: 58px;
+        padding: 9px 12px;
+        min-height: 64px;
         transition: border-color 0.18s ease, background-color 0.18s ease;
       }
 
@@ -1617,11 +1915,12 @@
       }
 
       .slot-item-row .pill-option span {
-        padding: 9px 14px;
+        min-width: 78px;
+        padding: 10px 16px;
       }
 
       .slot-item-row input.slot-detail-input {
-        padding: 9px 12px;
+        padding: 10px 13px;
       }
 
       /* 電腦版滑鼠互動手感 */
@@ -1656,30 +1955,30 @@
       }
     }
 
-    /* 寬螢幕電腦（>= 1120px）：再並排生日與身高體重，避免中小筆電截斷提示字 */
-    @media (min-width: 1120px) {
+    /* 寬螢幕電腦（>= 1180px）：再並排生日與身高體重，確保放大字體後提示字完整顯示 */
+    @media (min-width: 1180px) {
       .workspace-layout.has-sidebar {
-        grid-template-columns: 272px minmax(0, 1fr);
+        grid-template-columns: 296px minmax(0, 1fr);
         gap: 28px;
       }
 
       .workspace-layout.has-sidebar .card {
-        padding: 36px 42px;
+        padding: 40px 44px;
       }
 
       .desktop-form-row.cols-birth-body {
         display: grid;
-        grid-template-columns: 0.9fr 1.55fr;
-        gap: 20px;
+        grid-template-columns: 0.85fr 1.6fr;
+        gap: 22px;
         align-items: start;
       }
 
       .cols-birth-body .form-row-2 {
-        gap: 12px;
+        gap: 14px;
       }
     }
 
-    /* ==================== 手機版規則（滿版無外框，擴大填寫空間） ==================== */
+    /* ==================== 手機版規則（滿版無外框，擴大填寫空間與防截字優化） ==================== */
     @media (max-width: 720px) {
       body {
         background-color: #ffffff;
@@ -1688,6 +1987,20 @@
       .progress-header {
         padding: 10px 16px;
         box-shadow: 0 2px 8px rgba(29, 36, 43, 0.04);
+      }
+
+      .brand-bar.with-progress {
+        flex-wrap: wrap;
+        row-gap: 6px;
+      }
+
+      .brand-bar.with-progress .remaining-badge {
+        font-size: 11.5px;
+        padding: 3px 10px;
+      }
+
+      .current-stage-label {
+        font-size: 14.5px;
       }
 
       .container {
@@ -1741,11 +2054,27 @@
       }
 
       .credentials-list li {
-        font-size: 12.5px;
+        font-size: 13px;
       }
 
       .price-group {
         align-items: flex-start;
+      }
+
+      .service-grid > li {
+        padding: 14px 15px;
+      }
+
+      .service-title {
+        font-size: 14.5px;
+      }
+
+      .service-points li {
+        font-size: 13.5px;
+      }
+
+      .service-points li::before {
+        top: 9px;
       }
 
       .form-row-2,
@@ -1762,6 +2091,23 @@
         border-radius: 10px;
       }
 
+      .race-row .btn-remove-item {
+        justify-self: end;
+        width: auto;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+
+      /* 手機版一週規劃表欄寬加寬，避免 16px 下拉選單切掉「休息 / 恢復」 */
+      .schedule-grid {
+        grid-template-columns: 58px repeat(7, minmax(112px, 1fr));
+        min-width: 842px;
+      }
+
+      .sg-cell select {
+        padding: 7px 22px 7px 6px;
+      }
+
       .step-dot-item span.step-text {
         display: none;
       }
@@ -1773,6 +2119,21 @@
 
       .swipe-hint {
         display: block;
+      }
+
+      .nav-actions .btn {
+        padding: 11px 16px;
+        font-size: 14.5px;
+      }
+
+      .btn-next,
+      .btn-submit {
+        min-width: 116px;
+      }
+
+      .btn-start-full {
+        padding: 14px 20px;
+        font-size: 16px;
       }
     }
   </style>
@@ -1936,39 +2297,64 @@
               </div>
               <ul class="service-grid">
                 <li>
-                  <span class="service-dot"></span>
-                  <div class="service-text">
+                  <div class="service-head">
+                    <span class="service-dot"></span>
                     <span class="service-title">週期化客製課表</span>
-                    <span class="service-desc">依生活作息量身排課，每週檢視並視需求微調（每週至多調整一次）</span>
                   </div>
+                  <ul class="service-points">
+                    <li>依個人生活作息與可練時段量身排課</li>
+                    <li>每週檢視執行狀況並微調（每週至多調整一次）</li>
+                  </ul>
                 </li>
                 <li>
-                  <span class="service-dot"></span>
-                  <div class="service-text">
+                  <div class="service-head">
+                    <span class="service-dot"></span>
                     <span class="service-title">訓練數據分析</span>
-                    <span class="service-desc">透過 TrainingPeaks 追蹤心率、功率、配速與體能負荷</span>
                   </div>
+                  <ul class="service-points">
+                    <li>透過 TrainingPeaks 追蹤訓練數據與分析</li>
+                    <li>持續監控體能累積與疲勞負荷管理</li>
+                  </ul>
                 </li>
                 <li>
-                  <span class="service-dot"></span>
-                  <div class="service-text">
+                  <div class="service-head">
+                    <span class="service-dot"></span>
                     <span class="service-title">比賽策略規劃</span>
-                    <span class="service-desc">賽前制定配速、配瓦區間與轉換區執行細節</span>
                   </div>
+                  <ul class="service-points">
+                    <li>賽前設定各段配速與配瓦目標區間</li>
+                    <li>規劃轉換區流程與賽道節奏配置</li>
+                  </ul>
                 </li>
                 <li>
-                  <span class="service-dot"></span>
-                  <div class="service-text">
+                  <div class="service-head">
+                    <span class="service-dot"></span>
                     <span class="service-title">賽事與日常補給諮詢</span>
-                    <span class="service-desc">依個人腸胃耐受度與賽道條件規劃補給策略</span>
                   </div>
+                  <ul class="service-points">
+                    <li>提供賽事與日常補給觀念諮詢與經驗分享</li>
+                    <li>結合長距離訓練實測，協助討論與微調個人補給方式</li>
+                  </ul>
                 </li>
-                <li class="service-highlight">
-                  <span class="service-dot"></span>
-                  <div class="service-text">
+                <li>
+                  <div class="service-head">
+                    <span class="service-dot"></span>
                     <span class="service-title">課表執行隨時諮詢</span>
-                    <span class="service-desc">對課表操作或訓練進行方式有疑問，隨時可透過 LINE 詢問教練</span>
                   </div>
+                  <ul class="service-points">
+                    <li>對課表操作、強度判讀或動作有疑問可隨時提問</li>
+                    <li>透過 LINE 與教練維持順暢的雙向溝通</li>
+                  </ul>
+                </li>
+                <li>
+                  <div class="service-head">
+                    <span class="service-dot"></span>
+                    <span class="service-title">賽後復盤與階段銜接</span>
+                  </div>
+                  <ul class="service-points">
+                    <li>完賽後回顧執行數據，檢討配速與賽中執行狀況</li>
+                    <li>規劃賽後恢復期與下一場目標賽事銜接</li>
+                  </ul>
                 </li>
               </ul>
             </div>
