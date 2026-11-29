@@ -1783,9 +1783,9 @@ button:active{transform:translateY(.5px)}
 
   .rpt-wrap{
     font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;
-    color:#1f2e26; padding:12mm 13mm;
+    color:#1f2e26; padding:0;
   }
-  .rpt-page{page-break-after:always;break-after:page;min-height:265mm;position:relative;box-sizing:border-box;padding:8mm 0 22mm}
+  .rpt-page{page-break-after:always;break-after:page;height:297mm;min-height:297mm;position:relative;box-sizing:border-box;padding:15mm 13mm 24mm;overflow:hidden}
   .rpt-page:last-child{page-break-after:auto;break-after:auto}
   .rpt-header{
     display:flex;
@@ -2227,8 +2227,8 @@ button:active{transform:translateY(.5px)}
 }
 
 @media print{
-  .rpt-page{min-height:0 !important;height:auto !important;max-height:none !important;overflow:visible !important;padding-top:8mm !important;padding-bottom:22mm !important;page-break-after:always;break-after:page}
-  .rpt-page:not(:first-child){padding-top:8mm !important}
+  .rpt-page{min-height:297mm !important;height:297mm !important;max-height:297mm !important;overflow:hidden !important;padding:15mm 13mm 24mm !important;page-break-after:always;break-after:page}
+  .rpt-page:not(:first-child){padding-top:15mm !important}
   .rpt-page .rpt-header{margin-top:0 !important}
   .rpt-page .rpt-header h1{min-height:1.2em}
   .rpt-page:last-child{page-break-after:auto;break-after:auto}
@@ -2263,7 +2263,7 @@ button:active{transform:translateY(.5px)}
   .rpt-chart-card svg{max-height:100px}
   .rpt-explain{font-size:10px;line-height:1.4;margin:4px 0 7px;color:#526257}
   .rpt-ai-box{font-size:10px !important;line-height:1.45 !important;padding:9px 11px !important;white-space:pre-line}
-  .rpt-footer{position:absolute;bottom:8mm;left:0;right:0}
+  .rpt-footer{position:absolute;bottom:10mm;left:13mm;right:13mm}
 }
 
 
@@ -4495,7 +4495,7 @@ function buildTrainingAnalyticsHtml(workouts,startIso,endIso,palette){
   const ifHtml=ifTotal?`<div class="rpt-analytics-table"><table><thead><tr><th>Workout IF 分組</th><th>累積時間</th><th>比例</th><th>課程數</th></tr></thead><tbody>${binData.map(b=>`<tr><td>${b.label}</td><td>${Math.round(b.mins/60)}h ${Math.round(b.mins%60)}m</td><td>${Math.round(b.mins/ifTotal*100)}%</td><td>${b.count}</td></tr>`).join('')}</tbody></table></div>`:`<p class="rpt-chart-note">本期沒有可用的 IF 數值，未生成 Workout IF 分組。</p>`;
   const weeklySummary=keys.map(k=>{const wk=weeks[k].workouts;const mins=wk.reduce((a,w)=>a+(Number(w.duration)||0),0);const tss=wk.reduce((a,w)=>a+(Number(w.tss)||0),0);const ifRows=wk.filter(w=>w.intensityFactor!==null&&w.intensityFactor!==undefined&&Number.isFinite(Number(w.intensityFactor)));const weightedIf=ifRows.length?ifRows.reduce((a,w)=>a+(Number(w.intensityFactor)*(Number(w.duration)||0)),0)/ifRows.reduce((a,w)=>a+(Number(w.duration)||0),0):null;return {k,mins,tss,weightedIf};});
   const weeklyLoadTable=`<div class="rpt-analytics-table"><table><thead><tr><th>週起始日</th><th>Volume（訓練時間）</th><th>Total Load（週 TSS）</th><th>時間加權平均 IF</th></tr></thead><tbody>${weeklySummary.map(x=>`<tr><td>${x.k}</td><td>${(x.mins/60).toFixed(1)} h</td><td>${Math.round(x.tss)}</td><td>${x.weightedIf!==null?x.weightedIf.toFixed(2):'—'}</td></tr>`).join('')}</tbody></table></div><p class="rpt-chart-note">Volume＝訓練時間；Total Load＝週累計 TSS；Intensity＝時間加權平均 IF。三者分別代表訓練量、負荷與強度，不應直接相加。</p>`;
-  return `<div class="rpt-page"><div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · TRAINING ANALYTICS</small><h1>訓練量與訓練強度分析</h1></div></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">每週訓練時數組成<span>WEEKLY TRAINING VOLUME</span></div>${svgStack()}<div class="rpt-chart-legend">${Object.keys(colors).map(sp=>`<span><i style="background:${colors[sp]}"></i>${labels[sp]}</span>`).join('')}</div><p class="rpt-chart-note">堆疊柱為各週訓練時間；週次依報告區間內實際 CSV 記錄產生，不補造未訓練週。</p></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">各運動項目累積訓練時間<span>SPORT PROGRESSION</span></div><div class="rpt-chart-grid">${['strength','swim','bike','run'].map(sp=>`<div class="rpt-chart-card"><h4>${labels[sp]} Progression</h4>${sportSvg(sp)}</div>`).join('')}</div></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">訓練時間分布<span>TIME DISTRIBUTION</span></div>${distribution}</div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">Volume／Intensity／Total Load<span>WEEKLY LOAD SUMMARY</span></div>${weeklyLoadTable}</div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">Workout IF 強度分布<span>INTENSITY FACTOR DISTRIBUTION</span></div>${ifHtml}<p class="rpt-chart-note"><strong>資料解讀限制：</strong>這是以單堂訓練的平均 IF 分組，將該堂全部時間歸入其 IF 分組的 Workout-level 分析，不代表真正的逐秒心率／功率／配速 Zone Time；每堂課內的暖身、間歇及恢復時間無法由摘要 IF 還原。</p></div><div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>TRAINING ANALYTICS</span></div></div>`;
+  return `<div class="rpt-page"><div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · TRAINING ANALYTICS</small><h1>訓練量與訓練強度分析</h1></div></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">每週訓練時數組成<span>WEEKLY TRAINING VOLUME</span></div>${svgStack()}<div class="rpt-chart-legend">${Object.keys(colors).map(sp=>`<span><i style="background:${colors[sp]}"></i>${labels[sp]}</span>`).join('')}</div><p class="rpt-chart-note">堆疊柱為各週訓練時間；週次依報告區間內實際 CSV 記錄產生，不補造未訓練週。</p></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">各運動項目累積訓練時間<span>SPORT PROGRESSION</span></div><div class="rpt-chart-grid">${['strength','swim','bike','run'].map(sp=>`<div class="rpt-chart-card"><h4>${labels[sp]} Progression</h4>${sportSvg(sp)}</div>`).join('')}</div></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">訓練時間分布<span>TIME DISTRIBUTION</span></div>${distribution}</div><div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 5 / 7 頁</span></div></div><div class="rpt-page"><div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · TRAINING ANALYTICS</small><h1>訓練量與訓練強度分析</h1></div></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">Volume／Intensity／Total Load<span>WEEKLY LOAD SUMMARY</span></div>${weeklyLoadTable}</div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">Workout IF 強度分布<span>INTENSITY FACTOR DISTRIBUTION</span></div>${ifHtml}<p class="rpt-chart-note"><strong>資料解讀限制：</strong>這是以單堂訓練的平均 IF 分組，將該堂全部時間歸入其 IF 分組的 Workout-level 分析，不代表真正的逐秒心率／功率／配速 Zone Time；每堂課內的暖身、間歇及恢復時間無法由摘要 IF 還原。</p></div><div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 6 / 7 頁</span></div></div>`;
 }
 
 function computeWeeklyReportMetrics(a,weekObj,rangeEndIso=null){
@@ -4891,14 +4891,14 @@ function printWeeklyPdf(){
   const series=buildAthleteSeries(a,chartStart,chartEnd).data;
   const weekStart=dayStart(new Date(w.date+'T00:00:00'));
   const daily=series.filter(d=>d.date>=reportStart&&d.date<=reportEnd);
-  const dayLabels=['一','二','三','四','五','六','日'];
   const maxTss=Math.max(10,...daily.map(d=>Number(d.TSS||0)));
-  const daySlot=286/Math.max(1,daily.length),barW=Math.max(2,Math.min(16,daySlot*.55));
-  const labelEvery=daily.length<=10?1:(daily.length<=21?3:(daily.length<=42?7:14));
-  const dailyBars=daily.map((d,i)=>{const x=22+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*68,y=88-h;const shortDate=String(d.date||'').slice(5).replace('-','/');const showLabel=(i%labelEvery===0||i===daily.length-1);return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${shortDate}：${Math.round(d.TSS||0)} TSS</title></rect>${showLabel?`<text x="${x+barW/2}" y="108" text-anchor="middle" font-size="${daily.length>42?6.5:7.5}" fill="#627067">${shortDate}</text>`:''}`}).join('');
-  const rpePts=daily.map((d,i)=>d.RPE?`${22+i*daySlot+daySlot/2},${88-(Number(d.RPE)/10)*68}`:null).filter(Boolean);
-  const rpeLine=rpePts.length>1?`<polyline points="${rpePts.join(' ')}" fill="none" stroke="#bd8751" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`:'';
-  const dailySvg=`<svg viewBox="0 0 330 120" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="20" y1="88" x2="315" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}</svg>`;
+  const dailyChartW=600, dailyL=26, dailyR=18, dailyPlotW=dailyChartW-dailyL-dailyR;
+  const daySlot=dailyPlotW/Math.max(1,daily.length),barW=Math.max(3,Math.min(18,daySlot*.52));
+  const labelEvery=daily.length<=8?1:(daily.length<=14?2:(daily.length<=28?4:7));
+  const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;const shortDate=String(d.date||'').slice(5).replace('-','/');const showLabel=(i%labelEvery===0||i===daily.length-1);return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${shortDate}：${Math.round(d.TSS||0)} TSS</title></rect>${showLabel?`<text x="${x+barW/2}" y="108" text-anchor="middle" font-size="9" fill="#627067">${shortDate}</text>`:''}`}).join('');
+  const rpePts=daily.map((d,i)=>d.RPE?`${dailyL+i*daySlot+daySlot/2},${88-(Number(d.RPE)/10)*66}`:null).filter(Boolean);
+  const rpeLine=rpePts.length>1?`<polyline points="${rpePts.join(' ')}" fill="none" stroke="#bd8751" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+  const dailySvg=`<svg viewBox="0 0 ${dailyChartW} 120" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="${dailyL}" y1="88" x2="${dailyChartW-dailyR}" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}</svg>`;
   // 28-day PMC trend: three daily vector lines, with the selected report week highlighted.
   const last28=buildAthleteSeries(a,dateMinus(reportEnd,27),reportEnd).data.slice(-28);
   const pmcW=600,pmcH=190,pmcL=34,pmcR=18,pmcT=24;
@@ -5029,7 +5029,7 @@ function printWeeklyPdf(){
             ${!sportEntries.some(s=>s.planMins>0||s.planKm>0)?`<div class="rpt-chart-note">目前只有總訓練時數具備預計值，分項目標未設定，因此不顯示分項達成率。</div>`:''}
           </div>
         </div>
-        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 1 / 3 頁</span></div>
+        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 1 / 7 頁</span></div>
       </div>
 
       <div class="rpt-page">
@@ -5043,7 +5043,7 @@ function printWeeklyPdf(){
           <div class="rpt-section-title" style="color:${palette.bg}">近四週 CTL／ATL／TSB 趨勢（PMC）<span>PERFORMANCE MANAGEMENT</span></div>
           ${pmcSvg}<div class="rpt-chart-note">每日曲線呈現 CTL、ATL 與 TSB；淡綠底標示報告區間。${m.isRealSeries?'':'目前為示意資料，請勿視為真實訓練負荷。'}</div>
         </div>
-        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 2 / 3 頁</span></div>
+        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 2 / 7 頁</span></div>
       </div>
 
       <div class="rpt-page">
@@ -5055,13 +5055,13 @@ function printWeeklyPdf(){
           <div class="rpt-box"><small>TSB 狀態值</small><strong>${m.tsb>=0?'+':''}${m.tsb.toFixed(1)}</strong><span class="rpt-sub">${fmtDelta(m.dTsb)||'區間末值'}</span></div>
         </div><p class="rpt-explain">CTL、ATL、TSB 為依 TSS 計算的負荷模型指標，用來觀察長期負荷、短期負荷與兩者差值；不直接等同於實際體能、疲勞診斷或比賽準備度。</p></div>
 
-        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 3 / 3 頁 · 報告日期：${fmtDate(new Date())}</span></div>
+        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 3 / 7 頁 · 報告日期：${fmtDate(new Date())}</span></div>
       </div>
 
       <div class="rpt-page">
         <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · DEVICE & SPORT ANALYSIS</small><h1>各運動項目設備數據摘要</h1></div></div>
         ${deviceSummary||'<div class="rpt-section"><p class="rpt-explain">本期沒有可用的心率或功率設備數據，因此隱藏設備分析。基本訓練摘要與負荷趨勢仍保留於前頁。</p></div>'}
-        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 4 / 5 頁</span></div>
+        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 4 / 7 頁</span></div>
       </div>
 
 
@@ -5069,7 +5069,7 @@ function printWeeklyPdf(){
       <div class="rpt-page">
         <div class="rpt-header" style="background:${palette.bg}"><div><small>KUANGYU STUDIO · COACH REVIEW</small><h1>教練判讀與下週調整建議</h1></div></div>
         <div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">教練建議<span>COACH REVIEW & NEXT STEPS</span></div><p class="rpt-explain">以下為依本期可取得資料整理的教練觀察與下週方向；請結合學員回報、課表內容與實際狀況，由負責教練確認後執行。</p><div class="rpt-ai-box" style="border-left:4px solid ${palette.bg}">${esc(adviceText)}</div></div>
-        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 5 / 5 頁</span></div>
+        <div class="rpt-footer"><span>KUANGYU STUDIO · Athlete Monitoring System</span><span>第 7 / 7 頁</span></div>
       </div>
     </div>
   `;
