@@ -1027,7 +1027,10 @@ button:active{transform:translateY(.5px)}
 }
 .profile-head h2{margin:2px 0 3px;font-size:23px;color:var(--ink);font-weight:800}
 .profile-head p{margin:0;color:var(--muted);font-size:13.5px;font-weight:550}
-.profile-actions{margin-left:auto;display:flex;gap:8px}
+ .profile-actions{margin-left:auto;display:flex;gap:8px}
+.profile-data-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 12px;padding:12px 14px;background:var(--paper);border:1px solid var(--theme-border);border-radius:12px}
+.profile-data-actions-label{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.profile-data-actions-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 /* Mobile-only non-sticky profile subnav (Hidden on desktop where sidebar holds it) */
 .mobile-profile-subnav{
@@ -2131,6 +2134,9 @@ button:active{transform:translateY(.5px)}
   /* Profile 3-column side-by-side detail cards on mobile */
   .profile-actions{width:100%;margin-left:0;margin-top:4px}
   .profile-actions .btn{flex:1;text-align:center}
+  .profile-data-actions{align-items:stretch;flex-direction:column;gap:8px;margin:12px 0;padding:10px}
+  .profile-data-actions-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .profile-data-actions-buttons .btn{width:100%;min-width:0;text-align:center;padding:9px 8px}
   .detail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .detail{padding:11px 8px;text-align:center}
   .detail small{font-size:11px;white-space:nowrap}
@@ -2416,6 +2422,16 @@ button:active{transform:translateY(.5px)}
         <button class="btn soft" id="editProfileBtn" onclick="editCurrentAthlete(this)">編輯學員資料</button>
       </div>
     </div>
+    <div class="profile-data-actions" aria-label="訓練資料操作">
+      <div class="profile-data-actions-label">訓練資料操作</div>
+      <input type="file" id="tpCsvInput" accept=".csv,text/csv" hidden onchange="handleTpCsvUpload(event)">
+      <div class="profile-data-actions-buttons">
+        <button class="btn primary" type="button" id="importCsvBtn" onclick="document.getElementById('tpCsvInput').click()">匯入 TP CSV</button>
+        <button class="btn outline" type="button" id="clearCsvBtn" hidden onclick="clearImportedCsv()">清除 CSV</button>
+        <button class="btn outline" type="button" id="btnExportCsv" onclick="exportWeeklyCsv(this)">匯出週報 CSV</button>
+        <button class="btn primary" type="button" id="btnExportPdf" onclick="openPdfModal(this)">匯出週報 PDF</button>
+      </div>
+    </div>
     <div class="profile-note-strip" id="pCoachNote">教練備註：尚無備註</div>
   </div>
 
@@ -2471,11 +2487,6 @@ button:active{transform:translateY(.5px)}
       <div>
         <h3>RPE 與訓練負荷共同監測</h3>
         <div class="sub">INTERNAL RPE vs EXTERNAL LOAD · RPE / sRPE / CTL / ATL / TSB</div>
-      </div>
-      <div class="chart-title-actions">
-        <input type="file" id="tpCsvInput" accept=".csv,text/csv" hidden onchange="handleTpCsvUpload(event)">
-        <button class="btn primary" type="button" id="importCsvBtn" onclick="document.getElementById('tpCsvInput').click()">匯入 TP CSV</button>
-        <button class="btn outline" type="button" id="clearCsvBtn" hidden onclick="clearImportedCsv()">清除 CSV</button>
       </div>
     </div>
 
@@ -2618,8 +2629,6 @@ button:active{transform:translateY(.5px)}
       </div>
       <div class="weekly-toolbar-right">
         <button class="btn soft" type="button" id="btnAddWeek" onclick="openWeekModal(null,this)">＋ 新增週次紀錄</button>
-        <button class="btn outline" type="button" id="btnExportCsv" onclick="exportWeeklyCsv(this)">匯出週報 CSV</button>
-        <button class="btn primary" type="button" id="btnExportPdf" onclick="openPdfModal(this)">匯出週報 PDF</button>
       </div>
     </div>
 
