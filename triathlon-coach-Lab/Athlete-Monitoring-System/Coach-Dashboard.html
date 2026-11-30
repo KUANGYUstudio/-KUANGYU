@@ -4904,12 +4904,18 @@ function printWeeklyPdf(){
   const chartDateKey=d=>isoKey(new Date(d.date));
   const chartDateLabel=d=>{const dt=new Date(d.date);return `${dt.getMonth()+1}/${dt.getDate()}`;};
   const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;const shortDate=chartDateLabel(d);return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${chartDateKey(d)}：${Math.round(d.TSS||0)} TSS</title></rect>`}).join('');
-  // Simple two-line weekly axis: week number above, date range below. No individual daily labels.
-  const weekGroups=[];
-  for(let i=0;i<daily.length;i+=7){const chunk=daily.slice(i,i+7),cx=dailyL+(i+chunk.length/2)*daySlot;weekGroups.push(`<text x="${cx}" y="101" text-anchor="middle" font-size="9" font-weight="600" fill="#627067">W${weekGroups.length+1}</text><text x="${cx}" y="113" text-anchor="middle" font-size="8" fill="#627067">${chartDateLabel(chunk[0])}–${chartDateLabel(chunk[chunk.length-1])}</text>`);}
+  // Daily axis: show each day number beneath its bar, with month labels under the first visible day of each month.
+  const dayLabels=daily.map((d,i)=>{
+    const dt=new Date(d.date+'T00:00:00');
+    const day=dt.getDate();
+    const x=dailyL+i*daySlot+daySlot/2;
+    const monthLabel=(i===0 || new Date(daily[i-1].date+'T00:00:00').getMonth()!==dt.getMonth())
+      ?dt.toLocaleString('en-US',{month:'short'}):'';
+    return `<text x="${x}" y="101" text-anchor="middle" font-size="9" fill="#627067">${day}</text>${monthLabel?`<text x="${x}" y="116" text-anchor="middle" font-size="8" fill="#627067">${monthLabel}</text>`:''}`;
+  }).join('');
   const rpePts=daily.map((d,i)=>d.RPE?`${dailyL+i*daySlot+daySlot/2},${88-(Number(d.RPE)/10)*66}`:null).filter(Boolean);
   const rpeLine=rpePts.length>1?`<polyline points="${rpePts.join(' ')}" fill="none" stroke="#bd8751" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'';
-  const dailySvg=`<svg viewBox="0 0 ${dailyChartW} 120" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="${dailyL}" y1="88" x2="${dailyChartW-dailyR}" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}${weekGroups.join('')}</svg>`;
+  const dailySvg=`<svg viewBox="0 0 ${dailyChartW} 128" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="${dailyL}" y1="88" x2="${dailyChartW-dailyR}" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}${dayLabels}</svg>`;
   // 28-day PMC trend: three daily vector lines, with the selected report week highlighted.
   const last28=buildAthleteSeries(a,dateMinus(reportEnd,27),reportEnd).data.slice(-28);
   const pmcW=600,pmcH=190,pmcL=34,pmcR=18,pmcT=24;
