@@ -4492,9 +4492,9 @@ function buildTrainingAnalyticsHtml(workouts,startIso,endIso,palette){
   rows.forEach(w=>{const k=weekKey(w.date);if(!weeks[k])weeks[k]={swim:0,bike:0,run:0,strength:0,other:0,workouts:[]};const sp=classifyWorkoutSport(w);weeks[k][sp]+=Number(w.duration)||0;weeks[k].workouts.push(w);});
   const keys=Object.keys(weeks).sort();
   const svgStack=()=>{
-    const W=760,H=280,L=42,R=16,T=18,B=48,PW=W-L-R,PH=H-T-B;const max=Math.max(60,...keys.map(k=>Object.keys(colors).reduce((a,sp)=>a+weeks[k][sp],0)));let out='';
+    const W=760,H=400,L=42,R=16,T=18,B=12,PW=W-L-R,PH=H-T-B;const max=Math.max(60,...keys.map(k=>Object.keys(colors).reduce((a,sp)=>a+weeks[k][sp],0)));let out='';
     for(let g=0;g<=4;g++){const yy=T+PH*g/4;const v=Math.round(max*(1-g/4));out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5ece4"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#647268">${Math.round(v/60)}h</text>`;}
-    const slot=PW/keys.length,bw=Math.max(10,Math.min(72,slot*.72));keys.forEach((k,i)=>{let y=T+PH;const total=Object.keys(colors).reduce((sum,sp)=>sum+weeks[k][sp],0);Object.keys(colors).forEach(sp=>{const v=weeks[k][sp];if(v<=0)return;const h=v/max*PH;y-=h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"/>`;});out+=`<text x="${L+i*slot+slot/2}" y="${H-25}" text-anchor="middle" font-size="10" fill="#647268">W${i+1}</text><text x="${L+i*slot+slot/2}" y="${H-8}" text-anchor="middle" font-size="9" fill="#647268">${k}</text>`;});
+    const slot=PW/keys.length,bw=Math.max(10,Math.min(72,slot*.72));keys.forEach((k,i)=>{let y=T+PH;const total=Object.keys(colors).reduce((sum,sp)=>sum+weeks[k][sp],0);Object.keys(colors).forEach(sp=>{const v=weeks[k][sp];if(v<=0)return;const h=v/max*PH;y-=h;out+=`<rect x="${L+i*slot+(slot-bw)/2}" y="${y}" width="${bw}" height="${h}" fill="${colors[sp]}"/>`;});});
     return `<svg viewBox="0 0 ${W} ${H}" class="rpt-analytics-svg" role="img" aria-label="每週各運動項目訓練時間堆疊圖">${out}</svg>`;
   };
   const totals={swim:0,bike:0,run:0,strength:0,other:0};rows.forEach(w=>totals[classifyWorkoutSport(w)]+=Number(w.duration)||0);const totalMins=Object.values(totals).reduce((a,v)=>a+v,0);
