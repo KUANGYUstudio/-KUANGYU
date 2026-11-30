@@ -2275,6 +2275,8 @@ button:active{transform:translateY(.5px)}
 
 .if-chart-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:5px 8px 10px;color:var(--muted);font-size:12px}.if-chart-controls label{display:flex;align-items:center;gap:8px}.if-chart-controls select{border:1px solid var(--theme-border);border-radius:7px;padding:5px 9px;background:var(--surface);color:var(--ink);font:inherit}.if-legend{display:flex;gap:14px;flex-wrap:wrap}.if-legend span{display:inline-flex;align-items:center;gap:5px}.if-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.if-detail{margin:4px 8px 8px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:9px;background:var(--surface);font-size:12px}.if-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}.if-detail-row{display:flex;justify-content:space-between;gap:10px}.if-detail-row b{color:var(--ink)}.if-detail-placeholder{color:var(--muted)}.if-point{cursor:pointer;stroke:#fff;stroke-width:1.5}.if-point.is-selected{stroke:#24364b;stroke-width:3; r:7}@media(max-width:600px){.if-detail-grid{grid-template-columns:1fr}}
 
+
+.rpt-if-bars{margin:10px 0 6px;font-size:10.5px}.rpt-if-row{display:grid;grid-template-columns:112px minmax(80px,1fr) 145px;align-items:center;gap:9px;margin:9px 0}.rpt-if-label{font-weight:600;color:#435448}.rpt-if-track{height:13px;background:#f0f4ef;border-radius:7px;overflow:hidden}.rpt-if-fill{height:100%;background:#72947c;border-radius:7px;min-width:0}.rpt-if-meta{color:#58685d;font-size:10px;text-align:right;white-space:nowrap}.rpt-if-note{font-size:9.5px;color:#718278;margin-top:8px}@media(max-width:600px){.rpt-if-row{grid-template-columns:100px minmax(60px,1fr);gap:6px}.rpt-if-meta{grid-column:2;text-align:left}}
 .rpt-analytics-svg{width:100%;height:auto;display:block;max-height:260px}.rpt-analytics-table{overflow:auto;margin:8px 0}.rpt-analytics-table table{width:100%;border-collapse:collapse;font-size:10.5px}.rpt-analytics-table th,.rpt-analytics-table td{padding:6px 8px;border-bottom:1px solid #e5ece4;text-align:left}.rpt-analytics-table th{background:#f3f7f2;color:#435448}.rpt-chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;margin:8px 0}.rpt-chart-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 </style></head>
 <body><div class="app">
@@ -4497,7 +4499,7 @@ function buildTrainingAnalyticsHtml(workouts,startIso,endIso,palette){
   const totals={swim:0,bike:0,run:0,strength:0,other:0};rows.forEach(w=>totals[classifyWorkoutSport(w)]+=Number(w.duration)||0);const totalMins=Object.values(totals).reduce((a,v)=>a+v,0);
   const distribution=`<div class="rpt-analytics-table"><table><thead><tr><th>運動項目</th><th>訓練時間</th><th>占總時間</th><th>訓練次數</th></tr></thead><tbody>${Object.keys(totals).filter(sp=>totals[sp]>0).map(sp=>`<tr><td><i style="display:inline-block;width:9px;height:9px;background:${colors[sp]};border-radius:2px;margin-right:6px"></i>${labels[sp]}</td><td>${Math.round(totals[sp]/60)}h ${Math.round(totals[sp]%60)}m</td><td>${totalMins?Math.round(totals[sp]/totalMins*100):0}%</td><td>${rows.filter(w=>classifyWorkoutSport(w)===sp).length}</td></tr>`).join('')}</tbody></table></div>`;
   const bins=[{label:'IF < 0.60',min:0,max:.6},{label:'IF 0.60–0.69',min:.6,max:.7},{label:'IF 0.70–0.79',min:.7,max:.8},{label:'IF 0.80–0.89',min:.8,max:.9},{label:'IF 0.90–0.99',min:.9,max:1},{label:'IF ≥ 1.00',min:1,max:Infinity}];const binData=bins.map(b=>{const matched=rows.filter(w=>w.intensityFactor!==null&&w.intensityFactor!==undefined&&Number.isFinite(Number(w.intensityFactor))&&Number(w.intensityFactor)>=b.min&&Number(w.intensityFactor)<b.max);const mins=matched.reduce((sum,w)=>sum+(Number(w.duration)||0),0);return {...b,mins,count:matched.length};});const ifTotal=binData.reduce((a,b)=>a+b.mins,0);
-  const ifHtml=ifTotal?`<div class="rpt-analytics-table"><table><thead><tr><th>Workout IF 分組</th><th>累積時間</th><th>比例</th><th>課程數</th></tr></thead><tbody>${binData.map(b=>`<tr><td>${b.label}</td><td>${Math.round(b.mins/60)}h ${Math.round(b.mins%60)}m</td><td>${Math.round(b.mins/ifTotal*100)}%</td><td>${b.count}</td></tr>`).join('')}</tbody></table></div>`:`<p class="rpt-chart-note">本期沒有可用的 IF 數值，未生成 Workout IF 分組。</p>`;
+  const ifHtml=ifTotal?`<div class="rpt-if-bars">${binData.map(b=>{const pct=ifTotal?b.mins/ifTotal*100:0;return `<div class="rpt-if-row"><div class="rpt-if-label">${b.label}</div><div class="rpt-if-track"><div class="rpt-if-fill" style="width:${pct}%;"></div></div><div class="rpt-if-meta">${Math.round(b.mins/60)}h ${Math.round(b.mins%60)}m · ${Math.round(pct)}% · ${b.count} 次</div></div>`}).join('')}<div class="rpt-if-note">每一組顯示累積時間、占比與訓練次數。</div></div>`:`<p class="rpt-chart-note">本期沒有可用的 IF 數值，未生成 Workout IF 分組。</p>`;
   const weeklySummary=keys.map(k=>{const wk=weeks[k].workouts;const mins=wk.reduce((a,w)=>a+(Number(w.duration)||0),0);const tss=wk.reduce((a,w)=>a+(Number(w.tss)||0),0);const ifRows=wk.filter(w=>w.intensityFactor!==null&&w.intensityFactor!==undefined&&Number.isFinite(Number(w.intensityFactor)));const weightedIf=ifRows.length?ifRows.reduce((a,w)=>a+(Number(w.intensityFactor)*(Number(w.duration)||0)),0)/ifRows.reduce((a,w)=>a+(Number(w.duration)||0),0):null;return {k,mins,tss,weightedIf};});
   const weeklyLoadTable=`<div class="rpt-analytics-table"><table><thead><tr><th>週起始日</th><th>Volume</th><th>Total Load（TSS）</th><th>時間加權平均 IF</th></tr></thead><tbody>${weeklySummary.map(x=>`<tr><td>${x.k}</td><td>${(x.mins/60).toFixed(1)} h</td><td>${Math.round(x.tss)}</td><td>${x.weightedIf!==null?x.weightedIf.toFixed(2):'—'}</td></tr>`).join('')}</tbody></table></div>`;
   return [`<div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">每週訓練量與分項時間<span>WEEKLY VOLUME</span></div>${svgStack()}<div class="rpt-chart-legend">${Object.keys(colors).map(sp=>`<span><i style="background:${colors[sp]}"></i>${labels[sp]}</span>`).join('')}</div><p class="rpt-chart-note">週次依本期實際 CSV 記錄產生，不補造未訓練週。圖表下方依序為週數與週起始日。</p>${distribution}</div>`, `<div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">週訓練量與強度摘要<span>VOLUME / INTENSITY / LOAD</span></div>${weeklyLoadTable}<p class="rpt-chart-note">Volume＝訓練時間；Total Load＝週累計 TSS；時間加權平均 IF＝有 IF 記錄課程的時間加權平均值。</p></div><div class="rpt-section"><div class="rpt-section-title" style="color:${palette.bg}">Workout IF 強度分布<span>INTENSITY FACTOR DISTRIBUTION</span></div>${ifHtml}<p class="rpt-chart-note"><strong>資料解讀限制：</strong>這是以單堂訓練的平均 IF 分組，將該堂全部時間歸入其 IF 分組的 Workout-level 分析，不代表真正的逐秒心率／功率／配速 Zone Time；每堂課內的暖身、間歇及恢復時間無法由摘要 IF 還原。</p></div>`];
@@ -4900,30 +4902,16 @@ function printWeeklyPdf(){
   const maxTss=Math.max(10,...daily.map(d=>Number(d.TSS||0)));
   const dailyChartW=600, dailyL=26, dailyR=18, dailyPlotW=dailyChartW-dailyL-dailyR;
   const daySlot=dailyPlotW/Math.max(1,daily.length),barW=Math.max(3,Math.min(18,daySlot*.52));
-  // Normalize mixed date inputs (Date objects or ISO date strings) without stringifying Date objects.
-  const chartLocalDate=d=>{
-    if(d.date instanceof Date)return new Date(d.date.getFullYear(),d.date.getMonth(),d.date.getDate());
-    const raw=String(d.date||'').slice(0,10);
-    const parts=raw.split('-').map(Number);
-    return parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):null;
-  };
-  const chartDateKey=d=>{const dt=chartLocalDate(d);return dt?`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`:'日期未提供';};
-  const chartDateLabel=d=>{const dt=chartLocalDate(d);return dt?`${dt.getMonth()+1}/${dt.getDate()}`:'日期未提供';};
-  const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${chartDateKey(d)}：${Math.round(d.TSS||0)} TSS</title></rect>`}).join('');
-  // Daily axis: show each day number beneath its bar; month labels only at the first day shown for each month.
-  const dayLabels=daily.map((d,i)=>{
-    const dt=chartLocalDate(d);
-    if(!dt)return '';
-    const day=dt.getDate();
-    const x=dailyL+i*daySlot+daySlot/2;
-    const prev= i>0 ? chartLocalDate(daily[i-1]) : null;
-    const monthLabel=(!prev || prev.getMonth()!==dt.getMonth() || prev.getFullYear()!==dt.getFullYear())
-      ?dt.toLocaleString('en-US',{month:'short'}):'';
-    return `<text x="${x}" y="101" text-anchor="middle" font-size="9" fill="#627067">${day}</text>${monthLabel?`<text x="${x}" y="116" text-anchor="middle" font-size="8" fill="#627067">${monthLabel}</text>`:''}`;
-  }).join('');
+  // Date values are Date objects; avoid String(Date) labels which include timezone text.
+  const chartDateKey=d=>isoKey(new Date(d.date));
+  const chartDateLabel=d=>{const dt=new Date(d.date);return `${dt.getMonth()+1}/${dt.getDate()}`;};
+  const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;const shortDate=chartDateLabel(d);return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${chartDateKey(d)}：${Math.round(d.TSS||0)} TSS</title></rect>`}).join('');
+  // Simple two-line weekly axis: week number above, date range below. No individual daily labels.
+  const weekGroups=[];
+  for(let i=0;i<daily.length;i+=7){const chunk=daily.slice(i,i+7),cx=dailyL+(i+chunk.length/2)*daySlot;weekGroups.push(`<text x="${cx}" y="101" text-anchor="middle" font-size="9" font-weight="600" fill="#627067">W${weekGroups.length+1}</text><text x="${cx}" y="113" text-anchor="middle" font-size="8" fill="#627067">${chartDateLabel(chunk[0])}–${chartDateLabel(chunk[chunk.length-1])}</text>`);}
   const rpePts=daily.map((d,i)=>d.RPE?`${dailyL+i*daySlot+daySlot/2},${88-(Number(d.RPE)/10)*66}`:null).filter(Boolean);
   const rpeLine=rpePts.length>1?`<polyline points="${rpePts.join(' ')}" fill="none" stroke="#bd8751" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'';
-  const dailySvg=`<svg viewBox="0 0 ${dailyChartW} 128" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="${dailyL}" y1="88" x2="${dailyChartW-dailyR}" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}${dayLabels}</svg>`;
+  const dailySvg=`<svg viewBox="0 0 ${dailyChartW} 120" role="img" aria-label="區間每日 TSS 與 RPE 圖表"><line x1="${dailyL}" y1="88" x2="${dailyChartW-dailyR}" y2="88" stroke="#dfe7de"/>${dailyBars}${rpeLine}${weekGroups.join('')}</svg>`;
   // 28-day PMC trend: three daily vector lines, with the selected report week highlighted.
   const last28=buildAthleteSeries(a,dateMinus(reportEnd,27),reportEnd).data.slice(-28);
   const pmcW=600,pmcH=190,pmcL=34,pmcR=18,pmcT=24;
