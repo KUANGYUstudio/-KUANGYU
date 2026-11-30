@@ -4900,16 +4900,24 @@ function printWeeklyPdf(){
   const maxTss=Math.max(10,...daily.map(d=>Number(d.TSS||0)));
   const dailyChartW=600, dailyL=26, dailyR=18, dailyPlotW=dailyChartW-dailyL-dailyR;
   const daySlot=dailyPlotW/Math.max(1,daily.length),barW=Math.max(3,Math.min(18,daySlot*.52));
-  // Date values are Date objects; avoid String(Date) labels which include timezone text.
-  const chartDateKey=d=>isoKey(new Date(d.date));
-  const chartDateLabel=d=>{const dt=new Date(d.date);return `${dt.getMonth()+1}/${dt.getDate()}`;};
-  const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;const shortDate=chartDateLabel(d);return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${chartDateKey(d)}：${Math.round(d.TSS||0)} TSS</title></rect>`}).join('');
-  // Daily axis: show each day number beneath its bar, with month labels under the first visible day of each month.
+  // Normalize mixed date inputs (Date objects or ISO date strings) without stringifying Date objects.
+  const chartLocalDate=d=>{
+    if(d.date instanceof Date)return new Date(d.date.getFullYear(),d.date.getMonth(),d.date.getDate());
+    const raw=String(d.date||'').slice(0,10);
+    const parts=raw.split('-').map(Number);
+    return parts.length===3&&parts.every(Number.isFinite)?new Date(parts[0],parts[1]-1,parts[2]):null;
+  };
+  const chartDateKey=d=>{const dt=chartLocalDate(d);return dt?`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`:'日期未提供';};
+  const chartDateLabel=d=>{const dt=chartLocalDate(d);return dt?`${dt.getMonth()+1}/${dt.getDate()}`:'日期未提供';};
+  const dailyBars=daily.map((d,i)=>{const x=dailyL+i*daySlot+(daySlot-barW)/2,h=(Number(d.TSS||0)/maxTss)*66,y=88-h;return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="#6f9278"><title>${chartDateKey(d)}：${Math.round(d.TSS||0)} TSS</title></rect>`}).join('');
+  // Daily axis: show each day number beneath its bar; month labels only at the first day shown for each month.
   const dayLabels=daily.map((d,i)=>{
-    const dt=new Date(d.date+'T00:00:00');
+    const dt=chartLocalDate(d);
+    if(!dt)return '';
     const day=dt.getDate();
     const x=dailyL+i*daySlot+daySlot/2;
-    const monthLabel=(i===0 || new Date(daily[i-1].date+'T00:00:00').getMonth()!==dt.getMonth())
+    const prev= i>0 ? chartLocalDate(daily[i-1]) : null;
+    const monthLabel=(!prev || prev.getMonth()!==dt.getMonth() || prev.getFullYear()!==dt.getFullYear())
       ?dt.toLocaleString('en-US',{month:'short'}):'';
     return `<text x="${x}" y="101" text-anchor="middle" font-size="9" fill="#627067">${day}</text>${monthLabel?`<text x="${x}" y="116" text-anchor="middle" font-size="8" fill="#627067">${monthLabel}</text>`:''}`;
   }).join('');
