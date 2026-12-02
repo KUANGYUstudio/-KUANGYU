@@ -747,6 +747,19 @@
       margin-left: 4px;
     }
 
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .field-hint a {
+      color: var(--brand-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     input[type="text"],
     input[type="email"],
     input[type="tel"],
@@ -776,7 +789,7 @@
     }
 
     select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235c6873' d='M6 8.8L1.2 4l1.1-1.1L6 6.6l3.7-3.7L10.8 4z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235c6873' d='M6 8.8L1.2 4l1.1-1.1L6 6.6l3.7-3.7L10.8 4z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       padding-right: 32px;
@@ -797,6 +810,10 @@
 
     .mt-10 {
       margin-top: 10px;
+    }
+
+    .mb-12 {
+      margin-bottom: 12px;
     }
 
     .mb-20 {
@@ -1207,14 +1224,22 @@
 
     .success-panel h2 {
       font-size: 22px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .success-panel p {
-      color: var(--text-sub);
-      font-size: 14px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 600;
       max-width: 480px;
-      margin: 0 auto 20px;
+      margin: 0 auto 10px;
+    }
+
+    .success-panel p.success-sub-note {
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 400;
+      margin-bottom: 0;
     }
 
     /* ==================== 電腦版專屬優化（>= 960px，等比例放大約 15%） ==================== */
@@ -1534,6 +1559,10 @@
         font-size: 13.5px;
       }
 
+      .field-hint {
+        font-size: 14px;
+      }
+
       input[type="text"],
       input[type="email"],
       input[type="tel"],
@@ -1608,8 +1637,12 @@
       }
 
       .success-panel p {
-        font-size: 16px;
+        font-size: 17px;
         max-width: 540px;
+      }
+
+      .success-panel p.success-sub-note {
+        font-size: 14.5px;
       }
 
       /* 階段 1~4：切換為「左進度導覽＋右表單」雙欄模式 */
@@ -2149,7 +2182,7 @@
           <span class="brand-divider"></span>
           <span class="brand-subtitle">線上一對一課表申請</span>
         </div>
-        <span class="remaining-badge" id="remainingBadge">共 <strong>4</strong> 個階段・<strong>17</strong> 題</span>
+        <span class="remaining-badge" id="remainingBadge">共 <strong>4</strong> 個階段・<strong>18</strong> 題</span>
       </div>
 
       <div class="progress-controls" id="progressControls">
@@ -2164,7 +2197,7 @@
           <div class="step-dot-item active" id="dot-1"><span class="step-num">1</span><span class="step-text">基本資料</span></div>
           <div class="step-dot-item" id="dot-2"><span class="step-num">2</span><span class="step-text">運動背景與目標</span></div>
           <div class="step-dot-item" id="dot-3"><span class="step-num">3</span><span class="step-text">TrainingPeaks 數據</span></div>
-          <div class="step-dot-item" id="dot-4"><span class="step-num">4</span><span class="step-text">一週規劃與作息</span></div>
+          <div class="step-dot-item" id="dot-4"><span class="step-num">4</span><span class="step-text">一週規劃與諮詢</span></div>
         </div>
       </div>
     </div>
@@ -2190,7 +2223,7 @@
           <div class="progress-track">
             <div class="progress-fill" id="sidebarProgressFill"></div>
           </div>
-          <div class="sidebar-remaining-text" id="sidebarRemainingBadge">剩餘 <strong>3</strong> 個階段・還有 <strong>17</strong> 題待填</div>
+          <div class="sidebar-remaining-text" id="sidebarRemainingBadge">剩餘 <strong>3</strong> 個階段・還有 <strong>18</strong> 題待填</div>
         </div>
 
         <nav class="sidebar-steps">
@@ -2221,8 +2254,8 @@
           <button type="button" class="sidebar-step-item" id="side-step-4" data-target-step="4" onclick="handleSidebarStepClick(4)">
             <span class="sidebar-step-badge">4</span>
             <span class="sidebar-step-text">
-              <span class="sidebar-step-title">一週規劃與作息</span>
-              <span class="sidebar-step-meta">題號 14 – 17</span>
+              <span class="sidebar-step-title">一週規劃與課前諮詢</span>
+              <span class="sidebar-step-meta">題號 14 – 18</span>
             </span>
           </button>
         </nav>
@@ -2370,8 +2403,8 @@
                 </div>
                 <div class="process-step-item">
                   <span class="process-step-num">STEP 02</span>
-                  <h4>2 個工作天內聯繫</h4>
-                  <p>教練檢視資料後，於兩個工作天內透過 LINE 與你聯繫。</p>
+                  <h4>課前視訊／工作室面談</h4>
+                  <p>教練審閱資料後，於 2 個工作天內透過 LINE 約定簡短諮詢，確認目標與開課細節。</p>
                 </div>
                 <div class="process-step-item">
                   <span class="process-step-num">STEP 03</span>
@@ -2398,8 +2431,8 @@
                   <div class="faq-answer">最低配合門檻為 1 個月（NT$ 6,000／月）。為確保訓練週期完整與安全，低於 4 週恕無法接單；若配合滿 1 個月後，剩餘備賽期不滿整月，則以 NT$ 1,500／週計算。</div>
                 </details>
                 <details class="faq-item">
-                  <summary>送出申請表後，多久會收到教練聯繫？</summary>
-                  <div class="faq-answer">接到你的表單資料後，教練將於 2 個工作天內透過 LINE 主動與你聯繫，確認訓練目標、付款方式與 TrainingPeaks 綁定連結。</div>
+                  <summary>送出申請表後，多久會收到教練聯繫？開課前會先面談嗎？</summary>
+                  <div class="faq-answer">收到你的表單資料後，教練將於 2 個工作天內透過個人 LINE 主動與你聯繫，先安排一次簡短的線上視訊或工作室面談，確認訓練目標、作息細節與付款方式，確認共識後再綁定 TrainingPeaks 正式開課。</div>
                 </details>
               </div>
             </div>
@@ -2456,17 +2489,18 @@
             </div>
 
             <div class="form-group">
-              <label class="q-label"><span class="q-index">05</span>LINE 顯示名稱與常用 Email<span class="req-tag">*</span></label>
+              <label class="q-label"><span class="q-index">05</span>LINE ID 與常用 Email<span class="req-tag">*</span></label>
               <div class="form-row-2">
                 <div>
-                  <input type="text" id="lineName" name="lineName" placeholder="LINE 顯示名稱（方便核對聯絡）" required />
-                  <div class="error-msg">請填寫 LINE 顯示名稱</div>
+                  <input type="text" id="lineName" name="lineName" placeholder="LINE ID（請填寫可搜尋的 ID）" required />
+                  <div class="error-msg">請填寫 LINE ID</div>
                 </div>
                 <div>
                   <input type="email" id="email" name="email" placeholder="常用 Email" required />
                   <div class="error-msg">請填寫有效的 Email</div>
                 </div>
               </div>
+              <div class="field-hint">教練將透過個人 LINE 主動加好友聯繫，請確認已開啟「允許利用 ID 加入好友」並關閉「阻擋訊息」。</div>
             </div>
 
             <div class="form-group">
@@ -2573,7 +2607,7 @@
             </div>
 
             <div class="info-callout mb-20">
-              請先至 <a href="https://www.trainingpeaks.com/" target="_blank" rel="noopener noreferrer">TrainingPeaks 官網</a> 免費申請帳號；完成註冊並送出表單後，教練將於 2 個工作天內透過 LINE 發送綁定連結給你。
+              請先至 <a href="[https://www.trainingpeaks.com/](https://www.trainingpeaks.com/)" target="_blank" rel="noopener noreferrer">TrainingPeaks 官網</a> 免費申請帳號；完成課前諮詢確認開課後，教練將透過 LINE 發送綁定連結給你。
             </div>
 
             <div class="form-group">
@@ -2623,11 +2657,11 @@
             </div>
           </section>
 
-          <!-- ==================== 階段 4：一週訓練規劃與作息 ==================== -->
+          <!-- ==================== 階段 4：一週訓練規劃、作息與課前諮詢 ==================== -->
           <section class="step-panel" data-step="4">
             <div class="section-intro">
-              <h2>四、一週訓練規劃與日常作息</h2>
-              <p>請填寫你一週每日早、午、晚的規劃與可用時間，以及平日可訓練時段。</p>
+              <h2>四、一週訓練規劃、作息與課前諮詢</h2>
+              <p>請填寫你一週的可用訓練時間、日常作息，以及課前視訊或面談方便時段。</p>
             </div>
 
             <div class="form-group">
@@ -2725,6 +2759,25 @@
               </div>
             </div>
 
+            <div class="form-group">
+              <label class="q-label"><span class="q-index">18</span>課前諮詢方式與方便時段<span class="req-tag">*</span></label>
+              <div class="info-callout mb-12">
+                正式開課前會先安排一次簡短的線上視訊或工作室面談，協助核對目標與排課細節。<br />
+                工作室位置參考：<a href="[https://maps.app.goo.gl/jWZQeb5p8wAi8gnk6](https://maps.app.goo.gl/jWZQeb5p8wAi8gnk6)" target="_blank" rel="noopener noreferrer">開啟 Google 地圖查看 KUANGYU STUDIO 位置</a>
+              </div>
+              <div class="mb-12">
+                <div class="pill-grid" data-required-radio="consultMethod">
+                  <label class="pill-option"><input type="radio" name="consultMethod" value="線上視訊" /><span>線上視訊</span></label>
+                  <label class="pill-option"><input type="radio" name="consultMethod" value="親臨工作室面談" /><span>親臨工作室面談</span></label>
+                </div>
+                <div class="error-msg">請選擇偏好的課前諮詢方式</div>
+              </div>
+              <div>
+                <input type="text" id="consultTime" name="consultTime" placeholder="請填寫 2～3 個近期方便約談的時段（例如：平日晚上 20:00 後、週六上午）" required />
+                <div class="error-msg">請填寫方便約談的時段</div>
+              </div>
+            </div>
+
             <div class="nav-actions">
               <button type="button" class="btn btn-prev" onclick="prevStep(4)">上一步</button>
               <button type="submit" class="btn btn-submit" id="submitBtn">確認送出</button>
@@ -2736,8 +2789,9 @@
         <!-- 送出成功畫面 -->
         <div class="success-panel" id="successPanel">
           <div class="success-badge">資料已成功送出</div>
-          <h2>感謝你的填寫，我們已收到線上課表申請資料</h2>
-          <p id="successSummaryText">教練團隊將於 2 個工作天內透過 LINE 與你聯繫後續安排。</p>
+          <h2>感謝您的填寫，我們已收到線上課表申請資料</h2>
+          <p id="successSummaryText">教練將於 2 個工作天內用 LINE 與您聯繫！</p>
+          <p class="success-sub-note">申請收執卡已同步寄送至您的信箱，若未收到可留意垃圾郵件匣。</p>
         </div>
       </div>
 
@@ -2748,7 +2802,7 @@
     // 預覽檢視模式：true = 暫時解除所有必填限制方便瀏覽；確認完畢改回 false 即恢復必填檢查
     const PREVIEW_MODE = true;
 
-    const GAS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbyTyaD8WnoFdc_i-1v4vW4DGBYXADuD6Pdw0V6iOnhd5PqGzicPK0jIRLCu50SZYEb7Cw/exec";
+    const GAS_ENDPOINT_URL = "[https://script.google.com/macros/s/AKfycbyTyaD8WnoFdc_i-1v4vW4DGBYXADuD6Pdw0V6iOnhd5PqGzicPK0jIRLCu50SZYEb7Cw/exec](https://script.google.com/macros/s/AKfycbyTyaD8WnoFdc_i-1v4vW4DGBYXADuD6Pdw0V6iOnhd5PqGzicPK0jIRLCu50SZYEb7Cw/exec)";
 
     const DAYS = [
       { key: "mon", label: "一" },
@@ -2769,10 +2823,10 @@
     const SPORT_OPTIONS = ["", "皆可", "游", "騎", "跑", "肌力", "休息 / 恢復"];
 
     const STAGE_META = {
-      1: { title: "階段 1 / 4：基本資料與聯絡資訊", remainingStages: 3, remainingQuestions: 17 },
-      2: { title: "階段 2 / 4：運動背景與目標設定", remainingStages: 2, remainingQuestions: 11 },
-      3: { title: "階段 3 / 4：TrainingPeaks 帳號與訓練數據", remainingStages: 1, remainingQuestions: 6 },
-      4: { title: "階段 4 / 4：一週訓練規劃與日常作息", remainingStages: 0, remainingQuestions: 4 }
+      1: { title: "階段 1 / 4：基本資料與聯絡資訊", remainingStages: 3, remainingQuestions: 18 },
+      2: { title: "階段 2 / 4：運動背景與目標設定", remainingStages: 2, remainingQuestions: 12 },
+      3: { title: "階段 3 / 4：TrainingPeaks 帳號與訓練數據", remainingStages: 1, remainingQuestions: 7 },
+      4: { title: "階段 4 / 4：一週規劃、作息與課前諮詢", remainingStages: 0, remainingQuestions: 5 }
     };
 
     let currentStep = 0;
@@ -3074,7 +3128,7 @@
       if (step === 0) {
         brandBar.classList.remove("with-progress");
         progressControls.classList.remove("visible");
-        document.getElementById("remainingBadge").innerHTML = "共 <strong>4</strong> 個階段・<strong>17</strong> 題";
+        document.getElementById("remainingBadge").innerHTML = "共 <strong>4</strong> 個階段・<strong>18</strong> 題";
         return;
       }
 
@@ -3396,7 +3450,9 @@
         totalMinutes: totalMinutes,
         restDays: getCheckedValues("restDays"),
         workType: document.getElementById("workType").value,
-        sleepHours: document.getElementById("sleepHours").value
+        sleepHours: document.getElementById("sleepHours").value,
+        consultMethod: document.querySelector('input[name="consultMethod"]:checked')?.value || "",
+        consultTime: document.getElementById("consultTime").value.trim()
       };
 
       try {
@@ -3427,7 +3483,7 @@
           dot.classList.add("done");
         }
         document.getElementById("successSummaryText").textContent =
-          `${payload.fullName || "學員"} 你好，你的每週可訓練總時數為 ${payload.totalHours} 小時（${payload.totalMinutes} 分鐘）。申請確認信已寄送至你的信箱，教練團隊檢視完畢後，將於 2 個工作天內透過 LINE 與你聯繫並傳送 TrainingPeaks 綁定連結。`;
+          "教練將於 2 個工作天內用 LINE 與您聯繫！";
         document.getElementById("successPanel").classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
