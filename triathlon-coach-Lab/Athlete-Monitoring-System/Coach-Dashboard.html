@@ -3053,13 +3053,21 @@ function openProfile(id){
 
 
 
-  setSubnavCurrent('sec-session-rpe');
-  renderSessionRpe(a);
+  /* Switch to the athlete profile first. Optional chart rendering must never
+     prevent navigation if an imported record contains an unexpected value. */
   showPage('profile');
+  setSubnavCurrent('sec-session-rpe');
   chartEnd=getLatestAthleteDate(a);
   chartStart=null;
-  renderLoadChart();
-  renderWeeklyVolume();
+  try{renderSessionRpe(a)}catch(err){
+    console.error('Session RPE render failed:',err);
+    const host=document.getElementById('sessionRpeList');
+    const chart=document.getElementById('sessionRpeWeekChart');
+    if(host)host.innerHTML='<div class="rpe-empty">RPE 資料暫時無法顯示，請檢查訓練紀錄。</div>';
+    if(chart)chart.innerHTML='<div class="session-rpe-empty-chart">圖表暫時無法顯示</div>';
+  }
+  try{renderLoadChart()}catch(err){console.error('Training load chart render failed:',err)}
+  try{renderWeeklyVolume()}catch(err){console.error('Weekly volume render failed:',err)}
 }
 
 function openAthleteModal(id=null,triggerBtn=null){
