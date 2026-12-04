@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KUANGYU Athlete Monitoring System｜Coach Dashboard</title>
+<title>KUANGYU Athlete Monitoring System｜Athlete Reports</title>
 <style>
 :root{
   --ink:#1b3126;
@@ -2283,15 +2283,11 @@ button:active{transform:translateY(.5px)}
 <body><div class="app">
 <aside class="sidebar">
   <div class="brand"><small>KUANGYU STUDIO</small><h2>ATHLETE<br><span>MONITORING SYSTEM</span></h2></div>
-  <div class="nav-label">COACH WORKSPACE</div>
+  <div class="nav-label">ATHLETE MANAGEMENT</div>
   <nav class="nav">
-    <button class="active" data-page="dashboard">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      教練工作台
-    </button>
-    <button data-page="athletes">
+    <button class="active" data-page="athletes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-      學員名單
+      學員總名單
     </button>
   </nav>
 
@@ -2325,78 +2321,12 @@ button:active{transform:translateY(.5px)}
 </header>
 
 <div class="content">
-<section class="page active" id="dashboard">
-  <div class="page-head">
-    <div>
-      <div class="eyebrow">COACH WORKSPACE</div>
-      <h1>教練工作台</h1>
-      <div class="sub">共同查看所有學員狀態；個別課表與評估由負責教練管理。示範資料可隨時清除，不會當成正式學員。</div>
-    </div>
-    <div class="head-actions">
-      <button class="btn outline" id="btnDashLoadDemo" onclick="loadDemoData(this)">載入示範學員</button>
-      <button class="btn soft" onclick="showPage('athletes')">管理學員名單 →</button>
-    </div>
-  </div>
-
-  <div class="grid stats">
-    <div class="card stat-card">
-      <div>
-        <div class="stat-label">管理中學員</div>
-        <div class="stat-num" id="countAthletes">0</div>
-      </div>
-      <div class="stat-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
-      </div>
-    </div>
-    <div class="card stat-card kpi-reports">
-      <div>
-        <div class="stat-label">今日已回報</div>
-        <div class="stat-num" id="countReports">0</div>
-      </div>
-      <div class="stat-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-      </div>
-    </div>
-    <div class="card stat-card kpi-alerts" id="statAlertsCard">
-      <div>
-        <div class="stat-label">待教練確認</div>
-        <div class="stat-num" id="countAlerts">0</div>
-      </div>
-      <div class="stat-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid two">
-    <div class="card roster-card">
-      <div class="card-head"><h3>學員今日狀態</h3><small>共同監控 · RPE 為單次訓練回報</small></div>
-      <div class="dashboard-coach-groups" id="dashboardRosterWrap">
-        <div id="dashboardRosterBody"></div>
-      </div>
-      <div id="dashboardEmpty" class="empty"><b>目前還沒有正式學員</b>這裡會顯示每位學員最新的恢復回報。<br>尚未回報的學員可以直接點選「提醒回報」。</div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h3>教練提醒</h3><small>跨教練自動判讀</small></div>
-      <div id="noticeArea" class="empty">目前沒有待確認事項。<br>學員有異常回報時，提醒會顯示在這裡。</div>
-    </div>
-  </div>
-
-  <div class="principle-strip">
-    <div class="principle-strip-text">
-      <strong>使用原則 · KUANGYU COACHING</strong>
-      <p>首頁以查看為主，不提供直接修改，避免誤觸。點入學員個人頁面後，才會依登入教練的權限顯示編輯功能。兩位教練可以互相查看與留言，但課表由負責教練管理。</p>
-    </div>
-    <button class="btn ghost-danger" onclick="clearDemoData()">清除所有示範學員</button>
-  </div>
-</section>
-
-<section class="page" id="athletes">
+<section class="page active" id="athletes">
   <div class="page-head">
     <div>
       <div class="eyebrow">ATHLETE MANAGEMENT</div>
-      <h1>學員名單</h1>
-      <div class="sub">依教練分組排列，直接點擊學員姓名即可進入專屬色系個人頁面檢視詳情。</div>
+      <h1>學員總名單</h1>
+      <div class="sub">依負責教練分組排列，點擊學員姓名即可進入個人頁面。</div>
     </div>
     <div class="head-actions">
       <button class="btn outline" id="btnListLoadDemo" onclick="loadDemoData(this)">載入示範學員</button>
@@ -2405,7 +2335,7 @@ button:active{transform:translateY(.5px)}
   </div>
 
   <div class="card roster-card">
-    <div class="card-head"><h3>學員列表</h3><small id="listCount">0 位學員</small></div>
+    <div class="card-head"><h3>學員總名單</h3><small id="listCount">0 位學員</small></div>
     <div class="coach-roster-groups" id="athletesRosterWrap">
       <div id="athleteRows"></div>
     </div>
@@ -2842,7 +2772,7 @@ function showPage(id){
   });
   const sideNav=document.getElementById('sideProfileNav');
   if(sideNav)sideNav.hidden=(id!=='profile');
-  document.getElementById('crumb').textContent=({dashboard:'教練工作台',athletes:'學員名單',profile:'學員個人頁面'})[id];
+  document.getElementById('crumb').textContent=({athletes:'學員總名單',profile:'學員個人頁面'})[id];
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -2976,17 +2906,9 @@ function buildCoachSections(activeList){
 
 function render(){
   let active=athletes.filter(a=>a.active!=='paused');
-  let alerts=active.filter(a=>evaluateAthleteStatus(a).level==='alert');
   const hasDemo=athletes.some(a=>a.isDemo);
 
-  document.getElementById('countAthletes').textContent=active.length;
-  document.getElementById('countReports').textContent=active.filter(a=>evaluateAthleteStatus(a).level!=='pending').length;
-  document.getElementById('countAlerts').textContent=alerts.length;
-
-  const alertCard=document.getElementById('statAlertsCard');
-  if(alertCard)alertCard.classList.toggle('has-alert',alerts.length>0);
-
-  ['btnDashLoadDemo','btnListLoadDemo'].forEach(id=>{
+  ['btnListLoadDemo'].forEach(id=>{
     const btn=document.getElementById(id);
     if(btn){
       btn.classList.toggle('is-active',hasDemo);
@@ -2995,62 +2917,6 @@ function render(){
   });
 
   const groups=buildCoachSections(active);
-
-  /* 1. Dashboard Borderless Grouped Roster */
-  const dashBody=document.getElementById('dashboardRosterBody');
-  const dashWrap=document.getElementById('dashboardRosterWrap');
-  dashWrap.style.display=active.length?'block':'none';
-  document.getElementById('dashboardEmpty').style.display=active.length?'none':'block';
-
-  dashBody.innerHTML=groups.map(g=>{
-    const memberRows=g.members.map(a=>{
-      const st=evaluateAthleteStatus(a);
-      const pending=st.level==='pending';
-      const rpeDisplay=a.rpe||a.fatigue||'—';
-      const reminded=a.lastReminder?('已提醒 '+new Date(a.lastReminder).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})):'尚未提醒';
-      const subLine=`${esc(a.sport)}${a.goal?' · '+esc(a.goal):''}`;
-      return `<tr class="athlete-row theme-${g.theme} ${pending?'is-pending':''}">
-        <td>
-          <div class="person">
-            <div class="initial theme-${g.theme}">${esc(initials(a.name))}</div>
-            <div>
-              <div class="person-title-row">
-                <button class="dashboard-name-link" onclick="openProfile('${a.id}')">${esc(a.name)}</button>
-                ${statusBadgeHtml(a,'mobile-inline-status',false)}
-              </div>
-              <small>${subLine}</small>
-            </div>
-          </div>
-        </td>
-        <td>${esc(rpeDisplay)}</td>
-        <td>${sleepScoreLabel(a)}</td>
-        <td>${esc(a.body||'—')}</td>
-        <td>${statusBadgeHtml(a,'',false)}</td>
-        <td>${pending?esc(reminded):'—'}</td>
-        <td class="dashboard-action-cell">${pending?`<button class="remind-btn ${a.lastReminder?'sent':''}" onclick="remindAthlete('${a.id}')">${a.lastReminder?'再次提醒':'提醒回報'}</button>`:'—'}</td>
-      </tr>`;
-    }).join('');
-    return `<section class="dashboard-coach-section theme-${g.theme}">
-      <div class="dashboard-coach-heading">
-        <strong>${esc(g.label)}</strong>
-        <span>${g.members.length} 位學員</span>
-      </div>
-      <div class="dashboard-coach-table-wrap">
-        <table class="dashboard-coach-table">
-          <thead><tr>
-            <th>學員</th>
-            <th>RPE</th>
-            <th>睡眠 /5</th>
-            <th>身體狀況</th>
-            <th>狀態</th>
-            <th>提醒紀錄</th>
-            <th>提醒</th>
-          </tr></thead>
-          <tbody>${memberRows}</tbody>
-        </table>
-      </div>
-    </section>`;
-  }).join('');
 
   /* 2. Athletes List Borderless Grouped Roster (No coach column, grouped like dashboard) */
   const listBody=document.getElementById('athleteRows');
@@ -3103,22 +2969,7 @@ function render(){
     </section>`;
   }).join('');
 
-  /* 3. Cross-Coach Alerts */
-  const noticeEl=document.getElementById('noticeArea');
-  noticeEl.classList.toggle('empty',alerts.length===0);
-  noticeEl.innerHTML=alerts.length?alerts.map(a=>{
-    const st=evaluateAthleteStatus(a);
-    return `<div class="notice" onclick="openProfile('${a.id}')" title="點擊查看學員詳情">
-      <span class="notice-alert-icon" aria-label="需要關注">!</span>
-      <div class="notice-content">
-        <div class="notice-top">
-          <strong class="notice-name">${esc(a.name)}</strong>
-          ${coachTagHtml(a.coach)}
-        </div>
-        <p>${esc(st.reason)}</p>
-      </div>
-    </div>`;
-  }).join(''):'目前沒有待確認事項。<br>學員有異常回報時，提醒會顯示在這裡。';
+
 }
 
 function renderSessionRpe(a){
