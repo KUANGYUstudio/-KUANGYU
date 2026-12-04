@@ -551,9 +551,10 @@ button:active{transform:translateY(.5px)}
 
 /* Independent coach sections in the full athlete list */
 .coach-roster-groups{
-  display:flex;
-  flex-direction:column;
-  gap:22px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:20px;
 }
 .coach-roster-section{
   min-width:0;
@@ -606,7 +607,7 @@ button:active{transform:translateY(.5px)}
 .coach-roster-table-wrap{width:100%;overflow-x:auto}
 .coach-roster-table{
   width:100%;
-  min-width:760px;
+  min-width:0;
   table-layout:fixed;
   border-collapse:collapse;
   text-align:left;
@@ -624,12 +625,8 @@ button:active{transform:translateY(.5px)}
 .coach-roster-table td:first-child{padding-left:22px}
 .coach-roster-table th:last-child,
 .coach-roster-table td:last-child{padding-right:22px}
-.coach-roster-table th:nth-child(1){width:22%;text-align:left}
-.coach-roster-table th:nth-child(2){width:25%;text-align:left}
-.coach-roster-table th:nth-child(3){width:10%;text-align:center}
-.coach-roster-table th:nth-child(4){width:11%;text-align:center}
-.coach-roster-table th:nth-child(5){width:18%;text-align:center}
-.coach-roster-table th:nth-child(6){width:14%;text-align:center}
+.coach-roster-table th:nth-child(1){width:42%;text-align:left}
+.coach-roster-table th:nth-child(2){width:58%;text-align:left}
 .coach-roster-table td{
   padding:14px 12px;
   font-size:14px;
@@ -637,17 +634,13 @@ button:active{transform:translateY(.5px)}
   border-bottom:1px solid var(--line-soft);
 }
 .coach-roster-table tbody tr:last-child td{border-bottom:0}
-.coach-roster-table td:nth-child(3),
-.coach-roster-table td:nth-child(4),
-.coach-roster-table td:nth-child(5),
-.coach-roster-table td:nth-child(6){text-align:center}
 .coach-roster-section.theme-kuangwu .coach-roster-table tbody tr:hover td{background:var(--kw-tint)}
 .coach-roster-section.theme-yufan .coach-roster-table tbody tr:hover td{background:var(--yf-tint)}
 .coach-roster-section.theme-other .coach-roster-table tbody tr:hover td{background:#f5f8f3}
-@media(max-width:760px){
-  .coach-roster-groups{gap:16px}
+@media(max-width:900px){
+  .coach-roster-groups{grid-template-columns:1fr;gap:16px}
   .coach-roster-heading{padding:14px 16px}
-  .coach-roster-table{min-width:720px}
+  .coach-roster-table{min-width:0}
 }
 
 
@@ -2127,9 +2120,6 @@ button:active{transform:translateY(.5px)}
   #athletesRosterTable tr.athlete-row td:nth-child(3){grid-column:1 / 2}
   #athletesRosterTable tr.athlete-row td:nth-child(4){grid-column:2 / 3}
   #athletesRosterTable tr.athlete-row td:nth-child(5){grid-column:3 / 4}
-  #athletesRosterTable tr.athlete-row td:nth-child(3)::before{content:"RPE";display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
-  #athletesRosterTable tr.athlete-row td:nth-child(4)::before{content:"睡眠";display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
-  #athletesRosterTable tr.athlete-row td:nth-child(5)::before{content:"身體狀況";display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-bottom:2px}
 
   /* Profile 3-column side-by-side detail cards on mobile */
   .profile-actions{width:100%;margin-left:0;margin-top:4px}
@@ -2326,7 +2316,7 @@ button:active{transform:translateY(.5px)}
     <div>
       <div class="eyebrow">ATHLETE MANAGEMENT</div>
       <h1>學員總名單</h1>
-      <div class="sub">依負責教練分組排列，點擊學員姓名即可進入個人頁面。</div>
+      <div class="sub">依負責教練分組排列，查看學員與目標／賽事。點擊姓名即可進入個人頁面。</div>
     </div>
     <div class="head-actions">
       <button class="btn outline" id="btnListLoadDemo" onclick="loadDemoData(this)">載入示範學員</button>
@@ -2927,25 +2917,16 @@ function render(){
 
   listBody.innerHTML=groups.map(g=>{
     const memberRows=g.members.map(a=>{
-      const rpeVal=a.rpe||a.fatigue;
       return `<tr class="athlete-row theme-${g.theme}">
         <td>
           <div class="person">
             <div class="initial theme-${g.theme}">${esc(initials(a.name))}</div>
-            <div>
-              <div class="person-title-row">
-                <button class="dashboard-name-link" onclick="openProfile('${a.id}')">${esc(a.name)}</button>
-                ${statusBadgeHtml(a,'mobile-inline-status',false)}
-              </div>
-              <small>${esc(a.sport)}</small>
+            <div class="person-title-row">
+              <button class="dashboard-name-link" onclick="openProfile('${a.id}')">${esc(a.name)}</button>
             </div>
           </div>
         </td>
         <td>${esc(a.goal||'尚未設定目標')}</td>
-        <td>${rpeVal?esc(rpeVal)+'/10':'—'}</td>
-        <td>${sleepScoreLabel(a)}</td>
-        <td>${esc(a.body||'—')}</td>
-        <td>${statusBadgeHtml(a,'',false)}</td>
       </tr>`;
     }).join('');
     return `<section class="coach-roster-section theme-${g.theme}">
@@ -2957,11 +2938,7 @@ function render(){
         <table class="coach-roster-table">
           <thead><tr>
             <th>學員</th>
-            <th>目標／比賽</th>
-            <th>RPE</th>
-            <th>睡眠 /5</th>
-            <th>身體狀況</th>
-            <th>狀態</th>
+            <th>目標／賽事</th>
           </tr></thead>
           <tbody>${memberRows}</tbody>
         </table>
