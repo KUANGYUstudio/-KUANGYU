@@ -2982,7 +2982,12 @@ function renderSessionRpe(a){
   }).join('');
   if(!chart)return;
   if(!dated.length){chart.innerHTML='<div class="session-rpe-empty-chart">訓練日期不足，無法繪製週分布</div>';return;}
-  const latest=dated.map(r=>String(r.date)).sort().at(-1);
+  // 以最近一筆「已回報 RPE」的訓練日期決定週區間，
+  // 避免最新一筆尚未回報的課程把圖表推進下一週，造成已回報資料落在圖表範圍之外。
+  const scoredDates=dated
+    .filter(r=>r.rpe!==undefined&&r.rpe!==null&&r.rpe!==''&&Number.isFinite(Number(r.rpe)))
+    .map(r=>String(r.date));
+  const latest=(scoredDates.length?scoredDates:dated.map(r=>String(r.date))).sort().at(-1);
   const latestDate=new Date(latest+'T00:00:00');
   const monday=new Date(latestDate);
   monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
