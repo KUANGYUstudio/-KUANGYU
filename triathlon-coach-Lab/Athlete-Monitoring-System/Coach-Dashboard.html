@@ -556,6 +556,7 @@ button:active{transform:translateY(.5px)}
   align-items:start;
   gap:20px;
 }
+#athleteRows{display:contents}
 .coach-roster-section{
   min-width:0;
   overflow:hidden;
@@ -2911,7 +2912,7 @@ function render(){
   /* 2. Athletes List Borderless Grouped Roster (No coach column, grouped like dashboard) */
   const listBody=document.getElementById('athleteRows');
   const listWrap=document.getElementById('athletesRosterWrap');
-  listWrap.style.display=active.length?'flex':'none';
+  listWrap.style.display=active.length?'grid':'none';
   document.getElementById('listEmpty').style.display=active.length?'none':'block';
   document.getElementById('listCount').textContent=active.length+' 位學員';
 
@@ -4998,3 +4999,22 @@ render();
 renderLoadChart();
 renderWeeklyVolume();
 </script></body></html>
+<style id="roster-two-column-layout-fix">
+@media (min-width: 901px) {
+  #athletesRosterWrap.coach-roster-groups {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    gap: 20px;
+  }
+  #athletesRosterWrap #athleteRows { display: contents !important; }
+  #athletesRosterWrap .coach-roster-section { min-width: 0; width: 100%; }
+}
+@media (max-width: 900px) {
+  #athletesRosterWrap.coach-roster-groups {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+  #athletesRosterWrap #athleteRows { display: contents !important; }
+}
+</style>
