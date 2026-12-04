@@ -2284,7 +2284,7 @@ button:active{transform:translateY(.5px)}
 .session-rpe-week-chart{height:300px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:stretch;padding:8px 2px 0}
 .session-rpe-day{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:stretch}
 .session-rpe-day-bars{height:250px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--theme-border);background:repeating-linear-gradient(to top,transparent 0,transparent calc(10% - 1px),var(--theme-soft) calc(10% - 1px),var(--theme-soft) 10%)}
-.session-rpe-bar{width:min(18px,28%);min-width:5px;border-radius:4px 4px 0 0;position:relative;flex:0 1 18px;max-height:100%;cursor:help}
+.session-rpe-bar{width:min(18px,28%);min-width:5px;border-radius:4px 4px 0 0;position:relative;flex:0 0 18px;max-height:100%;cursor:help}
 .session-rpe-bar.no-score{height:3px!important;background:transparent;border:1px dashed var(--muted);border-radius:3px}
 .session-rpe-day-label{font-size:10px;color:var(--muted);text-align:center;margin-top:7px;white-space:nowrap}
 .session-rpe-day-date{font-size:9px;color:var(--muted);text-align:center}
@@ -2996,7 +2996,8 @@ function renderSessionRpe(a){
       const hasScore=r.rpe!==undefined&&r.rpe!==null&&r.rpe!==''&&Number.isFinite(Number(r.rpe));
       const score=hasScore?Math.max(0,Math.min(10,Number(r.rpe))):null;
       const title=`${r.sessionName||r.type||'訓練'}｜${sportLabels[sport]||'其他'}｜RPE ${hasScore?score:'尚未回報'}`;
-      return `<div class="session-rpe-bar ${hasScore?'':'no-score'}" style="height:${hasScore?score*10:1}%;background:${hasScore?color:'transparent'}" title="${esc(title)}" aria-label="${esc(title)}"></div>`;
+      const barHeight=hasScore?Math.max(22,score*22):3;
+      return `<div class="session-rpe-bar ${hasScore?'':'no-score'}" style="height:${barHeight}px;min-height:${barHeight}px;background:${hasScore?color:'transparent'}" title="${esc(title)}" aria-label="${esc(title)}"></div>`;
     }).join('');
     return `<div class="session-rpe-day"><div class="session-rpe-day-bars">${bars}</div><div class="session-rpe-day-label">${dayNames[i]}</div><div class="session-rpe-day-date">${date.slice(5).replace('-','/')}</div></div>`;
   }).join('');
