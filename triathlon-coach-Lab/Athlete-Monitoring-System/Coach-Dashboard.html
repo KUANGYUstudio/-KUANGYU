@@ -2281,9 +2281,10 @@ button:active{transform:translateY(.5px)}
 .session-rpe-name{font-size:13px}
 .session-rpe-meta{font-size:11px}
 .session-rpe-score{font-size:17px;padding:4px 5px}
-.session-rpe-week-chart{height:300px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:stretch;padding:8px 2px 0}
+.session-rpe-week-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.session-rpe-week-chart{height:300px;width:100%;min-width:560px;box-sizing:border-box;display:grid;grid-template-columns:repeat(7,minmax(72px,1fr));gap:7px;align-items:stretch;padding:8px 2px 0}
 .session-rpe-day{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:stretch}
-.session-rpe-day-bars{height:250px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--theme-border);background:repeating-linear-gradient(to top,transparent 0,transparent calc(10% - 1px),var(--theme-soft) calc(10% - 1px),var(--theme-soft) 10%)}
+.session-rpe-day-bars{height:250px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;overflow-x:auto;overflow-y:hidden;border-bottom:1px solid var(--theme-border);background:repeating-linear-gradient(to top,transparent 0,transparent calc(10% - 1px),var(--theme-soft) calc(10% - 1px),var(--theme-soft) 10%)}
 .session-rpe-bar{width:min(18px,28%);min-width:5px;border-radius:4px 4px 0 0;position:relative;flex:0 0 18px;max-height:100%;cursor:help}
 .session-rpe-bar.no-score{height:3px!important;background:transparent;border:1px dashed var(--muted);border-radius:3px}
 .session-rpe-day-label{font-size:10px;color:var(--muted);text-align:center;margin-top:7px;white-space:nowrap}
@@ -2415,8 +2416,10 @@ button:active{transform:translateY(.5px)}
       </div>
       <div class="session-rpe-week-panel">
         <div class="session-rpe-panel-title">每週 RPE 分布 <span>1–10</span></div>
-        <div id="sessionRpeWeekChart" class="session-rpe-week-chart">
-          <div class="rpe-empty">匯入訓練紀錄後顯示每週 RPE。</div>
+        <div class="session-rpe-week-scroll">
+          <div id="sessionRpeWeekChart" class="session-rpe-week-chart">
+            <div class="rpe-empty">匯入訓練紀錄後顯示每週 RPE。</div>
+          </div>
         </div>
         <div class="session-rpe-legend">
           <span><i style="background:#5796c9"></i>游泳</span>
