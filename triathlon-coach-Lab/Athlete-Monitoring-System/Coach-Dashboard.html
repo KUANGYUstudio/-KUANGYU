@@ -2905,6 +2905,15 @@ function buildCoachSections(activeList){
   return groups;
 }
 
+/* Delegated roster navigation: reliable even after the roster is re-rendered. */
+document.addEventListener('click',function(event){
+  const button=event.target.closest('.dashboard-name-link[data-athlete-id]');
+  if(!button)return;
+  event.preventDefault();
+  const athleteId=button.getAttribute('data-athlete-id');
+  if(athleteId)openProfile(athleteId);
+});
+
 function render(){
   let active=athletes.filter(a=>a.active!=='paused');
   const hasDemo=athletes.some(a=>a.isDemo);
@@ -2933,7 +2942,7 @@ function render(){
           <div class="person">
             <div class="initial theme-${g.theme}">${esc(initials(a.name))}</div>
             <div class="person-title-row">
-              <button class="dashboard-name-link" onclick="openProfile('${a.id}')">${esc(a.name)}</button>
+              <button type="button" class="dashboard-name-link" data-athlete-id="${esc(a.id)}">${esc(a.name)}</button>
             </div>
           </div>
         </td>
