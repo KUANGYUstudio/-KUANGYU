@@ -2270,6 +2270,29 @@ button:active{transform:translateY(.5px)}
 .rpt-if-bars{margin:10px 0 6px;font-size:10.5px}.rpt-if-row{display:grid;grid-template-columns:112px minmax(80px,1fr) 145px;align-items:center;gap:9px;margin:9px 0}.rpt-if-label{font-weight:600;color:#435448}.rpt-if-track{height:13px;background:#f0f4ef;border-radius:7px;overflow:hidden}.rpt-if-fill{height:100%;background:#72947c;border-radius:7px;min-width:0}.rpt-if-meta{color:#58685d;font-size:10px;text-align:right;white-space:nowrap}.rpt-if-note{font-size:9.5px;color:#718278;margin-top:8px}@media(max-width:600px){.rpt-if-row{grid-template-columns:100px minmax(60px,1fr);gap:6px}.rpt-if-meta{grid-column:2;text-align:left}}
 .rpt-analytics-svg{width:100%;height:auto;display:block;max-height:260px}.rpt-analytics-table{overflow:auto;margin:8px 0}.rpt-analytics-table table{width:100%;border-collapse:collapse;font-size:10.5px}.rpt-analytics-table th,.rpt-analytics-table td{padding:6px 8px;border-bottom:1px solid #e5ece4;text-align:left}.rpt-analytics-table th{background:#f3f7f2;color:#435448}.rpt-chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;margin:8px 0}.rpt-chart-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .rpt-weekly-volume-layout{display:grid;grid-template-columns:40% 60%;gap:12px;align-items:start;margin-top:8px}.rpt-weekly-volume-chart{min-width:0}.rpt-weekly-volume-table{min-width:0}.rpt-weekly-volume-chart .rpt-analytics-svg{max-height:none}.rpt-weekly-volume-table .rpt-analytics-table{margin:0}.rpt-weekly-volume-table table{font-size:10px}.rpt-weekly-volume-table th,.rpt-weekly-volume-table td{padding:6px 5px;text-align:center}.rpt-weekly-volume-layout .rpt-chart-legend{display:none}@media(max-width:700px){.rpt-weekly-volume-layout{grid-template-columns:1fr}}
+
+
+/* Session RPE: compact records + per-workout weekly bars */
+.session-rpe-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-top:14px}
+.session-rpe-list-panel,.session-rpe-week-panel{min-width:0;border:1px solid var(--theme-soft);background:var(--theme-surface);border-radius:12px;padding:14px}
+.session-rpe-panel-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:750;color:var(--ink);margin-bottom:10px}
+.session-rpe-panel-title span{font-size:11px;color:var(--muted);font-weight:650}
+.session-rpe-list{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:3px}
+.session-rpe-row{grid-template-columns:minmax(0,1fr) 76px;gap:9px;padding:9px 10px}
+.session-rpe-name{font-size:13px}
+.session-rpe-meta{font-size:11px}
+.session-rpe-score{font-size:17px;padding:4px 5px}
+.session-rpe-week-chart{height:300px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:stretch;padding:8px 2px 0}
+.session-rpe-day{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:stretch}
+.session-rpe-day-bars{height:250px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--theme-border);background:repeating-linear-gradient(to top,transparent 0,transparent calc(10% - 1px),var(--theme-soft) calc(10% - 1px),var(--theme-soft) 10%)}
+.session-rpe-bar{width:min(18px,28%);min-width:5px;border-radius:4px 4px 0 0;position:relative;flex:0 1 18px;max-height:100%;cursor:help}
+.session-rpe-bar.no-score{height:3px!important;background:transparent;border:1px dashed var(--muted);border-radius:3px}
+.session-rpe-day-label{font-size:10px;color:var(--muted);text-align:center;margin-top:7px;white-space:nowrap}
+.session-rpe-day-date{font-size:9px;color:var(--muted);text-align:center}
+.session-rpe-legend{display:flex;flex-wrap:wrap;gap:9px 12px;margin-top:10px;font-size:10px;color:var(--muted)}
+.session-rpe-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.session-rpe-empty-chart{height:100%;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:900px){.session-rpe-layout{grid-template-columns:1fr}.session-rpe-week-chart{height:260px}.session-rpe-day-bars{height:210px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -2292,8 +2315,7 @@ button:active{transform:translateY(.5px)}
       </div>
     </div>
     <div class="side-subnav-list" id="sideSubnavList">
-      <button type="button" data-sec="sec-recovery" class="is-current" onclick="scrollToSection('sec-recovery')">今日恢復總覽</button>
-      <button type="button" data-sec="sec-session-rpe" onclick="scrollToSection('sec-session-rpe')">單次訓練 RPE</button>
+<button type="button" data-sec="sec-session-rpe" onclick="scrollToSection('sec-session-rpe')">單次訓練 RPE</button>
       <button type="button" data-sec="sec-load-chart" onclick="scrollToSection('sec-load-chart')">負荷與 RPE 趨勢</button>
       <button type="button" data-sec="sec-weekly" onclick="scrollToSection('sec-weekly')">週訓練量追蹤</button>
     </div>
@@ -2379,42 +2401,31 @@ button:active{transform:translateY(.5px)}
     <button type="button" data-sec="sec-weekly" onclick="scrollToSection('sec-weekly')">週訓練量追蹤</button>
   </nav>
 
-  <div class="card recovery-overview-card section-gap scroll-anchor" id="sec-recovery">
-    <div class="card-head">
-      <div>
-        <h3>今日恢復總覽與監控摘要</h3>
-        <div class="sub">DAILY RECOVERY · 整合今日主觀指標與系統自動判讀建議</div>
-      </div>
-      <small>DAILY STATUS</small>
-    </div>
-
-    <div class="grid detail-grid">
-      <div class="detail"><small>RPE</small><strong id="pFatigue">尚未回報</strong></div>
-      <div class="detail"><small>睡眠品質</small><strong id="pSleep">—</strong></div>
-      <div class="detail"><small>身體狀況</small><strong id="pBody">—</strong></div>
-    </div>
-
-    <div class="grid detail-grid recovery-summary-grid">
-      <div class="detail">
-        <small>今日判讀狀態</small>
-        <strong id="pReportStatus">尚未回報</strong>
-        <div class="detail-note" id="pReportReason">等待今日恢復問卷回報</div>
-      </div>
-      <div class="detail">
-        <small>教練追蹤建議</small>
-        <strong id="pCoachAction" style="font-size:15.5px">—</strong>
-        <div class="detail-note" id="pReminderNote">—</div>
-      </div>
-    </div>
-  </div>
-
   <div class="card session-rpe-card section-gap scroll-anchor" id="sec-session-rpe">
     <div class="card-head">
       <div><h3>單次訓練 RPE</h3><div class="sub">SESSION RPE · 學員每堂訓練後自主回報（教練僅檢視，不修改）</div></div>
       <span class="rpe-scale-note">主觀強度 1–10</span>
     </div>
-    <div id="sessionRpeList" class="session-rpe-list">
-      <div class="rpe-empty">目前沒有訓練 RPE 紀錄。點選下方「匯入 TP CSV」上傳 TrainingPeaks 訓練紀錄後，這裡會逐堂顯示訓練名稱、時間與 RPE 分數。</div>
+    <div class="session-rpe-layout">
+      <div class="session-rpe-list-panel">
+        <div class="session-rpe-panel-title">單次訓練回報</div>
+        <div id="sessionRpeList" class="session-rpe-list">
+          <div class="rpe-empty">目前沒有訓練 RPE 紀錄。匯入 TrainingPeaks CSV 後，這裡會逐堂顯示訓練名稱、時間與 RPE 分數。</div>
+        </div>
+      </div>
+      <div class="session-rpe-week-panel">
+        <div class="session-rpe-panel-title">每週 RPE 分布 <span>1–10</span></div>
+        <div id="sessionRpeWeekChart" class="session-rpe-week-chart">
+          <div class="rpe-empty">匯入訓練紀錄後顯示每週 RPE。</div>
+        </div>
+        <div class="session-rpe-legend">
+          <span><i style="background:#5796c9"></i>游泳</span>
+          <span><i style="background:#ed7d31"></i>自行車</span>
+          <span><i style="background:#a5a5a5"></i>跑步</span>
+          <span><i style="background:#f2b600"></i>肌力</span>
+          <span><i style="background:#8b9890"></i>其他</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2825,7 +2836,6 @@ function sleepScoreLabel(a){
 function evaluateAthleteStatus(a){
   if(a.active==='paused')return {level:'paused',label:'暫停課表',pillClass:'pill',reason:'目前暫停課表追蹤'};
   const rpeVal=Number(a.rpe||a.fatigue||0);
-  const sleepVal=getSleepScore(a);
   const bodyStr=String(a.body||'');
   const bodyScore=a.bodyScore!==undefined&&a.bodyScore!==null&&a.bodyScore!==''?Number(a.bodyScore):null;
 
@@ -2952,13 +2962,18 @@ function render(){
 
 function renderSessionRpe(a){
   const host=document.getElementById('sessionRpeList');
-  if(!host)return;
+  const chart=document.getElementById('sessionRpeWeekChart');
+  if(!host||!chart)return;
   const records=Array.isArray(a.sessionRpe)?a.sessionRpe:[];
+  const sportColors={swim:'#5796c9',bike:'#ed7d31',run:'#a5a5a5',strength:'#f2b600',other:'#8b9890'};
+  const sportLabels={swim:'游泳',bike:'自行車',run:'跑步',strength:'肌力',other:'其他'};
+  const dated=records.filter(r=>r.date&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.date)));
   if(!records.length){
-    host.innerHTML='<div class="rpe-empty">目前沒有訓練 RPE 紀錄。點選下方「匯入 TP CSV」上傳 TrainingPeaks 訓練紀錄後，這裡會逐堂顯示訓練名稱、時間與 RPE 分數。</div>';
+    host.innerHTML='<div class="rpe-empty">目前沒有訓練 RPE 紀錄。匯入 TrainingPeaks CSV 後，這裡會逐堂顯示訓練名稱、時間與 RPE 分數。</div>';
+    chart.innerHTML='<div class="session-rpe-empty-chart">尚無訓練 RPE 資料</div>';
     return;
   }
-  host.innerHTML=records.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).slice(0,25).map((r,idx)=>{
+  host.innerHTML=records.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).slice(0,25).map(r=>{
     const date=r.date?new Date(r.date+'T00:00:00').toLocaleDateString('zh-TW'):'日期未提供';
     const duration=r.duration?`${Math.round(Number(r.duration))} 分鐘`:'時間未提供';
     const tssPart=r.tss?` · TSS ${Math.round(Number(r.tss))}`:'';
@@ -2972,8 +2987,37 @@ function renderSessionRpe(a){
       <div class="session-rpe-score">${score}<small> / 10</small></div>
     </div>`;
   }).join('');
-}
 
+  if(!dated.length){
+    chart.innerHTML='<div class="session-rpe-empty-chart">訓練日期不足，無法繪製週分布</div>';
+    return;
+  }
+  const latest=dated.map(r=>String(r.date)).sort().at(-1);
+  const latestDate=new Date(latest+'T00:00:00');
+  const monday=new Date(latestDate);
+  monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  const weekDates=Array.from({length:7},(_,i)=>{
+    const d=new Date(monday);d.setDate(monday.getDate()+i);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  });
+  const dayNames=['一','二','三','四','五','六','日'];
+  chart.innerHTML=weekDates.map((date,i)=>{
+    const dayRecords=dated.filter(r=>String(r.date)===date);
+    const bars=dayRecords.map(r=>{
+      const sport=classifyWorkoutSport(r);
+      const color=sportColors[sport]||sportColors.other;
+      const hasScore=r.rpe!==undefined&&r.rpe!==null&&r.rpe!==''&&Number.isFinite(Number(r.rpe));
+      const score=hasScore?Math.max(0,Math.min(10,Number(r.rpe))):null;
+      const title=`${r.sessionName||r.type||'訓練'}｜${sportLabels[sport]||'其他'}｜RPE ${hasScore?score:'尚未回報'}`;
+      return `<div class="session-rpe-bar ${hasScore?'':'no-score'}" style="height:${hasScore?score*10:1}%;background:${hasScore?color:'transparent'}" title="${esc(title)}" aria-label="${esc(title)}"></div>`;
+    }).join('');
+    return `<div class="session-rpe-day">
+      <div class="session-rpe-day-bars">${bars}</div>
+      <div class="session-rpe-day-label">${dayNames[i]}</div>
+      <div class="session-rpe-day-date">${date.slice(5).replace('-','/')}</div>
+    </div>`;
+  }).join('');
+}
 function openProfile(id){
   currentId=id;
   selectedChartIndex=null;
@@ -2981,8 +3025,6 @@ function openProfile(id){
   if(!a)return;
   const st=evaluateAthleteStatus(a);
   const theme=coachThemeKey(a.coach);
-  const rpeVal=a.rpe||a.fatigue;
-  const sleepVal=getSleepScore(a);
 
   /* Apply Coach Theme Color to Profile & Sidebar Subnav */
   document.getElementById('profile').setAttribute('data-coach-theme',theme);
@@ -2996,26 +3038,9 @@ function openProfile(id){
   document.getElementById('pMeta').textContent=a.goal?`${a.sport} · 目標：${a.goal}`:a.sport;
   document.getElementById('pHeroTags').innerHTML=`<span class="hero-tag">${a.active==='paused'?'暫停課表':'管理中'}</span><span class="hero-tag">TP ID：${esc(a.tp||'尚未設定')}</span>`;
   document.getElementById('pCoachNote').textContent=`教練備註：${a.note||'尚無備註'}`;
-  document.getElementById('pFatigue').textContent=rpeVal?rpeVal+'/10':'尚未回報';
-  document.getElementById('pSleep').textContent=sleepScoreLabel(a);
-  document.getElementById('pBody').textContent=a.body||'—';
-
-  document.getElementById('pReportStatus').innerHTML=statusBadgeHtml(a,'',true);
-  document.getElementById('pReportReason').textContent=st.reason;
 
 
 
-  const actionMap={
-    ok:'維持原訂課表推進',
-    watch:'課前確認疲勞與睡眠狀態',
-    alert:'建議主動聯繫確認疼痛與恢復',
-    pending:'發送問卷提醒以掌握狀態',
-    paused:'課表暫停中，無需調整'
-  };
-  document.getElementById('pCoachAction').textContent=actionMap[st.level]||'持續觀察';
-  document.getElementById('pReminderNote').textContent=a.lastReminder
-    ?`最近提醒：${new Date(a.lastReminder).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}`
-    :(st.level==='pending'?'尚未發送 LINE 提醒':'今日已完成回報，無需提醒');
 
   const remBtn=document.getElementById('profileReminderBtn');
   remBtn.style.display=st.level==='pending'?'inline-flex':'none';
@@ -3028,7 +3053,7 @@ function openProfile(id){
 
 
 
-  setSubnavCurrent('sec-recovery');
+  setSubnavCurrent('sec-session-rpe');
   renderSessionRpe(a);
   showPage('profile');
   chartEnd=getLatestAthleteDate(a);
