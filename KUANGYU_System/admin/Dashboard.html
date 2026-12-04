@@ -1107,31 +1107,56 @@
       });
     }
 
-    function actionSignIn(name, course, btnElement) {
-      const dateStr = document.getElementById('searchDate').value;
-      
-      const confirmMsg = (course === '跑班') ? `確定幫 ${name} 點名並扣堂？` : `確定幫 ${name} 簽到並扣堂？`;
-      if (!confirm(confirmMsg)) return;
-      
-      btnElement.textContent = "處理中...";
-      
-      callBackend("manualCoachSignIn", { studentName: name, courseType: course, dateStr: dateStr })
-      .then(res => {
-        alert(res); 
-        btnElement.textContent = (course === '跑班') ? "已點名" : "已簽到"; 
-        btnElement.style.background = "#f1f5f9"; 
-        btnElement.style.color = "#94a3b8"; 
-        btnElement.style.border = "1px solid #e2e8f0"; 
-        btnElement.disabled = true; 
-        
-        const nextBtn = btnElement.nextElementSibling;
-        if (nextBtn) nextBtn.style.display = 'none';
-      })
-      .catch(err => {
-        alert("操作失敗：" + err.message);
-        btnElement.textContent = (course === '跑班') ? "點名" : "代簽到";
-      });
-    }
+    
+function actionSignIn(name, course, btnElement) {
+  const dateStr = document.getElementById('searchDate').value;
+
+  // 防止按鈕處理期間再次觸發
+  if (btnElement.disabled) return;
+
+  const confirmMsg = (course === '跑班')
+    ? `確定幫 ${name} 點名並扣堂？`
+    : `確定幫 ${name} 簽到並扣堂？`;
+
+  if (!confirm(confirmMsg)) return;
+
+  // 立即鎖定按鈕，避免連續點擊
+  btnElement.disabled = true;
+  btnElement.textContent = "處理中...";
+
+  callBackend("manualCoachSignIn", {
+    studentName: name,
+    courseType: course,
+    dateStr: dateStr
+  })
+  .then(res => {
+    alert(res);
+
+    btnElement.textContent = (course === '跑班')
+      ? "已點名"
+      : "已簽到";
+
+    btnElement.style.background = "#f1f5f9";
+    btnElement.style.color = "#94a3b8";
+    btnElement.style.border = "1px solid #e2e8f0";
+    btnElement.disabled = true;
+
+    const nextBtn = btnElement.nextElementSibling;
+    if (nextBtn) nextBtn.style.display = 'none';
+  })
+  .catch(err => {
+    alert("操作失敗：" + err.message);
+
+    // 先恢復按鈕，再重新讀取後端實際簽到狀態
+    btnElement.disabled = false;
+    btnElement.textContent = (course === '跑班')
+      ? "點名"
+      : "代簽到";
+
+    loadClasses();
+  });
+}
+
 
     function actionCancel(name, sheetName, rowIndex, btnElement) {
       const dateStr = document.getElementById('searchDate').value;
