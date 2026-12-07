@@ -1091,6 +1091,71 @@ const data = {
       ["Joe Friel：A Quick Guide to Setting Zones（2025 修訂）","https://joefrieltraining.com/a-quick-guide-to-setting-zones/"]
     ]
   },
+
+  swimtraining:{
+    title:"Swimming Training Types｜游泳訓練類型與課表設計",
+    en:"Technique · CSS · Endurance · Speed · Open Water",
+    tag:"配速、技術、距離與休息一起設計",
+    desc:"游泳課表不能只依每 100 公尺配速分類。教練需同時考慮技術能力、身體位置、划水效率、呼吸、工作距離、組間休息與配速穩定性。CSS 或 T-time 可作為配速基準，但初學者及技術尚不穩定者，應優先確保動作品質。",
+    heads:["訓練類型","常見安排參考","主要訓練目的"],
+    rows:[
+      ["技術與水感（Technique／Feel for Water）","短距離分解練習、Drills、低疲勞反覆","建立水感、身體位置、平衡、划水路徑與動作協調。"],
+      ["身體位置與流線（Body Position／Streamline）","滑行、平衡、打水與身體線條練習","降低不必要阻力，改善身體在水中的平衡與前進姿勢。"],
+      ["有氧耐力（Aerobic Endurance）","較長距離重複游，強度低於 CSS，休息短而可控","累積游泳有氧時間與距離，維持穩定技術和配速。"],
+      ["穩定節奏（Steady／Tempo）","中等距離重複游，配速穩定、休息適中","練習節奏控制、持續輸出與配速感。"],
+      ["CSS／閾值訓練（CSS／Threshold）","以個人 CSS 附近安排 100–400m 等工作段","提升閾值附近持續游泳能力，學習在可控疲勞下維持配速。"],
+      ["高強度有氧（Above CSS／VO₂-oriented）","短至中距離快速間歇，組間充分恢復","提供高強度有氧刺激；觀察後段配速與技術是否維持。"],
+      ["速度與衝刺（Speed／Sprint）","短距離快速游，例如 15–50m，充分恢復","提升速度、爆發與神經肌肉協調；每趟品質優先。"],
+      ["肌耐力與專項耐力（Muscular／Specific Endurance）","較長組合、連續游或目標比賽配速組","提高長時間維持划水效率、配速與專項節奏的能力。"],
+      ["開放水域與鐵人專項（Open Water／Triathlon Specific）","導航、抬頭觀察、跟游、轉向及比賽配速練習","適應水況、人群、導航與比賽情境，建立實際賽事策略。"],
+      ["恢復游（Recovery Swim）","短時間輕鬆游、低強度技術練習","以低負荷活動維持水感與活動度；若疲勞累積，可休息。"]
+    ],
+    example:"若 CSS = 2:00／100m，可安排 8 × 100m 接近 CSS，固定休息並觀察每趟是否穩定；若前幾趟已掉速或划水變形，就應調整配速、距離或休息，而不是硬把每趟游完。",
+    coach:"先評估技術與連續游泳能力，再決定課表重點。每堂課可拆成技術準備、有氧／主課表、速度或專項段與收操。設定配速時同步指定距離、趟數、出發間隔或休息時間，並記錄每趟配速及動作品質。",
+    note:"CSS 與 T-time 是不同測試方法，不能混用計算結果。游泳配速受泳池長度、轉身、泳姿、技術、出發方式及水況影響；開放水域速度也不宜直接等同泳池配速。所有示例均需依個人能力調整。",
+    extraTitle:"典型游泳課表範例｜技術、耐力與速度的安排",
+    extraHeads:["訓練類型","課表示例（示意）","設計重點"],
+    extraRows:[
+      ["技術／水感","8 × 50m Drill，專注單一技術重點","一次練一個動作線索，避免同時塞入太多指令。"],
+      ["有氧耐力","6 × 200m 輕鬆穩定游，短休息","維持每趟配速與動作穩定，逐步增加總距離。"],
+      ["Steady／Tempo","4 × 200m 穩定節奏，休息 20–30 秒","練習配速感與持續輸出，避免後段失速。"],
+      ["CSS／Threshold","8 × 100m @ CSS 附近，固定休息","記錄每趟時間；若技術崩解或配速大幅下降，調整目標。"],
+      ["高強度有氧","8 × 50m 快於 CSS，組間充分恢復","保持高品質，依選手能力控制速度與休息。"],
+      ["速度／衝刺","8 × 25m 快速游，完整恢復","短距離速度品質優先，不在疲勞狀態下硬衝。"],
+      ["專項耐力","例如 3 × 400m 接近目標賽事穩定節奏","練習長時間節奏、補給／呼吸策略與配速控制。"],
+      ["開放水域","導航與抬頭觀察練習，搭配穩定游泳段","在安全、有監督的環境練習，不單獨進行開放水域高風險訓練。"]
+    ],
+    extraCaption:"課表示例只呈現設計方式。距離、配速、趟數、休息與技術難度需依泳者能力、課程時間及訓練階段調整。",
+    frameworkContent:`
+      <h4>游泳訓練知識地圖｜技術基礎到鐵人專項</h4>
+      <p>游泳訓練應把技術與體能並行考量。技術不是只在熱身時練習，而是每一個強度區間都要持續觀察的品質指標。</p>
+      <div style="display:grid;gap:9px;margin-top:14px">
+        <div style="padding:13px;border-radius:10px;background:#e4ede5"><b>01｜水感與身體位置</b><div>Feel for Water・Balance・Body Position・Streamline</div><small>建立平衡、流線與對水的感覺</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e6edf4"><b>02｜划水與推進</b><div>Catch・Pull・Propulsion・Kick</div><small>改善抓水、推水、打水與有效推進</small></div>
+        <div style="padding:13px;border-radius:10px;background:#f2e5dc"><b>03｜協調與呼吸</b><div>Stroke Timing・Breathing・Rotation</div><small>整合身體轉動、划手節奏與呼吸</small></div>
+        <div style="padding:13px;border-radius:10px;background:#eee9f6"><b>04｜有氧耐力與穩定節奏</b><div>Aerobic Endurance・Steady／Tempo</div><small>累積距離並維持技術與配速</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e6eff0"><b>05｜CSS／閾值與高強度有氧</b><div>CSS／Threshold・Above CSS・VO₂-oriented</div><small>提升較高強度下的持續能力與速度耐受</small></div>
+        <div style="padding:13px;border-radius:10px;background:#f4eee3"><b>06｜速度與神經肌肉</b><div>Speed・Sprint・Short Repeats</div><small>發展速度、爆發與動作協調</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e8e6f0"><b>07｜肌耐力與專項耐力</b><div>Muscular Endurance・Race Pace・Long Repeats</div><small>長時間維持有效划水與目標節奏</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e7eeee"><b>08｜開放水域與鐵人專項</b><div>Navigation・Sighting・Drafting・Race Simulation</div><small>將泳池能力轉移到實際比賽環境</small></div>
+        <div style="padding:13px;border-radius:10px;background:#f1eee8"><b>09｜恢復與週期安排</b><div>Recovery・Technique Reset・Progression</div><small>調節訓練負荷，維持技術品質與恢復</small></div>
+      </div>
+      <h4 style="margin-top:20px">教練設計游泳課表的五個問題</h4>
+      <ol style="padding-left:22px;line-height:1.9">
+        <li><b>技術限制：</b>目前最需要改善的是水感、平衡、划水、呼吸還是協調？</li>
+        <li><b>主要刺激：</b>本堂以技術、有氧、CSS、高強度、速度或專項耐力為主？</li>
+        <li><b>工作結構：</b>每趟距離、趟數、總距離與出發間隔如何設定？</li>
+        <li><b>品質監控：</b>配速、划水次數、呼吸與身體線條是否維持？</li>
+        <li><b>專項轉移：</b>如何逐步加入開放水域、導航、跟游與比賽節奏？</li>
+      </ol>
+      <p class="magnitude-caption">核心原則：游泳訓練不是只追求更快的每 100m 秒數；在可維持技術品質的前提下，才逐步增加速度、距離與訓練密度。</p>
+    `,
+    sources:[
+      ["U.S. Masters Swimming：How to Train With Critical Swim Speed Intervals","https://www.usms.org/fitness-and-training/articles-and-videos/articles/how-to-train-with-critical-swim-speed-intervals"],
+      ["Joe Friel：A Quick Guide to Setting Zones","https://joefrieltraining.com/a-quick-guide-to-setting-zones/"],
+      ["Garmin Support：What is Critical Swim Speed?","https://support.garmin.com/en-MY/?faq=h56ydwZxU8A7oi2OSh0y66"]
+    ]
+  },
   swimzones:{
     title:"Swimming Pace Zones｜游泳配速強度",
     en:"CSS / T-Pace / RPE-based Swim Training",
@@ -1160,6 +1225,66 @@ const data = {
       ["TrainingPeaks：Zones Calculator Overview","https://help.trainingpeaks.com/hc/en-us/articles/360017420092-Zones-Calculator-Overview"],
       ["Joe Friel：A Quick Guide to Setting Zones","https://joefrieltraining.com/a-quick-guide-to-setting-zones/"],
       ["TrainingPeaks：Cycling Power Zones Explained","https://www.trainingpeaks.com/blog/power-training-levels/"]
+    ]
+  },
+
+  runningtraining:{
+    title:"Running Training Types｜跑步訓練類型與課表設計",
+    en:"Training Purpose · Pace · Duration · Recovery",
+    tag:"先辨識能力目標，再選擇跑步刺激",
+    desc:"跑步課表可從主要訓練目的分類。E／M／T／I／R 是常見的配速與訓練類型架構；心率 Zone 則是另一套監控工具。實際設計時，需同時考慮配速、工作時間、總跑量、地形、動作品質與恢復。",
+    heads:["訓練類型","常見安排參考","主要訓練目的"],
+    rows:[
+      ["恢復跑（Recovery）","短時間、非常輕鬆；依恢復狀態安排","降低額外負荷，促進訓練週期中的恢復；若疲勞明顯，可改休息。"],
+      ["輕鬆跑／有氧耐力（E）","可交談的輕鬆配速；常見 30–90 分鐘或更長","累積有氧時間、建立耐力基礎，提升長時間穩定運動能力。"],
+      ["長距離跑（Long Run）","以輕鬆至穩定強度完成較長時間","建立長時間耐力、肌肉與結締組織負荷耐受，以及補給與配速能力。"],
+      ["馬拉松配速（M）","依目標馬拉松能力安排專項工作段","熟悉目標比賽節奏，練習穩定輸出、配速控制與比賽策略。"],
+      ["節奏／閾值（Tempo／T）","連續工作段或巡航間歇；強度接近可持續的閾值努力","提升較高強度下的持續耐力；工作段需可控，不應每次都跑成全力測驗。"],
+      ["最大攝氧間歇（Interval／I）","較長高強度間歇，組間安排足夠恢復","提供 VO₂max 相關刺激；以工作段配速、時間與品質控制，不追逐短時間心率數字。"],
+      ["重複跑（Repetition／R）","短距離快速跑，組間充分恢復","練習速度、跑步經濟性與神經肌肉協調；動作品質優先。"],
+      ["加速跑／短坡衝刺（Strides／Hill Sprints）","短時間漸進加速或短坡快速跑，完整恢復","練習快速發力、步頻協調與跑姿控制；不以累積疲勞為目標。"],
+      ["肌力與彈性訓練（Strength／Plyometrics）","依能力安排阻力訓練、跳躍與彈跳練習","支持力量、爆發力與跑步經濟性；需循序漸進並考量跑步課表負荷。"]
+    ],
+    example:"例如一週安排 E 跑、T 巡航間歇、長距離跑，三堂課目的不同：E 累積有氧時間，T 刺激閾值附近的持續能力，長跑建立長時間耐力。不要把每一堂都跑成中高強度。",
+    coach:"設計前先確認：①本堂課要改善哪項能力？②使用 E／M／T／I／R 哪種刺激？③工作段多長、總量多少？④組間恢復是否足夠？⑤本週長跑、品質課與肌力訓練是否互相干擾？跑步短間歇以配速、時間、RPE與動作品質為主，心率作輔助。",
+    note:"E／M／T／I／R 是訓練配速架構，不是心率區間的別名，也不與 Friel 七區一對一對應。實際配速需依近期表現、測試品質、地形、天候與訓練背景調整。跑量與強度不宜同時大幅增加。",
+    extraTitle:"典型跑步課表範例｜工作段與恢復如何安排",
+    extraHeads:["訓練類型","課表示例（示意）","設計重點"],
+    extraRows:[
+      ["恢復跑","20–40 分鐘非常輕鬆，或完全休息","依疲勞與恢復狀態決定；恢復跑不是必須完成的課表。"],
+      ["E／有氧耐力","45–60 分鐘輕鬆跑","以可交談與穩定動作為主，不因狀態好就任意加速。"],
+      ["長距離跑","依訓練階段安排 75–150 分鐘輕鬆跑","逐步增加時間，觀察後段跑姿、補給、心率漂移與隔日恢復。"],
+      ["M／馬拉松配速","例如 3 × 10 分鐘目標 M pace，中間輕鬆跑","依目標賽事與選手能力安排，不把 M pace 當成所有跑者固定強度。"],
+      ["T／閾值","例如 3 × 8 分鐘 T effort，組間慢跑恢復","累積閾值工作時間，維持穩定與可控的努力程度。"],
+      ["I／VO₂max 間歇","例如 5 × 3 分鐘 I effort，組間慢跑恢復","每組品質一致，依能力調整配速、時間與恢復。"],
+      ["R／重複跑","例如 6 × 200m 快速但放鬆，組間充分恢復","速度與動作協調優先，不在疲勞下硬追速度。"],
+      ["Strides","4–8 × 15–20 秒漸進加速，完整走／慢跑恢復","保持放鬆、步伐俐落；不是全力衝刺。"]
+    ],
+    extraCaption:"以上為課表結構示意，不是通用處方。配速與總量需依選手近期能力、訓練史、賽事目標及恢復狀態設定。",
+    frameworkContent:`
+      <h4>跑步訓練知識地圖｜從基礎耐力到專項能力</h4>
+      <p>跑步表現由多項互相影響的能力構成。教練先分析選手的主要限制，再選擇合適刺激；同一堂課可能刺激多個能力，但應有清楚的主要目標。</p>
+      <div style="display:grid;gap:9px;margin-top:14px">
+        <div style="padding:13px;border-radius:10px;background:#e4ede5"><b>有氧基礎與耐力</b><div>Recovery・E／Easy・Long Run</div><small>建立有氧時間、耐力與長時間穩定能力</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e6edf4"><b>持續輸出與閾值能力</b><div>Tempo・T／Threshold・Cruise Intervals</div><small>提升較高強度下的可持續輸出</small></div>
+        <div style="padding:13px;border-radius:10px;background:#f2e5dc"><b>最大攝氧與高強度能力</b><div>I／Interval・VO₂max</div><small>安排較長高強度工作段與適當恢復</small></div>
+        <div style="padding:13px;border-radius:10px;background:#eee9f6"><b>速度、經濟性與神經肌肉</b><div>R／Repetition・Strides・Hill Sprints</div><small>重視速度品質、協調與放鬆動作</small></div>
+        <div style="padding:13px;border-radius:10px;background:#e6eff0"><b>肌力與組織負荷承受</b><div>Strength・Plyometrics・Progressive Long Run</div><small>循序提升力量、彈性與跑步負荷耐受</small></div>
+        <div style="padding:13px;border-radius:10px;background:#f4eee3"><b>比賽專項</b><div>M／Race Pace・補給・配速策略</div><small>依目標距離整合配速、時間與比賽情境</small></div>
+      </div>
+      <h4 style="margin-top:20px">教練設計跑步課表的五個問題</h4>
+      <ol style="padding-left:22px;line-height:1.9">
+        <li><b>主要限制：</b>目前最需要改善的是有氧耐力、閾值、VO₂max、經濟性還是速度？</li>
+        <li><b>刺激類型：</b>選擇 E、M、T、I、R 或其他專項安排。</li>
+        <li><b>工作量：</b>決定單段時間／距離、組數與總工作時間。</li>
+        <li><b>恢復需求：</b>安排組間慢跑／走路及品質課之間的恢復。</li>
+        <li><b>週期整合：</b>與長跑、週跑量、肌力及其他鐵人項目協調。</li>
+      </ol>
+      <p class="magnitude-caption">提醒：Friel LTHR 七區用於心率監控；Daniels E／M／T／I／R 用於訓練配速與目的。兩者應互相參照，不應混為同一套分區。</p>
+    `,
+    sources:[
+      ["Jack Daniels' Running Formula：Types of Training and Intensities","https://static1.squarespace.com/static/5ee7adf2d2607b6317b264a2/t/646395e31537db2f0c2de367/1684248037207/Jack%2BDaniels%2B-%2BDaniels%27%2BRunning%2BFormula-Human%2BKinetics%2B%282021%29%2Breduced.pdf"],
+      ["Joe Friel：A Quick Guide to Setting Zones","https://joefrieltraining.com/a-quick-guide-to-setting-zones/"]
     ]
   },
   runzones:{
@@ -1889,6 +2014,7 @@ const categoryConfig = {
     label:"RUNNING INTENSITY & COACHING｜跑步強度與教練課表",
     items:[
       ["runzones","心率 Zone｜LTHR 七區"],
+      ["runningtraining","跑步訓練類型與課表設計"],
       ["runpaces","E／M／T／I／R｜跑步配速"],
       ["runabilities","跑步五個核心能力"],
       ["runroadmap","五階段教練學習路線"]
@@ -1910,6 +2036,7 @@ const categoryConfig = {
       ["css","CSS｜臨界游速"],
       ["swimguide","CSS 與 T-time｜測試與計算"],
       ["swimzones","游泳配速強度與課表應用"],
+      ["swimtraining","游泳訓練類型與課表設計"],
       ["triintensity","三項運動強度整合比較"]
     ]
   },
