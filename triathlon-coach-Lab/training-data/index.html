@@ -401,6 +401,9 @@ footer {
   </div>
 
   <nav class="category-tabs" id="categoryTabs" aria-label="教學主分類">
+    <button class="tab active" data-category="onboarding">
+      <span class="tab-number">00</span><b class="tab-title">選手初始評估與閾值校正</b><small>開課前檢查、測驗、設定與驗證</small>
+    </button>
     <button class="tab active" data-category="load">
       <span class="tab-number">01</span><b class="tab-title">訓練負荷分析</b><small>單次負荷、CTL、ATL、TSB 與 Ramp Rate</small>
     </button>
@@ -1423,6 +1426,73 @@ const data = {
       <section class="section magnitude"><h4>八｜判讀提醒</h4><ul style="padding-left:22px;line-height:1.9"><li>TSS上升速度高於時數，可能代表每單位時間負荷增加；回看強度、密度與課表內容，並非過量判定標準。</li><li>不同運動項目的IF、TSS、Zone與閾值設定不宜直接互比，先確認算法與設定。</li><li>長課、強度課及恢復要互相配合，不是所有變數每週同步增加。</li><li>使用RPE、HR、Pace／Power、睡眠、HRV、主觀疲勞及完成品質交叉判讀。</li><li>此框架是規劃思路，不是固定處方；依選手實際反應調整。</li></ul></section>
     `
   },
+  onboarding:{
+    title:"選手初始評估與閾值校正",
+    en:"Athlete Onboarding & Threshold Calibration",
+    tag:"正式開課前的必要流程",
+    desc:"在設計第一份正式課表前，教練應先了解選手背景、近期訓練、目標賽事、可用時間、健康與傷痛狀況，並確認游泳、自行車、跑步各自的閾值與訓練區間是否可信。不是每項都必須立刻做最大努力測驗：先審核既有資料，只有在資料不足、過期或與實際訓練反應不符時，才安排適當測驗。",
+    frameworkContent:`
+      <section class="section magnitude"><h4>一｜開課前先完成選手資料盤點</h4>${makeTable(["評估面向","需要了解的內容","教練用途"],[
+        ["目標與賽季","A／B／C 級賽事、日期、距離、目標（完賽／表現）、預計完賽時間","決定訓練週期、專項需求與優先順序"],
+        ["訓練背景","過去 8–12 週訓練紀錄、年資、三項頻率／時數／里程、近期中斷","判斷目前承受能力，不以理想訓練量當起點"],
+        ["時間與生活","每週可訓練天數、單次可用時間、工作／家庭／睡眠限制","建立可持續且實際能完成的課表"],
+        ["健康與傷痛","目前疼痛、既往傷病、疾病、用藥或醫療限制；必要時取得專業許可","辨識需調整或轉介評估的情況，不自行診斷"],
+        ["設備與資料品質","功率計／心率帶／手錶、泳池長度、GPS、資料同步與 TP 設定","避免把設備或資料錯誤誤判為能力變化"],
+        ["恢復與回饋","睡眠、RPE、疲勞、壓力、訓練完成率與選手偏好","建立個人基準及溝通方式"]
+      ])}</section>
+      <section class="section magnitude"><h4>二｜先審核現有閾值，不要為了流程而測驗</h4>${makeTable(["判斷情況","建議做法"],[
+        ["近期有標準化測驗，測試條件可靠，日常區間與 RPE／表現相符","先沿用，記錄測驗日期、方法與設定來源"],
+        ["閾值來源不明、已久未更新，或與日常訓練明顯不符","安排該項目的適當測驗或用多次訓練資料重新估計"],
+        ["剛恢復訓練、疲勞高、身體不適或有疼痛","暫緩最大努力測驗，先恢復並評估是否適合測試"],
+        ["數據異常但可能是設定／設備問題","先查單位、運動項目、感測器、閾值欄位及 TP zone 模型，不急著重測"]
+      ])}<p class="magnitude-caption">測驗是建立基準的方法之一，不是所有選手、所有項目在開課第一天都必須做。測驗結果是估計值，應搭配訓練表現與主觀反應驗證。</p></section>
+      <section class="section magnitude"><h4>三｜三項運動的閾值建立方式</h4>${makeTable(["項目","常見測驗／資料來源","可取得的基準","重要限制"],[
+        ["跑步","30 分鐘穩定最大努力田野測驗；可參考最後 20 分鐘平均心率與配速","估計閾值心率（LTHR）及閾值配速（Threshold Pace）","需在平坦、可控環境均勻配速；最後 20 分鐘法是估計方法，不等同實驗室 LT2。TP 的 rTSS／配速算法需確認設定相符"],
+        ["游泳","200m＋400m CSS 測驗；或依訓練背景採用其他標準化距離測驗","CSS／閾值附近配速（秒／100m）","同一泳池長度、同一泳姿與可靠計時；技術、轉身、配速策略會影響結果。CSS 是實務估計，不是直接測得乳酸閾值"],
+        ["自行車","標準化 FTP 測驗（例如 20 分鐘測試搭配適當流程）；或可靠的長時間功率資料","FTP（W），並據此設定功率區間","20 分鐘平均功率乘 0.95 只是常見估算規則，不適用所有人；測驗流程、疲勞、環境與功率計準確度會影響結果"]
+      ])}</section>
+      <section class="section magnitude"><h4>四｜測驗安排原則</h4>${makeTable(["原則","執行方式"],[
+        ["不要把測驗堆在一起","分開安排高強度測驗，依選手恢復能力保留足夠間隔；測驗週需調整原課表"],
+        ["標準化條件","記錄場地／泳池長度、器材、環境、暖身、測驗協議、時間與感測器"],
+        ["先確認適測性","若有急性疾病、異常疼痛、明顯疲勞或醫療限制，不安排最大努力測驗"],
+        ["保留原始結果","記錄分段時間、平均／標準化功率、心率、RPE、完成品質，不只保存最後閾值數字"],
+        ["避免單次結果過度解讀","若配速／功率分配失控、資料中斷或結果與近期表現矛盾，先檢查並視需要重測"]
+      ])}</section>
+      <section class="section magnitude"><h4>五｜測驗結果如何更新 TrainingPeaks</h4>${makeTable(["運動項目","主要設定","同步檢查"],[
+        ["Run｜跑步","Threshold Pace、必要時 Run LTHR；確認跑步專屬 Zone 模型","速度／配速單位、跑步模式、閾值日期與 rTSS 設定"],
+        ["Swim｜游泳","Threshold Pace／CSS（依 TP 可用欄位與區間設定）","每 100m 單位、泳池長度、游泳專屬區間"],
+        ["Bike｜自行車","FTP／Bike Power Zones；若使用心率區間則另設 Bike LTHR","功率單位、功率計來源、FTP 與心率區間不可混用" ]
+      ])}<p class="magnitude-caption">三項閾值分開設定，不要把跑步心率、騎車心率或游泳配速互相套用。修改前先記錄舊值、來源與日期，保留可追溯性。</p></section>
+      <section class="section magnitude"><h4>六｜校正不是測驗當天結束：用 2–4 週訓練驗證</h4>${makeTable(["觀察情境","校正時要確認"],[
+        ["輕鬆／耐力課","配速或功率是否符合輕鬆體感？心率與 RPE 是否合理？"],
+        ["Tempo／閾值課","工作段是否可穩定完成？後段是否明顯失速或失控？"],
+        ["長距離課","長時間輸出、心率漂移、技術與補給是否符合預期？"],
+        ["IF／TSS","確認 TP 使用的閾值、標準化配速／功率算法與運動模式；不要只追求 IF 落在某個數字"],
+        ["跨資料交叉驗證","同時看 Pace／Power、HR、RPE、訓練完成率與恢復，不用單一數值決定閾值"]
+      ])}<p class="magnitude-caption">若多次訓練持續顯示區間與體感不符，先排除天氣、地形、疲勞、設備與課表執行差異，再考慮重新估計或測驗。</p></section>
+      <section class="section magnitude"><h4>七｜教練初始設定紀錄表</h4>${makeTable(["紀錄欄位","跑步 Run","自行車 Bike","游泳 Swim"],[
+        ["目前閾值數值","填寫 Threshold Pace／LTHR","填寫 FTP／Bike LTHR","填寫 CSS／Threshold Pace"],
+        ["來源與測驗日期","測驗協議／日期","測驗協議／日期","測驗協議／日期"],
+        ["TP 區間模型與單位","確認配速／心率 Zone","確認功率／心率 Zone","確認秒／100m 與泳池長度"],
+        ["資料可信度","高／中／低；原因","高／中／低；原因","高／中／低；原因"],
+        ["待辦事項","沿用／檢查／安排測驗","沿用／檢查／安排測驗","沿用／檢查／安排測驗"]
+      ])}</section>
+      <section class="section magnitude"><h4>八｜完成初始評估後，才進入課表設計</h4>${makeTable(["階段","教練交付／決策"],[
+        ["1｜建立選手檔案","目標賽事、背景、時間限制、健康與恢復基準"],
+        ["2｜確認閾值可信度","三項閾值來源、日期、測驗方法、TP 設定與資料品質"],
+        ["3｜建立訓練區間","依運動項目分別設定 Zone，確認單位與負荷算法"],
+        ["4｜安排初始訓練週","依目前能力與可用時間安排可完成、可恢復的基礎課表"],
+        ["5｜追蹤並校正","前 2–4 週觀察完成率、RPE、HR、Pace／Power、IF／TSS 與恢復，必要時更新設定"]
+      ])}</section>
+      <div class="note"><b>教練核心原則</b><br>先確認資料，再決定是否測驗；先建立各項目獨立基準，再設定 Zone；最後用日常訓練驗證。閾值是訓練工具，不是選手能力的永久標籤，也不應為了讓 IF 看起來漂亮而任意調整。</div>
+    `,
+    note:"30 分鐘跑步測驗、CSS 測驗與 FTP 測驗都是常見的田野估計方法，但各自有適用條件與誤差。若有健康疑慮或不適合最大努力運動，應先尋求適當專業評估。教練不應把測驗結果當成醫療診斷。",
+    sources:[
+      ["TrainingPeaks：Threshold and Zone Setting Resources","https://www.trainingpeaks.com/learn/"],
+      ["TrainingPeaks Help：Zones Calculator Overview","https://help.trainingpeaks.com/hc/en-us/articles/360017420092-Zones-Calculator-Overview"],
+      ["Joe Friel：A Quick Guide to Setting Zones","https://joefrieltraining.com/a-quick-guide-to-setting-zones/"]
+    ]
+  },
 };
 
 function makeTable(headers, rows) {
@@ -2004,6 +2074,10 @@ function render(key) {
 }
 
 const categoryConfig = {
+  onboarding: {
+    label:"ATHLETE ONBOARDING & THRESHOLD CALIBRATION｜選手初始評估與閾值校正",
+    items:[["onboarding","初始評估與三項閾值校正"]]
+  },
   load: {
     label:"TRAINING LOAD ANALYSIS｜訓練負荷分析",
     items:[
@@ -2104,7 +2178,7 @@ render = function(key) {
   originalRender(key);
 };
 
-render("tss");
+render("onboarding");
 </script>
 
 </body>
