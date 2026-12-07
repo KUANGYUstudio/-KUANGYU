@@ -1751,20 +1751,22 @@ function render(key) {
       </div>
     ` : ""}
 
-    <div class="grid">
-      <div class="section">
-        <h4>參考表｜官方或科學依據</h4>
-        ${makeTable(d.heads,d.rows)}
-      </div>
+    ${(d.heads && d.rows && d.example && d.coach) ? `
+      <div class="grid">
+        <div class="section">
+          <h4>參考表｜官方或科學依據</h4>
+          ${makeTable(d.heads,d.rows)}
+        </div>
 
-      <div class="section">
-        <h4>實際例子</h4>
-        <p>${d.example}</p>
-        <div style="height:14px"></div>
-        <h4>教練判讀</h4>
-        <p>${d.coach}</p>
+        <div class="section">
+          <h4>實際例子</h4>
+          <p>${d.example}</p>
+          <div style="height:14px"></div>
+          <h4>教練判讀</h4>
+          <p>${d.coach}</p>
+        </div>
       </div>
-    </div>
+    ` : ""}
 
     ${extraTable}
     ${tssAnalysis}
