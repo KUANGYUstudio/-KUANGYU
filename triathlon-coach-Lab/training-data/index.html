@@ -246,6 +246,16 @@ header:after {
   white-space:nowrap;
 }
 table { border-collapse:collapse;width:100%;font-size:14px; }
+/* 訓練類型表格：中英文分行，避免第一欄被英文名稱撐寬 */
+table.training-type-table { table-layout:fixed; }
+table.training-type-table th:nth-child(1),
+table.training-type-table td:nth-child(1) { width:40%; }
+table.training-type-table th:nth-child(2),
+table.training-type-table td:nth-child(2) { width:30%; }
+table.training-type-table th:nth-child(3),
+table.training-type-table td:nth-child(3) { width:30%; }
+.training-type-name { display:block; }
+.training-type-en { display:block; margin-top:3px; color:var(--muted); font-size:.92em; line-height:1.45; }
 th {
   text-align:left;
   color:#687789;
@@ -1416,11 +1426,21 @@ const data = {
 };
 
 function makeTable(headers, rows) {
+  const isTrainingTypeTable = headers[0] === "訓練類型";
+  const formatCell = (value, columnIndex) => {
+    if (isTrainingTypeTable && columnIndex === 0) {
+      const match = String(value).match(/^(.+?)[（(]([^）)]+)[）)]$/);
+      if (match) {
+        return `<span class="training-type-name">${match[1]}</span><span class="training-type-en">${match[2]}</span>`;
+      }
+    }
+    return value;
+  };
   return `
-    <table>
+    <table${isTrainingTypeTable ? ' class="training-type-table"' : ""}>
       <thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead>
       <tbody>
-        ${rows.map(row=>`<tr>${row.map(value=>`<td>${value}</td>`).join("")}</tr>`).join("")}
+        ${rows.map(row=>`<tr>${row.map((value,index)=>`<td>${formatCell(value,index)}</td>`).join("")}</tr>`).join("")}
       </tbody>
     </table>
   `;
