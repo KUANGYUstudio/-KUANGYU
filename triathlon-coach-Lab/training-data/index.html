@@ -248,12 +248,13 @@ header:after {
 table { border-collapse:collapse;width:100%;font-size:14px; }
 /* 訓練類型表格：中英文分行，避免第一欄被英文名稱撐寬 */
 table.training-type-table { table-layout:fixed; }
+table.training-type-table { table-layout:fixed; }
 table.training-type-table th:nth-child(1),
-table.training-type-table td:nth-child(1) { width:40%; }
+table.training-type-table td:nth-child(1) { width:24%; }
 table.training-type-table th:nth-child(2),
-table.training-type-table td:nth-child(2) { width:30%; }
+table.training-type-table td:nth-child(2) { width:38%; }
 table.training-type-table th:nth-child(3),
-table.training-type-table td:nth-child(3) { width:30%; }
+table.training-type-table td:nth-child(3) { width:38%; }
 .training-type-name { display:block; }
 .training-type-en { display:block; margin-top:3px; color:var(--muted); font-size:.92em; line-height:1.45; }
 th {
@@ -307,6 +308,11 @@ footer {
   font-size:13px;
   margin-top:24px;
   line-height:1.8;
+}
+/* 電腦版整體放大 10%；同步微調內容最大寬度，避免放大後超出畫面 */
+@media(min-width:981px) {
+  body { zoom:1.1; }
+  .wrap { max-width:1018px; }
 }
 @media(max-width:980px) {
   .category-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -413,20 +419,20 @@ footer {
     <button class="tab" data-category="planning">
       <span class="tab-number">04</span><b class="tab-title">訓練週期與賽季</b><small>訓練階段與年度訓練計畫</small>
     </button>
-    <button class="tab" data-category="practice">
-      <span class="tab-number">05</span><b class="tab-title">教練實戰與案例</b><small>整合數據、辨識問題與訓練決策</small>
-    </button>
-    <button class="tab" data-category="running">
-      <span class="tab-number">06</span><b class="tab-title">跑步強度與能力發展</b><small>心率 Zone、E/M/T/I/R、五大能力與課表設計</small>
+    <button class="tab" data-category="swimming">
+      <span class="tab-number">05</span><b class="tab-title">游泳強度與配速</b><small>CSS、T-time、配速區間與游泳課表</small>
     </button>
     <button class="tab" data-category="cycling">
-      <span class="tab-number">07</span><b class="tab-title">自行車強度與功率</b><small>FTP、功率 Zone、閾值心率與騎乘課表</small>
+      <span class="tab-number">06</span><b class="tab-title">自行車強度與功率</b><small>FTP、功率 Zone、閾值心率與騎乘課表</small>
+    </button>
+    <button class="tab" data-category="running">
+      <span class="tab-number">07</span><b class="tab-title">跑步強度與能力發展</b><small>心率 Zone、E/M/T/I/R、五大能力與課表設計</small>
     </button>
     <button class="tab" data-category="distance">
       <span class="tab-number">08</span><b class="tab-title">不同距離賽事需求</b><small>Sprint、Olympic、70.3、226K 的訓練重點與週期安排</small>
     </button>
-    <button class="tab" data-category="swimming">
-      <span class="tab-number">09</span><b class="tab-title">游泳強度與配速</b><small>CSS、T-time、配速區間與游泳課表</small>
+    <button class="tab" data-category="practice">
+      <span class="tab-number">09</span><b class="tab-title">教練實戰與案例</b><small>整合數據、辨識問題與訓練決策</small>
     </button>
   </nav>
   <div class="subnav-wrap">
