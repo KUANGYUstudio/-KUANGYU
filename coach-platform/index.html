@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KUANGYU｜教練工作平台 v1</title>
+<style>
+:root{--bg:#f5f5ef;--paper:#fffefa;--ink:#29332e;--muted:#7b857e;--line:#e2e6df;--green:#6d8878;--green-soft:#e9f0eb;--gold:#a18e63;--gold-soft:#f3efe4;--shadow:0 8px 28px rgba(38,52,43,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:#eef1eb;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{padding:0 12px}.brand strong{font-size:19px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:6px}.nav-label{font-size:10px;color:#9aa39b;letter-spacing:.14em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#59665e;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#fffefa;color:#405b4b;box-shadow:0 2px 10px rgba(40,60,45,.05)}.nav .ico{width:22px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:12px;color:var(--muted);font-size:12px}.main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{font-size:11px;color:var(--green);letter-spacing:.16em;font-weight:700}.page-title{font-size:30px;margin:7px 0 5px;letter-spacing:.02em}.subtitle{color:var(--muted);font-size:13px}.profile{border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 14px;font-size:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 15px}.panel h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.module-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px;min-height:145px;cursor:pointer;transition:.18s}.module-card:hover{transform:translateY(-2px);border-color:#b9c9bd}.module-icon{font-size:24px;margin-bottom:18px;color:var(--green)}.module-card strong{display:block;margin-bottom:6px}.module-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.search{flex:1;min-width:200px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;outline:none}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:var(--ink);font-size:12px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.soft{background:var(--green-soft);border-color:var(--green-soft);color:#496653}.chip{display:inline-flex;align-items:center;border-radius:30px;padding:5px 10px;background:#f0f2ee;color:#657269;font-size:11px;margin:3px 4px 3px 0}.chip.green{background:var(--green-soft);color:#54715e}.chip.gold{background:var(--gold-soft);color:#88764e}.section-label{font-size:11px;color:var(--muted);margin:18px 0 8px}.movement-card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:grab}.movement-card:active{cursor:grabbing}.movement-thumb{height:118px;background:linear-gradient(135deg,#e8eee8,#f2eee3);display:flex;align-items:center;justify-content:center;color:#84958a;font-size:30px}.movement-info{padding:13px}.movement-info strong{font-size:13px}.movement-info p{font-size:11px;color:var(--muted);margin:7px 0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.tree-group{border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px;background:#fff}.tree-course{margin:12px 0 0 28px;padding:10px 12px;border-radius:10px;background:#fafbf8}.student-link{border:0;background:transparent;color:#455d4d;padding:7px 8px;text-align:left;display:inline-flex;align-items:center;gap:7px}.student-link:hover{text-decoration:underline}.student-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.student-list{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.student-list .tree-group{padding:12px;margin-bottom:10px}.student-list .tree-course{margin-left:12px}.detail-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fff}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid #edf0eb;border-radius:9px;min-height:55px;padding:6px;font-size:11px;color:#6c776f;background:#fff}.day.head{min-height:auto;border:0;text-align:center;color:#98a198;background:transparent}.day.has-event{background:#edf3ee;border-color:#d5e2d8;color:#45634f;font-weight:700}.day button{border:0;background:transparent;color:inherit;width:100%;height:100%;text-align:left;padding:0}.day.selected{outline:2px solid var(--green)}.video-card{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}.video-thumb{width:92px;height:65px;border-radius:9px;background:linear-gradient(135deg,#e7eee8,#eae6d9);display:grid;place-items:center;color:#71877a;font-size:22px;flex-shrink:0}.toggle{accent-color:var(--green)}.hidden{display:none!important}.tag-row{display:flex;flex-wrap:wrap;gap:4px}.notice{padding:12px 14px;background:#f5f6f1;border-radius:10px;color:#68746b;font-size:12px;line-height:1.6}.form-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #eff1ed;font-size:12px}.form-row:last-child{border:0}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:14px;gap:12px}.brand{display:flex;align-items:baseline;gap:10px}.brand small{margin:0}.nav{display:flex;overflow:auto}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;padding:10px}.main{padding:22px 15px}.student-layout{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}.page-title{font-size:24px}.panel{padding:16px}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><strong>KUANGYU</strong><small>COACH PLATFORM</small></div>
+    <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+      <button class="active" data-page="home"><span class="ico">⌂</span>首頁</button>
+      <button data-page="movements"><span class="ico">▦</span>動作資料庫</button>
+      <button data-page="courses"><span class="ico">▤</span>系統課程</button>
+      <button data-page="students"><span class="ico">♙</span>學員管理</button>
+      <button data-page="coaches"><span class="ico">♧</span>教練管理</button>
+    </nav></div>
+    <div class="side-bottom">KUANGYU · Coach Workspace<br><span>前端介面原型 v1｜示意資料</span></div>
+  </aside>
+  <main class="main">
+    <div class="topline"><div><div class="eyebrow">KUANGYU TRAINING STUDIO</div><div class="page-title" id="pageTitle">教練工作平台</div><div class="subtitle" id="pageSubtitle">訓練知識、課程教材與學員管理</div></div><div class="profile">● 系統管理者</div></div>
+
+    <section id="home" class="page">
+      <div class="panel"><h2>工作空間</h2><p class="muted small">從四個主要模組進入工作。以下為第一版介面示意，尚未連接資料庫。</p></div>
+      <div class="grid grid-2">
+        <div class="module-card" data-go="movements"><div class="module-icon">▦</div><strong>動作資料庫</strong><p>動作分類、標籤、影片、教學筆記與動作關聯。</p></div>
+        <div class="module-card" data-go="courses"><div class="module-icon">▤</div><strong>系統課程</strong><p>固定團體課程、系列教材、堂次編排與開班紀錄。</p></div>
+        <div class="module-card" data-go="students"><div class="module-icon">♙</div><strong>學員管理</strong><p>依教練、課程分類管理學員，安排訓練日曆與參考影片。</p></div>
+        <div class="module-card" data-go="coaches"><div class="module-icon">♧</div><strong>教練管理</strong><p>教練帳號、角色、權限與個人工作空間。</p></div>
+      </div>
+    </section>
+
+    <section id="movements" class="page hidden">
+      <div class="toolbar"><input class="search" placeholder="搜尋動作名稱或關鍵字"><button class="btn primary" onclick="alert('第一版示意：新增動作表單待下一階段設計')">＋ 新增動作</button></div>
+      <div class="panel"><h2>動作分類</h2><div class="section-label">訓練部位</div><span class="chip green">全部</span><span class="chip">上肢</span><span class="chip">核心</span><span class="chip">下肢</span><div class="section-label">運動項目</div><span class="chip green">全部</span><span class="chip">游泳</span><span class="chip">騎車</span><span class="chip">跑步</span><div class="section-label">訓練目的</div><span class="chip">肌力</span><span class="chip">穩定性</span><span class="chip">活動度</span><span class="chip">協調性</span><span class="chip">＋ 管理總分類</span><div class="section-label">我的標籤</div><span class="chip gold">髖關節控制</span><span class="chip gold">跑步基礎</span><span class="chip gold">肩胛控制</span><span class="chip">＋ 新增個人標籤</span><div class="notice" style="margin-top:12px">總分類由系統管理者維護；教練可將總分類標籤加入個人頁面，也可建立自己的分類與標籤。動作難度以標籤呈現，不另設分類。</div></div>
+      <div class="row between" style="margin:18px 0 12px"><h2 style="font-size:16px">動作卡片</h2><span class="muted small">可拖曳調整個人清單順序（原型示意）</span></div>
+      <div class="grid grid-3" id="movementGrid">
+        <article class="movement-card" draggable="true"><div class="movement-thumb">↗</div><div class="movement-info"><strong>站姿髖外展</strong><p>下肢 · 跑步 · 穩定性</p><span class="chip">初階</span><span class="chip">髖關節控制</span><div class="row" style="margin-top:10px"><button class="btn">☆ 收藏</button><button class="btn">＋ 加入課程</button></div></div></article>
+        <article class="movement-card" draggable="true"><div class="movement-thumb">◉</div><div class="movement-info"><strong>90/90 髖關節轉換</strong><p>下肢 · 活動度</p><span class="chip">中階</span><span class="chip">髖關節控制</span><div class="row" style="margin-top:10px"><button class="btn">☆ 收藏</button><button class="btn">＋ 加入課程</button></div></div></article>
+        <article class="movement-card" draggable="true"><div class="movement-thumb">⌁</div><div class="movement-info"><strong>四足跪姿髖伸展</strong><p>核心 · 下肢 · 肌力</p><span class="chip">初階</span><span class="chip">跑步基礎</span><div class="row" style="margin-top:10px"><button class="btn">☆ 收藏</button><button class="btn">＋ 加入課程</button></div></div></article>
+      </div>
+    </section>
+
+    <section id="courses" class="page hidden">
+      <div class="toolbar"><input class="search" placeholder="搜尋課程系列"><button class="btn primary" onclick="alert('第一版示意：新增課程系列表單待設計')">＋ 建立課程系列</button></div>
+      <div class="grid grid-2">
+        <div class="panel"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎跑姿課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">12 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="alert('第一版示意：進入課程堂次')">查看課程堂次 →</button></div>
+        <div class="panel"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎協調課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">6 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="alert('第一版示意：進入課程堂次')">查看課程堂次 →</button></div>
+      </div>
+      <div class="notice">完整教案與精簡執行版共用同一份教材；每期開班引用指定教材版本，實際授課紀錄獨立保存。</div>
+    </section>
+
+    <section id="students" class="page hidden">
+      <div class="toolbar"><input class="search" placeholder="搜尋教練或學員姓名"><button class="btn primary" onclick="alert('第一版示意：新增學員流程待設計')">＋ 新增學員</button></div>
+      <div class="student-layout">
+        <div class="student-list">
+          <h2>學員列表</h2>
+          <div class="tree-group"><div class="row"><strong>♙ 教練 A</strong></div><div class="tree-course"><strong>▱ 線上課表</strong><br><button class="student-link" data-student="學員 A" data-coach="教練 A" data-course="線上課表">• 學員 A</button><br><button class="student-link" data-student="學員 B" data-coach="教練 A" data-course="線上課表">• 學員 B</button></div><div class="tree-course"><strong>▱ 一對一肌力</strong><br><button class="student-link" data-student="學員 C" data-coach="教練 A" data-course="一對一肌力">• 學員 C</button></div></div>
+          <div class="tree-group"><div class="row"><strong>♙ 教練 B</strong></div><div class="tree-course"><strong>▱ 線上課表</strong><br><button class="student-link" data-student="學員 D" data-coach="教練 B" data-course="線上課表">• 學員 D</button><br><button class="student-link" data-student="學員 E" data-coach="教練 B" data-course="線上課表">• 學員 E</button></div><div class="tree-course"><strong>▱ 一對一肌力</strong><br><button class="student-link" data-student="學員 F" data-coach="教練 B" data-course="一對一肌力">• 學員 F</button></div></div>
+        </div>
+        <div id="studentDetail" class="detail-card">
+          <div class="empty">請從左側選擇一位學員<br><span class="small">學員個人頁面將顯示基本資料、訓練日曆及訓練參考影片。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coaches" class="page hidden">
+      <div class="toolbar"><input class="search" placeholder="搜尋教練"><button class="btn primary" onclick="alert('第一版示意：新增教練帳號流程待設計')">＋ 新增教練</button></div>
+      <div class="grid grid-2"><div class="panel"><h2>教練 A</h2><span class="chip green">主教練</span><p class="muted small">負責學員：3 位（示意）</p></div><div class="panel"><h2>教練 B</h2><span class="chip">教練</span><p class="muted small">負責學員：3 位（示意）</p></div></div>
+      <div class="notice">教練管理先保留帳號、角色與權限架構；實際登入驗證及資料權限將於 Supabase 串接階段實作。</div>
+    </section>
+  </main>
+</div>
+<script>
+const titles={home:['教練工作平台','訓練知識、課程教材與學員管理'],movements:['動作資料庫','建立、搜尋與整理工作室的訓練動作'],courses:['系統課程','固定團體課程與教學教材'],students:['學員管理','依教練 → 課程分類 → 學員管理'],coaches:['教練管理','教練帳號、角色與團隊權限']};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSubtitle').textContent=titles[id][1];}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+const detail=document.getElementById('studentDetail');
+function renderStudent(name,coach,course){detail.innerHTML=`<div class="row between"><div><div class="eyebrow">STUDENT PROFILE</div><h2 style="margin:7px 0 4px">${name}</h2><div class="muted small">${coach}｜${course}（示意）</div></div><button class="btn">編輯基本資料</button></div><div class="form-row"><strong>基本資料</strong><span>個人資訊、聯絡方式、備註（示意）</span></div><div class="panel" style="padding:15px;margin:16px 0"><div class="row between"><h3>訓練日曆</h3><span class="chip gold">教練專用</span></div><div class="row between" style="margin-bottom:10px"><strong>2026 年 12 月</strong><span class="muted small">‹　›</span></div><div class="calendar" id="calendar"><div class="day head">日</div><div class="day head">一</div><div class="day head">二</div><div class="day head">三</div><div class="day head">四</div><div class="day head">五</div><div class="day head">六</div></div><div class="notice" style="margin-top:10px">訓練日曆僅供教練查看與安排。點選有訓練的日期，查看當日課表與教練筆記。</div></div><div class="panel" style="padding:15px"><div class="row between"><h3>訓練參考影片</h3><span class="chip green">學員可授權觀看</span></div><p class="muted small">從動作資料庫選取影片加入此處，並逐支設定學員觀看權限。</p><div class="video-card"><div class="video-thumb">▶</div><div style="flex:1"><strong style="font-size:13px">髖關節穩定訓練（示意）</strong><div class="muted small" style="margin:5px 0">來源：動作資料庫</div><label class="small"><input class="toggle" type="checkbox" checked> 開放學員觀看</label></div></div><button class="btn" style="margin-top:12px" onclick="alert('第一版示意：從動作資料庫選取影片')">＋ 從動作資料庫加入影片</button></div>`;
+const cal=document.getElementById('calendar');for(let d=1;d<=31;d++){const cell=document.createElement('div');cell.className='day'+([9,13,20].includes(d)?' has-event':'');const btn=document.createElement('button');btn.textContent=d;btn.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));cell.classList.add('selected');document.getElementById('dayDetail')?.remove();const box=document.createElement('div');box.id='dayDetail';box.className='notice';box.style.marginTop='12px';box.innerHTML=`<strong>12 月 ${d} 日｜訓練安排</strong><br>當日訓練菜單：由動作資料庫選取並編排。<br>教練筆記：記錄當日觀察與調整。<br><button class="btn" style="margin-top:8px" onclick="alert('第一版示意：編輯當日訓練菜單')">編輯訓練菜單與教練筆記</button>`;document.querySelector('.calendar').parentElement.appendChild(box)};cell.appendChild(btn);cal.appendChild(cell)} }
+document.querySelectorAll('[data-student]').forEach(b=>b.addEventListener('click',()=>renderStudent(b.dataset.student,b.dataset.coach,b.dataset.course)));
+// Simple drag reorder for movement cards.
+let dragged=null;document.querySelectorAll('.movement-card').forEach(card=>{card.addEventListener('dragstart',()=>{dragged=card;card.style.opacity='.45'});card.addEventListener('dragend',()=>{card.style.opacity='1';dragged=null});card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();if(dragged&&dragged!==card){const grid=document.getElementById('movementGrid');const cards=[...grid.children];const a=cards.indexOf(dragged),b=cards.indexOf(card);grid.insertBefore(dragged,a<b?card:card.nextSibling)}})});
+</script>
+</body>
+</html>
