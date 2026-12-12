@@ -3,17 +3,95 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KUANGYU｜教練工作平台 v1</title>
+<title>KUANGYU｜教練工作平台 v3.4</title>
 <style>
-:root{--bg:#f5f5ef;--paper:#fffefa;--ink:#29332e;--muted:#7b857e;--line:#e2e6df;--green:#6d8878;--green-soft:#e9f0eb;--gold:#a18e63;--gold-soft:#f3efe4;--shadow:0 8px 28px rgba(38,52,43,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:#eef1eb;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{padding:0 12px}.brand strong{font-size:19px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:6px}.nav-label{font-size:10px;color:#9aa39b;letter-spacing:.14em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#59665e;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#fffefa;color:#405b4b;box-shadow:0 2px 10px rgba(40,60,45,.05)}.nav .ico{width:22px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:12px;color:var(--muted);font-size:12px}.main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{font-size:11px;color:var(--green);letter-spacing:.16em;font-weight:700}.page-title{font-size:30px;margin:7px 0 5px;letter-spacing:.02em}.subtitle{color:var(--muted);font-size:13px}.profile{border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 14px;font-size:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 15px}.panel h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.module-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px;min-height:145px;cursor:pointer;transition:.18s}.module-card:hover{transform:translateY(-2px);border-color:#b9c9bd}.module-icon{font-size:24px;margin-bottom:18px;color:var(--green)}.module-card strong{display:block;margin-bottom:6px}.module-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.search{flex:1;min-width:200px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;outline:none}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:var(--ink);font-size:12px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.soft{background:var(--green-soft);border-color:var(--green-soft);color:#496653}.chip{display:inline-flex;align-items:center;border-radius:30px;padding:5px 10px;background:#f0f2ee;color:#657269;font-size:11px;margin:3px 4px 3px 0}.chip.green{background:var(--green-soft);color:#54715e}.chip.gold{background:var(--gold-soft);color:#88764e}.section-label{font-size:11px;color:var(--muted);margin:18px 0 8px}.movement-card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:grab}.movement-card:active{cursor:grabbing}.movement-thumb{height:118px;background:linear-gradient(135deg,#e8eee8,#f2eee3);display:flex;align-items:center;justify-content:center;color:#84958a;font-size:30px}.movement-info{padding:13px}.movement-info strong{font-size:13px}.movement-info p{font-size:11px;color:var(--muted);margin:7px 0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.tree-group{border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px;background:#fff}.tree-course{margin:12px 0 0 28px;padding:10px 12px;border-radius:10px;background:#fafbf8}.student-link{border:0;background:transparent;color:#455d4d;padding:7px 8px;text-align:left;display:inline-flex;align-items:center;gap:7px}.student-link:hover{text-decoration:underline}.student-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.student-list{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.student-list .tree-group{padding:12px;margin-bottom:10px}.student-list .tree-course{margin-left:12px}.detail-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fff}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid #edf0eb;border-radius:9px;min-height:55px;padding:6px;font-size:11px;color:#6c776f;background:#fff}.day.head{min-height:auto;border:0;text-align:center;color:#98a198;background:transparent}.day.has-event{background:#edf3ee;border-color:#d5e2d8;color:#45634f;font-weight:700}.day button{border:0;background:transparent;color:inherit;width:100%;height:100%;text-align:left;padding:0}.day.selected{outline:2px solid var(--green)}.video-card{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}.video-thumb{width:92px;height:65px;border-radius:9px;background:linear-gradient(135deg,#e7eee8,#eae6d9);display:grid;place-items:center;color:#71877a;font-size:22px;flex-shrink:0}.toggle{accent-color:var(--green)}.hidden{display:none!important}.tag-row{display:flex;flex-wrap:wrap;gap:4px}.notice{padding:12px 14px;background:#f5f6f1;border-radius:10px;color:#68746b;font-size:12px;line-height:1.6}.form-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #eff1ed;font-size:12px}.form-row:last-child{border:0}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+:root{--bg:#F8F6F1;--paper:#FBF8F2;--ink:#263F50;--muted:#667985;--line:#D9D8D2;--green:#263F50;--green-soft:#DCE5E6;--gold:#C6A05F;--gold-soft:#F3E9D9;--blue:#466D80;--rose:#874C68;--rose-soft:#F0E1E5;--rose-light:#B66B83;--shadow:0 9px 30px rgba(38,63,82,.10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:#263F50;border-right:1px solid #1E3342;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{padding:0 12px}.brand strong{font-size:19px;letter-spacing:.12em}.brand small{display:block;color:#B9C8CE;font-size:10px;letter-spacing:.18em;margin-top:6px}.nav-label{font-size:10px;color:#A9BBC3;letter-spacing:.14em;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#E1E8EA;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#F1E9DC;color:#263F50;box-shadow:0 2px 10px rgba(40,60,45,.05)}.nav .ico{width:22px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:12px;color:#C0CDD2;font-size:12px}.main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{font-size:11px;color:var(--green);letter-spacing:.16em;font-weight:700}.page-title{font-size:30px;margin:7px 0 5px;letter-spacing:.02em}.subtitle{color:var(--muted);font-size:13px}.profile{border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 14px;font-size:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 15px}.panel h3{font-size:14px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.module-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px;min-height:145px;cursor:pointer;transition:.18s}.module-card:hover{transform:translateY(-2px);border-color:#9CB5BC}.module-icon{font-size:24px;margin-bottom:18px;color:var(--green)}.module-card strong{display:block;margin-bottom:6px}.module-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.search{flex:1;min-width:200px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;outline:none}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:var(--ink);font-size:12px}.btn.primary{background:#263F50;color:white;border-color:#263F50;box-shadow:0 2px 7px rgba(38,63,80,.12)}.btn.primary:hover{background:#3B6074;border-color:#3B6074}.btn.soft{background:var(--green-soft);border-color:var(--green-soft);color:#263F50}.chip{display:inline-flex;align-items:center;border-radius:30px;padding:5px 10px;background:#E9EEED;color:#526675;font-size:11px;margin:3px 4px 3px 0}.chip.green{background:var(--green-soft);color:#466D80}.chip.gold{background:var(--rose-soft);color:#874C68}.section-label{font-size:11px;color:var(--muted);margin:18px 0 8px}.movement-card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:grab}.movement-card:active{cursor:grabbing}.movement-thumb{height:118px;background:linear-gradient(135deg,#E2E9E8,#F1E9DC);display:flex;align-items:center;justify-content:center;color:#7896A2;font-size:30px}.movement-info{padding:13px}.movement-info strong{font-size:13px}.movement-info p{font-size:11px;color:var(--muted);margin:7px 0}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.tree-group{border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px;background:#fff}.tree-course{margin:12px 0 0 28px;padding:10px 12px;border-radius:10px;background:#F4EFE6}.student-link{border:0;background:transparent;color:#466D80;padding:7px 8px;text-align:left;display:inline-flex;align-items:center;gap:7px}.student-link:hover{text-decoration:underline}.student-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.student-list{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.student-list .tree-group{padding:12px;margin-bottom:10px}.student-list .tree-course{margin-left:12px}.detail-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fff}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid #E3E4DF;border-radius:9px;min-height:55px;padding:6px;font-size:11px;color:#647781;background:#fff}.day.head{min-height:auto;border:0;text-align:center;color:#89969B;background:transparent}.day.has-event{background:#E4EBEB;border-color:#CBD9DB;color:#263F50;font-weight:700}.day button{border:0;background:transparent;color:inherit;width:100%;height:100%;text-align:left;padding:0}.day.selected{outline:2px solid var(--green)}.video-card{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}.video-thumb{width:92px;height:65px;border-radius:9px;background:linear-gradient(135deg,#E2E9E8,#F1E9DC);display:grid;place-items:center;color:#7896A2;font-size:22px;flex-shrink:0}.toggle{accent-color:var(--green)}.hidden{display:none!important}.tag-row{display:flex;flex-wrap:wrap;gap:4px}.notice{padding:12px 14px;background:#F1E9DC;border-radius:10px;color:#62737A;font-size:12px;line-height:1.6}.form-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #E3E4DF;font-size:12px}.form-row:last-child{border:0}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
 
 /* Movement library UI v2 */
-.movement-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.filter-panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}.filter-line{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #eff1ed}.filter-line:last-child{border:0}.filter-name{font-size:12px;color:var(--muted);padding-top:5px}.filter-options{display:flex;flex-wrap:wrap;gap:6px}.filter-pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 11px;font-size:11px;color:#657269}.filter-pill.active{background:var(--green-soft);border-color:#d7e4da;color:#496653}.movement-card{position:relative;transition:.15s}.movement-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.movement-thumb{height:145px;position:relative}.movement-thumb small{position:absolute;bottom:9px;left:10px;font-size:10px;background:#ffffffd9;padding:5px 8px;border-radius:20px}.movement-info{padding:14px}.movement-meta{font-size:11px;color:var(--muted);margin:7px 0 10px}.movement-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.movement-actions .btn{padding:7px 9px;font-size:11px}.card-grip{position:absolute;right:10px;top:10px;background:#ffffffdc;border-radius:8px;padding:5px 8px;color:#718078;font-size:13px}.library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.library-heading h2{margin:0 0 5px;font-size:19px}.library-heading p{margin:0;color:var(--muted);font-size:12px}.detail-overlay{position:fixed;inset:0;background:#1d292280;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.detail-overlay.open{display:flex}.detail-modal{background:var(--paper);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #18251d40}.detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.detail-content{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.detail-block{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.detail-block h3{margin:0 0 10px;font-size:13px}.video-placeholder{height:180px;border-radius:11px;background:linear-gradient(135deg,#e7eee8,#eae6d9);display:grid;place-items:center;color:#71877a;font-size:30px}.modal-close{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 11px}.management-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.management-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.management-card h3{margin:0 0 10px}.tag-edit{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag-edit span{background:var(--green-soft);border-radius:20px;padding:6px 10px;font-size:11px}.detail-note{font-size:12px;color:#647168;line-height:1.7}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);width:100%}.field textarea{min-height:82px;resize:vertical}
+.movement-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.filter-panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}.filter-line{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #E3E4DF}.filter-line:last-child{border:0}.filter-name{font-size:12px;color:var(--muted);padding-top:5px}.filter-options{display:flex;flex-wrap:wrap;gap:6px}.filter-pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 11px;font-size:11px;color:#526675}.filter-pill.active{background:#DCE5E6;border-color:#9CB7C3;color:#263F50}.movement-card{position:relative;transition:.15s}.movement-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.movement-thumb{height:145px;position:relative;background:linear-gradient(135deg,#E2E9E8,#F0E1E5);color:#7896A2}.movement-thumb small{position:absolute;bottom:9px;left:10px;font-size:10px;background:#ffffffd9;padding:5px 8px;border-radius:20px}.movement-info{padding:14px}.movement-meta{font-size:11px;color:var(--muted);margin:7px 0 10px}.movement-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.movement-actions .btn{padding:7px 9px;font-size:11px}.card-grip{position:absolute;right:10px;top:10px;background:#ffffffdc;border-radius:8px;padding:5px 8px;color:#7896A2;font-size:13px}.library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.library-heading h2{margin:0 0 5px;font-size:19px}.library-heading p{margin:0;color:var(--muted);font-size:12px}.detail-overlay{position:fixed;inset:0;background:#263F5080;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.detail-overlay.open{display:flex}.detail-modal{background:var(--paper);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #263F5040}.detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.detail-content{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.detail-block{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.detail-block h3{margin:0 0 10px;font-size:13px}.video-placeholder{height:180px;border-radius:11px;background:linear-gradient(135deg,#E2E9E8,#F0E1E5);display:grid;place-items:center;color:#7896A2;font-size:30px}.modal-close{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 11px}.management-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.management-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.management-card h3{margin:0 0 10px}.tag-edit{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag-edit span{background:var(--rose-soft);color:#874C68;border-radius:20px;padding:6px 10px;font-size:11px}.detail-note{font-size:12px;color:#526675;line-height:1.7}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);width:100%}.field textarea{min-height:82px;resize:vertical}
 @media(max-width:700px){.filter-line{grid-template-columns:1fr;gap:5px}.detail-content,.management-grid,.form-grid{grid-template-columns:1fr}.detail-modal{padding:16px}}
 
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:14px;gap:12px}.brand{display:flex;align-items:baseline;gap:10px}.brand small{margin:0}.nav{display:flex;overflow:auto}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;padding:10px}.main{padding:22px 15px}.student-layout{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}.page-title{font-size:24px}.panel{padding:16px}.topline{align-items:flex-start}}
+
+/* Richer B2 palette + searchable multi-select tag pickers */
+.tag-picker{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px;min-height:42px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag-picker:focus-within{border-color:#466D80;box-shadow:0 0 0 3px rgba(111,150,168,.14)}
+.tag-picker .selected-tag{display:inline-flex;align-items:center;gap:5px;background:#E6EDF0;color:#294D63;border-radius:20px;padding:5px 8px;font-size:11px}
+.tag-picker[data-tag-picker="purpose"] .selected-tag,.tag-picker[data-tag-picker="personal"] .selected-tag{background:#F0E1E5;color:#874C68}
+.tag-picker .selected-tag button{border:0;background:transparent;color:inherit;padding:0 1px;font-size:13px;line-height:1}
+.tag-picker input{border:0;outline:0;min-width:115px;flex:1;padding:5px;font-size:12px;color:var(--ink)}
+.tag-picker-menu{position:absolute;top:calc(100% + 5px);left:0;right:0;background:#FBF8F2;border:1px solid #D9D8D2;border-radius:11px;box-shadow:0 12px 28px rgba(38,63,82,.16);padding:5px;z-index:30;max-height:190px;overflow:auto}
+.tag-picker-option{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:7px;padding:9px 10px;color:var(--ink);font-size:12px}
+.tag-picker-option:hover{background:#E8EFF2}
+.tag-picker-create{color:#874C68;font-weight:700}
+.tag-picker-hint{font-size:10px;color:var(--muted);padding:6px 9px}
+
+/* Theme v3: warm deep-sea foundation with restrained midnight-berry accents */
+
+/* Typography: 粉圓體（jf open 粉圓 / Huninn）；離線時使用系統中文字體備援 */
+@import url('https://fonts.googleapis.com/css2?family=Huninn&display=swap');
+:root{--kuangyu-font:'Huninn','jf-openhuninn-1.1',sans-serif}
+body,button,input,select,textarea{font-family:var(--kuangyu-font)!important}
+/* 單選篩選列：動作分類、訓練部位、運動項目 */
+.filter-line.single-select .filter-pill.active{background:#263F50;border-color:#263F50;color:#fff;box-shadow:0 2px 7px rgba(38,63,80,.16)}
+.filter-line.single-select .filter-pill{transition:background .15s,border-color .15s,color .15s}
+
+
+
+/* v3.4 — crisp refinement: preserve the approved palette, sharpen hierarchy and controls */
+:root{
+ --bg:#F7F7F4;--paper:#FCFCFA;--line:#D5DADD;
+ --shadow:0 3px 12px rgba(38,63,80,.055);
+}
+body{background:var(--bg);letter-spacing:.005em;line-height:1.55}
+.sidebar{background:#304B5E;border-right:1px solid #263F50;padding:25px 16px;gap:26px}
+.brand strong{letter-spacing:.14em;font-size:18px}
+.nav{gap:4px}
+.nav button{border-radius:8px;padding:11px 12px;transition:background .14s,color .14s}
+.nav button.active{background:#F4F2EC;color:#263F50;box-shadow:inset 3px 0 0 #A65F55}
+.nav button:hover:not(.active){background:rgba(255,255,255,.10);color:#fff}
+.main{padding:30px clamp(20px,3.6vw,52px)}
+.topline{margin-bottom:25px}
+.page-title{font-size:29px;font-weight:700;letter-spacing:0}
+.eyebrow{letter-spacing:.18em;font-size:10px}
+.panel,.filter-panel{border-radius:12px;box-shadow:none;border-color:#D7DADD;background:#FCFCFA}
+.panel{padding:20px;margin-bottom:16px}
+.filter-panel{padding:15px 18px;margin-bottom:16px}
+.filter-line{padding:8px 0;border-color:#E2E5E5}
+.filter-pill{border-radius:7px;padding:6px 10px;font-size:11px;border-color:#D4DADD;transition:all .12s}
+.filter-pill.active{background:#E7EDF0;border-color:#8299A6;color:#263F50;font-weight:700;box-shadow:inset 0 0 0 1px rgba(48,75,94,.04)}
+.filter-line.single-select .filter-pill.active{background:#304B5E;border-color:#304B5E;color:#fff;box-shadow:none}
+.search,.field input,.field textarea,.field select{border-radius:8px;border-color:#D3D9DC;background:#fff}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#718A9A;box-shadow:0 0 0 2px rgba(113,138,154,.12)}
+.btn{border-radius:8px;padding:9px 12px;border-color:#D1D8DB;font-weight:600;transition:background .12s,border-color .12s,transform .12s}
+.btn:hover{border-color:#8299A6;background:#F1F4F4}
+.btn.primary{background:#304B5E;border-color:#304B5E;box-shadow:none}
+.btn.primary:hover{background:#3B6074;border-color:#3B6074;transform:translateY(-1px)}
+.module-card,.movement-card,.tree-group,.detail-card,.management-card,.student-list,.video-card{border-radius:11px;box-shadow:none;border-color:#D5DADD}
+.module-card{padding:19px;min-height:132px;transition:border-color .14s,background .14s}
+.module-card:hover,.movement-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(38,63,80,.07);border-color:#9AAEB7}
+.movement-thumb{height:132px;background:linear-gradient(135deg,#E7ECEE 0%,#E9E1E4 100%);color:#526F80}
+.movement-info{padding:13px}
+.movement-info strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.chip{border-radius:6px;padding:4px 8px;margin:2px 3px 2px 0;font-weight:600}
+.chip.green{background:#E5ECEF;color:#405E70}
+.chip.gold{background:#F0E3E7;color:#874C68}
+.tag-picker{border-radius:8px}
+.tag-picker .selected-tag{border-radius:6px;font-weight:600}
+.tag-picker-menu{border-radius:9px;box-shadow:0 8px 20px rgba(38,63,80,.12)}
+.detail-modal{border-radius:14px;padding:22px;box-shadow:0 16px 48px rgba(25,42,54,.18)}
+.detail-block{border-radius:10px;box-shadow:none}
+.modal-close,.profile{border-radius:8px}
+.video-thumb{border-radius:7px;background:linear-gradient(135deg,#E7ECEE,#E9E1E4);color:#526F80}
+.day{border-radius:7px;min-height:51px}
+.day.has-event{background:#E7EDF0;border-color:#AABBC3}
+.notice{border-radius:8px;background:#EEF1F1;color:#526675}
+.form-row{border-color:#E1E5E6}
+.section-label{font-weight:700;letter-spacing:.02em}
+@media(max-width:900px){.sidebar{padding:13px;gap:10px}.nav button{border-radius:7px}}
+
 </style>
 </head>
 <body>
@@ -46,9 +124,9 @@
       <div class="library-heading"><div><h2>動作資料庫</h2><p>搜尋、整理與管理 KUANGYU 的訓練動作資源</p></div><button class="btn primary" onclick="openMovementForm()">＋ 新增動作</button></div>
       <div class="movement-toolbar"><input class="search" id="movementSearch" placeholder="搜尋動作名稱、關鍵字或教學內容" oninput="filterMovementCards()"><button class="btn" onclick="showMovementPanel('categories')">⚙ 分類管理</button><button class="btn" onclick="showMovementPanel('favorites')">☆ 個人收藏</button></div>
       <div class="filter-panel">
-        <div class="filter-line"><div class="filter-name">動作分類</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">訓練部位</button><button class="filter-pill">運動項目</button><button class="filter-pill">訓練目的</button><button class="filter-pill">其他分類</button></div></div>
-        <div class="filter-line"><div class="filter-name">訓練部位</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">上肢</button><button class="filter-pill">核心</button><button class="filter-pill">下肢</button></div></div>
-        <div class="filter-line"><div class="filter-name">運動項目</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">游泳</button><button class="filter-pill">騎車</button><button class="filter-pill">跑步</button></div></div>
+        <div class="filter-line single-select"><div class="filter-name">動作分類</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">訓練部位</button><button class="filter-pill">運動項目</button><button class="filter-pill">訓練目的</button><button class="filter-pill">其他分類</button></div></div>
+        <div class="filter-line single-select"><div class="filter-name">訓練部位</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">上肢</button><button class="filter-pill">核心</button><button class="filter-pill">下肢</button></div></div>
+        <div class="filter-line single-select"><div class="filter-name">運動項目</div><div class="filter-options"><button class="filter-pill active">全部</button><button class="filter-pill">游泳</button><button class="filter-pill">騎車</button><button class="filter-pill">跑步</button></div></div>
         <div class="filter-line"><div class="filter-name">訓練目的</div><div class="filter-options"><button class="filter-pill">肌力</button><button class="filter-pill">穩定性</button><button class="filter-pill">活動度</button><button class="filter-pill">協調性</button><button class="filter-pill">平衡能力</button><button class="filter-pill">彈跳能力</button></div></div>
         <div class="filter-line"><div class="filter-name">我的標籤</div><div class="filter-options"><button class="filter-pill">髖關節控制</button><button class="filter-pill">跑步基礎</button><button class="filter-pill">肩胛控制</button><button class="filter-pill">初階</button><button class="filter-pill">中階</button><button class="filter-pill">進階</button></div></div>
       </div>
@@ -56,25 +134,25 @@
       <div id="movementFavorites" class="panel hidden"><div class="row between"><h2>個人收藏</h2><button class="btn" onclick="hideMovementPanels()">關閉</button></div><p class="muted small">這裡會集中顯示目前教練收藏的動作。</p></div>
       <div class="row between" style="margin:18px 0 12px"><h2 style="font-size:16px;margin:0">動作卡片</h2><span class="muted small">拖曳卡片可調整個人排列順序</span></div>
       <div class="grid grid-3" id="movementGrid">
-        <article class="movement-card" draggable="true" data-name="站姿髖外展"><div class="movement-thumb">↗<small>有示範影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>站姿髖外展</strong><div class="movement-meta">下肢 · 跑步 · 穩定性</div><span class="chip">初階</span><span class="chip gold">髖關節控制</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="alert('加入編排中的課程：課程選擇介面待完成')">＋ 加入課程</button><button class="btn" onclick="openMovementDetail('站姿髖外展')">查看動作 →</button></div></div></article>
-        <article class="movement-card" draggable="true" data-name="90/90 髖關節轉換"><div class="movement-thumb">◉<small>有示範影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>90/90 髖關節轉換</strong><div class="movement-meta">下肢 · 活動度</div><span class="chip">中階</span><span class="chip gold">髖關節控制</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="alert('加入編排中的課程：課程選擇介面待完成')">＋ 加入課程</button><button class="btn" onclick="openMovementDetail('90/90 髖關節轉換')">查看動作 →</button></div></div></article>
-        <article class="movement-card" draggable="true" data-name="四足跪姿髖伸展"><div class="movement-thumb">⌁<small>尚未新增影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>四足跪姿髖伸展</strong><div class="movement-meta">核心 · 下肢 · 肌力</div><span class="chip">初階</span><span class="chip gold">跑步基礎</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="alert('加入編排中的課程：課程選擇介面待完成')">＋ 加入課程</button><button class="btn" onclick="openMovementDetail('四足跪姿髖伸展')">查看動作 →</button></div></div></article>
+        <article class="movement-card" draggable="true" data-name="站姿髖外展"><div class="movement-thumb">↗<small>有示範影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>站姿髖外展</strong><div class="movement-meta">下肢 · 跑步 · 穩定性</div><span class="chip">初階</span><span class="chip gold">髖關節控制</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="addToScratchpad('站姿髖外展')">＋ 加入臨時編排</button><button class="btn" onclick="openMovementDetail('站姿髖外展')">查看動作 →</button></div></div></article>
+        <article class="movement-card" draggable="true" data-name="90/90 髖關節轉換"><div class="movement-thumb">◉<small>有示範影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>90/90 髖關節轉換</strong><div class="movement-meta">下肢 · 活動度</div><span class="chip">中階</span><span class="chip gold">髖關節控制</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="addToScratchpad('90/90 髖關節轉換')">＋ 加入臨時編排</button><button class="btn" onclick="openMovementDetail('90/90 髖關節轉換')">查看動作 →</button></div></div></article>
+        <article class="movement-card" draggable="true" data-name="四足跪姿髖伸展"><div class="movement-thumb">⌁<small>尚未新增影片</small><span class="card-grip">⠿</span></div><div class="movement-info"><strong>四足跪姿髖伸展</strong><div class="movement-meta">核心 · 下肢 · 肌力</div><span class="chip">初階</span><span class="chip gold">跑步基礎</span><div class="movement-actions"><button class="btn" onclick="this.classList.toggle('soft')">☆ 收藏</button><button class="btn" onclick="addToScratchpad('四足跪姿髖伸展')">＋ 加入臨時編排</button><button class="btn" onclick="openMovementDetail('四足跪姿髖伸展')">查看動作 →</button></div></div></article>
       </div>
-      <div id="movementDetailOverlay" class="detail-overlay" onclick="if(event.target===this)this.classList.remove('open')"><div class="detail-modal"><div class="detail-header"><div><div class="eyebrow">MOVEMENT DETAILS</div><h2 id="movementDetailTitle" style="margin:7px 0">動作名稱</h2><div class="tag-row"><span class="chip">下肢</span><span class="chip">跑步</span><span class="chip gold">初階</span></div></div><button class="modal-close" onclick="document.getElementById('movementDetailOverlay').classList.remove('open')">✕ 關閉</button></div><div class="detail-content"><div class="detail-block"><h3>動作影片</h3><div class="video-placeholder">▶</div><p class="muted small">主要示範影片／補充影片</p></div><div class="detail-block"><h3>動作基本資料</h3><p class="detail-note">動作名稱、訓練部位、運動項目、訓練目的及動作標籤。</p><h3 style="margin-top:18px">教學筆記</h3><p class="detail-note">動作重點、教學口令、常見錯誤與教練觀察。</p></div><div class="detail-block"><h3>動作關聯</h3><p class="detail-note">前置動作、退階動作、進階動作及相關動作。</p></div><div class="detail-block"><h3>動作操作</h3><button class="btn">☆ 個人收藏</button> <button class="btn">＋ 加入編排中的課程</button><p class="muted small" style="margin-top:12px">動作卡片可拖曳調整排列順序。</p></div></div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn">編輯動作</button></div></div></div>
-      <div id="movementFormOverlay" class="detail-overlay" onclick="if(event.target===this)this.classList.remove('open')"><div class="detail-modal"><div class="detail-header"><div><div class="eyebrow">NEW MOVEMENT</div><h2 style="margin:7px 0">新增動作</h2></div><button class="modal-close" onclick="document.getElementById('movementFormOverlay').classList.remove('open')">✕ 關閉</button></div><div class="form-grid" style="margin-top:18px"><div class="field"><label>動作名稱</label><input placeholder="輸入動作名稱"></div><div class="field"><label>動作難度（標籤）</label><select><option>選擇難度</option><option>初階</option><option>中階</option><option>進階</option></select></div><div class="field"><label>訓練部位</label><input placeholder="選擇或輸入標籤"></div><div class="field"><label>運動項目</label><input placeholder="選擇或輸入標籤"></div><div class="field"><label>訓練目的</label><input placeholder="選擇或輸入標籤"></div><div class="field"><label>個人標籤</label><input placeholder="加入自己的標籤"></div></div><div class="field"><label>動作基本說明</label><textarea placeholder="輸入動作說明"></textarea></div><div class="field"><label>動作影片</label><button class="btn">＋ 新增主要影片／補充影片</button></div><div class="field"><label>教學筆記</label><textarea placeholder="動作重點、教學口令、常見錯誤、教練觀察"></textarea></div><div class="field"><label>動作關聯</label><input placeholder="選擇前置、退階、進階或相關動作"></div><div class="row" style="justify-content:flex-end"><button class="btn" onclick="document.getElementById('movementFormOverlay').classList.remove('open')">取消</button><button class="btn primary" onclick="alert('目前為 UI 設計階段，儲存功能將於下一階段實作')">儲存動作</button></div></div></div>
+      <div id="movementDetailOverlay" class="detail-overlay" onclick="if(event.target===this)this.classList.remove('open')"><div class="detail-modal"><div class="detail-header"><div><div class="eyebrow">MOVEMENT DETAILS</div><h2 id="movementDetailTitle" style="margin:7px 0">動作名稱</h2><div class="tag-row"><span class="chip">下肢</span><span class="chip">跑步</span><span class="chip gold">初階</span></div></div><button class="modal-close" onclick="document.getElementById('movementDetailOverlay').classList.remove('open')">✕ 關閉</button></div><div class="detail-content"><div class="detail-block"><h3>動作影片</h3><div class="video-placeholder">▶</div><p class="muted small">主要示範影片／補充影片</p></div><div class="detail-block"><h3>動作基本資料</h3><p class="detail-note">動作名稱、訓練部位、運動項目、訓練目的及動作標籤。</p><h3 style="margin-top:18px">教學筆記</h3><p class="detail-note">動作重點、教學口令、常見錯誤與教練觀察。</p></div><div class="detail-block"><h3>動作關聯</h3><p class="detail-note">前置動作、退階動作、進階動作及相關動作。</p></div><div class="detail-block"><h3>動作操作</h3><button class="btn">☆ 個人收藏</button> <button class="btn" onclick="addToScratchpad(document.getElementById('movementDetailTitle').textContent)">＋ 加入臨時編排</button><p class="muted small" style="margin-top:12px">動作卡片可拖曳調整排列順序。</p></div></div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn">編輯動作</button></div></div></div>
+      <div id="movementFormOverlay" class="detail-overlay" onclick="if(event.target===this)this.classList.remove('open')"><div class="detail-modal"><div class="detail-header"><div><div class="eyebrow">NEW MOVEMENT</div><h2 style="margin:7px 0">新增動作</h2></div><button class="modal-close" onclick="document.getElementById('movementFormOverlay').classList.remove('open')">✕ 關閉</button></div><div class="form-grid" style="margin-top:18px"><div class="field"><label>動作名稱</label><input placeholder="輸入動作名稱"></div><div class="field"><label>動作難度（標籤）</label><div class="tag-picker" data-tag-picker="difficulty" data-options="初階,中階,進階" data-placeholder="選擇難度"></div></div><div class="field"><label>訓練部位</label><div class="tag-picker" data-tag-picker="body" data-options="上肢,核心,下肢" data-placeholder="搜尋或選擇訓練部位"></div></div><div class="field"><label>運動項目</label><div class="tag-picker" data-tag-picker="sport" data-options="游泳,騎車,跑步" data-placeholder="搜尋或選擇運動項目"></div></div><div class="field"><label>訓練目的</label><div class="tag-picker" data-tag-picker="purpose" data-options="肌力,穩定性,活動度,協調性,平衡能力,彈跳能力" data-placeholder="搜尋或選擇訓練目的"></div></div><div class="field"><label>個人標籤</label><div class="tag-picker" data-tag-picker="personal" data-options="髖關節控制,跑步基礎,肩胛控制" data-placeholder="搜尋或新增個人標籤"></div></div></div><div class="field"><label>動作基本說明</label><textarea placeholder="輸入動作說明"></textarea></div><div class="field"><label>動作影片</label><button class="btn">＋ 新增主要影片／補充影片</button></div><div class="field"><label>教學筆記</label><textarea placeholder="動作重點、教學口令、常見錯誤、教練觀察"></textarea></div><div class="field"><label>動作關聯</label><input placeholder="選擇前置、退階、進階或相關動作"></div><div class="row" style="justify-content:flex-end"><button class="btn" onclick="document.getElementById('movementFormOverlay').classList.remove('open')">取消</button><button class="btn primary" onclick="saveMovementDraft()">儲存動作</button></div></div></div>
     </section>
 
     <section id="courses" class="page hidden">
-      <div class="toolbar"><input class="search" placeholder="搜尋課程系列"><button class="btn primary" onclick="alert('第一版示意：新增課程系列表單待設計')">＋ 建立課程系列</button></div>
+      <div class="toolbar"><input class="search" placeholder="搜尋課程系列"><button class="btn primary" onclick="openQuickDialog('建立課程系列','輸入課程系列名稱、課程簡介與預計堂數。')">＋ 建立課程系列</button></div>
       <div class="grid grid-2">
-        <div class="panel"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎跑姿課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">12 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="alert('第一版示意：進入課程堂次')">查看課程堂次 →</button></div>
-        <div class="panel"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎協調課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">6 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="alert('第一版示意：進入課程堂次')">查看課程堂次 →</button></div>
+        <div class="panel searchable-card" data-search-text="基礎跑姿課"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎跑姿課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">12 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="openQuickDialog('課程堂次','這裡可以查看堂次、編輯教案，並從動作資料庫加入動作。')">查看課程堂次 →</button></div>
+        <div class="panel searchable-card" data-search-text="基礎跑姿課"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎協調課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">6 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="openQuickDialog('課程堂次','這裡可以查看堂次、編輯教案，並從動作資料庫加入動作。')">查看課程堂次 →</button></div>
       </div>
       <div class="notice">完整教案與精簡執行版共用同一份教材；每期開班引用指定教材版本，實際授課紀錄獨立保存。</div>
     </section>
 
     <section id="students" class="page hidden">
-      <div class="toolbar"><input class="search" placeholder="搜尋教練或學員姓名"><button class="btn primary" onclick="alert('第一版示意：新增學員流程待設計')">＋ 新增學員</button></div>
+      <div class="toolbar"><input class="search" placeholder="搜尋教練或學員姓名"><button class="btn primary" onclick="openQuickDialog('新增學員','輸入學員姓名，選擇負責教練與課程分類。')">＋ 新增學員</button></div>
       <div class="student-layout">
         <div class="student-list">
           <h2>學員列表</h2>
@@ -88,21 +166,200 @@
     </section>
 
     <section id="coaches" class="page hidden">
-      <div class="toolbar"><input class="search" placeholder="搜尋教練"><button class="btn primary" onclick="alert('第一版示意：新增教練帳號流程待設計')">＋ 新增教練</button></div>
+      <div class="toolbar"><input class="search" placeholder="搜尋教練"><button class="btn primary" onclick="openQuickDialog('新增教練','輸入教練姓名、角色與聯絡資訊。')">＋ 新增教練</button></div>
       <div class="grid grid-2"><div class="panel"><h2>教練 A</h2><span class="chip green">主教練</span><p class="muted small">負責學員：3 位（示意）</p></div><div class="panel"><h2>教練 B</h2><span class="chip">教練</span><p class="muted small">負責學員：3 位（示意）</p></div></div>
       <div class="notice">教練管理先保留帳號、角色與權限架構；實際登入驗證及資料權限將於 Supabase 串接階段實作。</div>
     </section>
   </main>
 </div>
+<button id="scratchpadLauncher" class="scratch-launcher" type="button" onclick="openScratchpad()"><span>▤</span> 臨時編排 <b id="scratchCount">0</b></button>
+<div id="scratchpadOverlay" class="detail-overlay" onclick="if(event.target===this)closeScratchpad()"><div class="detail-modal scratch-modal"><div class="detail-header"><div><div class="eyebrow">TEMPORARY WORKSPACE</div><h2 style="margin:7px 0">臨時編排記事本</h2><p class="muted small">先整理動作與訓練內容，完成後再指定學員和日期。</p></div><button class="modal-close" type="button" onclick="closeScratchpad()">✕ 關閉</button></div><div id="scratchItems" class="scratch-items"></div><div class="field" style="margin-top:14px"><label>本次編排備註（選填）</label><textarea id="scratchNote" placeholder="記錄本次編排想法、訓練重點……"></textarea></div><div class="row between" style="margin-top:16px;flex-wrap:wrap"><button class="btn" type="button" onclick="clearScratchpad()">清空記事本</button><div class="row"><button class="btn" type="button" onclick="closeScratchpad()">稍後再編排</button><button class="btn primary" type="button" onclick="openScratchSave()">完成編排，指定學員與日期</button></div></div></div></div>
+<div id="scratchSaveOverlay" class="detail-overlay" onclick="if(event.target===this)closeScratchSave()"><div class="detail-modal" style="max-width:620px"><div class="detail-header"><div><div class="eyebrow">SAVE TRAINING PLAN</div><h2 style="margin:7px 0">儲存至學員訓練日曆</h2></div><button class="modal-close" type="button" onclick="closeScratchSave()">✕ 關閉</button></div><p class="muted small">選擇負責教練、學員與訓練日期，將這份編排建立為正式訓練安排。</p><div class="form-grid"><div class="field"><label>負責教練</label><select id="scratchCoach" onchange="updateScratchStudents()"><option>教練 A</option><option>教練 B</option></select></div><div class="field"><label>學員</label><select id="scratchStudent"><option>學員 A</option><option>學員 B</option><option>學員 C</option></select></div><div class="field"><label>訓練日期</label><input id="scratchDate" type="date" value="2026-12-12"></div><div class="field"><label>訓練名稱</label><input id="scratchTitle" placeholder="例如：髖關節穩定訓練"></div></div><div class="field"><label>教練筆記</label><textarea id="scratchCoachNote" placeholder="可填寫當日訓練重點或提醒"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeScratchSave()">返回編排</button><button class="btn primary" onclick="saveScratchPlan()">確認儲存</button></div></div></div>
+<div id="quickDialog" class="detail-overlay" aria-hidden="true"><div class="detail-modal" style="max-width:560px"><div class="detail-header"><div><div class="eyebrow">KUANGYU WORKSPACE</div><h2 id="quickDialogTitle" style="margin:7px 0">功能</h2></div><button class="modal-close" type="button" onclick="closeQuickDialog()">✕ 關閉</button></div><p id="quickDialogDescription" class="muted small" style="line-height:1.7"></p><div id="quickDialogFields" class="form-grid"></div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" type="button" onclick="closeQuickDialog()">取消</button><button class="btn primary" type="button" onclick="confirmQuickDialog()">確認</button></div></div></div>
+<div id="kuangyuToast" role="status" style="position:fixed;right:22px;bottom:22px;z-index:50;background:#263F50;color:white;padding:12px 16px;border-radius:12px;box-shadow:0 8px 28px #263F5033;display:none;font-size:13px"></div>
+<style>
+/* v3.2: stronger navigation, lighter workspace */
+.main{background:#F8F6F1}
+.sidebar{background:#263F50!important;color:#F7F4EE!important}
+.sidebar .brand strong{color:#F7F4EE}
+.sidebar .brand small,.sidebar .nav-label{color:#B8C7CD}
+.sidebar .nav button{color:#E8EEF0}
+.sidebar .nav button.active,.sidebar .nav button:hover{background:#F1E9DC;color:#263F50}
+.sidebar .side-bottom{color:#B8C7CD}
+.btn:focus-visible,.filter-pill:focus-visible,.nav button:focus-visible{outline:3px solid #B66B83;outline-offset:2px}
+.btn,.filter-pill,.nav button,.student-link,.module-card{transition:all .16s ease}
+.btn:hover{border-color:#829EAA;transform:translateY(-1px)}
+#quickDialog.open{display:flex}
+#quickDialog .field{min-width:0}
+@media(max-width:900px){.sidebar{background:#263F50!important}}
+
+
+/* v3.4 — crisp refinement: preserve the approved palette, sharpen hierarchy and controls */
+:root{
+ --bg:#F7F7F4;--paper:#FCFCFA;--line:#D5DADD;
+ --shadow:0 3px 12px rgba(38,63,80,.055);
+}
+body{background:var(--bg);letter-spacing:.005em;line-height:1.55}
+.sidebar{background:#304B5E;border-right:1px solid #263F50;padding:25px 16px;gap:26px}
+.brand strong{letter-spacing:.14em;font-size:18px}
+.nav{gap:4px}
+.nav button{border-radius:8px;padding:11px 12px;transition:background .14s,color .14s}
+.nav button.active{background:#F4F2EC;color:#263F50;box-shadow:inset 3px 0 0 #A65F55}
+.nav button:hover:not(.active){background:rgba(255,255,255,.10);color:#fff}
+.main{padding:30px clamp(20px,3.6vw,52px)}
+.topline{margin-bottom:25px}
+.page-title{font-size:29px;font-weight:700;letter-spacing:0}
+.eyebrow{letter-spacing:.18em;font-size:10px}
+.panel,.filter-panel{border-radius:12px;box-shadow:none;border-color:#D7DADD;background:#FCFCFA}
+.panel{padding:20px;margin-bottom:16px}
+.filter-panel{padding:15px 18px;margin-bottom:16px}
+.filter-line{padding:8px 0;border-color:#E2E5E5}
+.filter-pill{border-radius:7px;padding:6px 10px;font-size:11px;border-color:#D4DADD;transition:all .12s}
+.filter-pill.active{background:#E7EDF0;border-color:#8299A6;color:#263F50;font-weight:700;box-shadow:inset 0 0 0 1px rgba(48,75,94,.04)}
+.filter-line.single-select .filter-pill.active{background:#304B5E;border-color:#304B5E;color:#fff;box-shadow:none}
+.search,.field input,.field textarea,.field select{border-radius:8px;border-color:#D3D9DC;background:#fff}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#718A9A;box-shadow:0 0 0 2px rgba(113,138,154,.12)}
+.btn{border-radius:8px;padding:9px 12px;border-color:#D1D8DB;font-weight:600;transition:background .12s,border-color .12s,transform .12s}
+.btn:hover{border-color:#8299A6;background:#F1F4F4}
+.btn.primary{background:#304B5E;border-color:#304B5E;box-shadow:none}
+.btn.primary:hover{background:#3B6074;border-color:#3B6074;transform:translateY(-1px)}
+.module-card,.movement-card,.tree-group,.detail-card,.management-card,.student-list,.video-card{border-radius:11px;box-shadow:none;border-color:#D5DADD}
+.module-card{padding:19px;min-height:132px;transition:border-color .14s,background .14s}
+.module-card:hover,.movement-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(38,63,80,.07);border-color:#9AAEB7}
+.movement-thumb{height:132px;background:linear-gradient(135deg,#E7ECEE 0%,#E9E1E4 100%);color:#526F80}
+.movement-info{padding:13px}
+.movement-info strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.chip{border-radius:6px;padding:4px 8px;margin:2px 3px 2px 0;font-weight:600}
+.chip.green{background:#E5ECEF;color:#405E70}
+.chip.gold{background:#F0E3E7;color:#874C68}
+.tag-picker{border-radius:8px}
+.tag-picker .selected-tag{border-radius:6px;font-weight:600}
+.tag-picker-menu{border-radius:9px;box-shadow:0 8px 20px rgba(38,63,80,.12)}
+.detail-modal{border-radius:14px;padding:22px;box-shadow:0 16px 48px rgba(25,42,54,.18)}
+.detail-block{border-radius:10px;box-shadow:none}
+.modal-close,.profile{border-radius:8px}
+.video-thumb{border-radius:7px;background:linear-gradient(135deg,#E7ECEE,#E9E1E4);color:#526F80}
+.day{border-radius:7px;min-height:51px}
+.day.has-event{background:#E7EDF0;border-color:#AABBC3}
+.notice{border-radius:8px;background:#EEF1F1;color:#526675}
+.form-row{border-color:#E1E5E6}
+.section-label{font-weight:700;letter-spacing:.02em}
+@media(max-width:900px){.sidebar{padding:13px;gap:10px}.nav button{border-radius:7px}}
+
+</style>
+<style>
+/* v3.4 visual refresh: calm, confident, warm-white workspace with blue-grey and berry accents */
+:root{--bg:#F7F6F3;--paper:#FFFFFF;--ink:#344F63;--muted:#687C88;--line:#D9DEDF;--green:#526B7B;--green-soft:#E5ECEF;--gold:#B99A68;--gold-soft:#F3EDE2;--blue:#718A9A;--rose:#9B536D;--rose-soft:#F2E5E9;--rose-light:#C88A91;--shadow:0 8px 26px rgba(52,79,99,.08)}
+body{background:#F7F6F3;color:#344F63;font-family:Inter,"jf open 粉圓","Huninn","Noto Sans TC",sans-serif}
+.sidebar{background:#526B7B!important;border-right:1px solid #435D6E!important;color:#F8FAFA!important}
+.sidebar .brand strong{color:#FFFFFF}.sidebar .brand small,.sidebar .nav-label{color:#D5E0E4}.sidebar .nav button{color:#F1F5F6}.sidebar .nav button.active,.sidebar .nav button:hover{background:#FFFFFF;color:#344F63;box-shadow:0 3px 12px rgba(25,45,58,.12)}
+.main{background:#F7F6F3}.panel,.filter-panel{background:#FFFFFF;border-color:#D9DEDF}.btn.primary{background:#344F63;border-color:#344F63}.btn.primary:hover{background:#456579;border-color:#456579}.filter-pill.active{background:#526B7B;border-color:#526B7B;color:#fff}.chip.gold,.tag-edit span{background:#F2E5E9;color:#8D4E67}.movement-thumb,.video-placeholder,.video-thumb{background:linear-gradient(135deg,#E8EEF0,#F1E5E8);color:#627F90}.tree-course{background:#EEF1F0}.notice{background:#F1F3F1;color:#526B7B}.detail-overlay{background:rgba(39,57,70,.48)}
+.scratch-launcher{position:fixed;right:24px;bottom:24px;z-index:18;border:0;border-radius:999px;padding:13px 18px;background:#344F63;color:#fff;box-shadow:0 8px 24px rgba(52,79,99,.25);font-weight:600;display:flex;align-items:center;gap:9px}.scratch-launcher:hover{background:#456579;transform:translateY(-2px)}.scratch-launcher b{background:#F2E5E9;color:#8D4E67;border-radius:20px;min-width:22px;padding:2px 6px;font-size:11px}.scratch-modal{max-width:760px}.scratch-items{display:grid;gap:9px;margin-top:18px}.scratch-item{display:grid;grid-template-columns:28px 1fr 100px 76px 34px;gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.scratch-item .grip{color:#8A9AA2;cursor:grab}.scratch-item input{min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink)}.scratch-item button{border:0;background:#F2E5E9;color:#8D4E67;border-radius:8px;padding:7px}.scratch-empty{border:1px dashed #BCC9CE;border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:700px){.scratch-item{grid-template-columns:22px 1fr 70px 64px 30px;gap:5px;padding:7px}.scratch-launcher{right:14px;bottom:14px}}
+
+
+/* v3.4 — crisp refinement: preserve the approved palette, sharpen hierarchy and controls */
+:root{
+ --bg:#F7F7F4;--paper:#FCFCFA;--line:#D5DADD;
+ --shadow:0 3px 12px rgba(38,63,80,.055);
+}
+body{background:var(--bg);letter-spacing:.005em;line-height:1.55}
+.sidebar{background:#304B5E;border-right:1px solid #263F50;padding:25px 16px;gap:26px}
+.brand strong{letter-spacing:.14em;font-size:18px}
+.nav{gap:4px}
+.nav button{border-radius:8px;padding:11px 12px;transition:background .14s,color .14s}
+.nav button.active{background:#F4F2EC;color:#263F50;box-shadow:inset 3px 0 0 #A65F55}
+.nav button:hover:not(.active){background:rgba(255,255,255,.10);color:#fff}
+.main{padding:30px clamp(20px,3.6vw,52px)}
+.topline{margin-bottom:25px}
+.page-title{font-size:29px;font-weight:700;letter-spacing:0}
+.eyebrow{letter-spacing:.18em;font-size:10px}
+.panel,.filter-panel{border-radius:12px;box-shadow:none;border-color:#D7DADD;background:#FCFCFA}
+.panel{padding:20px;margin-bottom:16px}
+.filter-panel{padding:15px 18px;margin-bottom:16px}
+.filter-line{padding:8px 0;border-color:#E2E5E5}
+.filter-pill{border-radius:7px;padding:6px 10px;font-size:11px;border-color:#D4DADD;transition:all .12s}
+.filter-pill.active{background:#E7EDF0;border-color:#8299A6;color:#263F50;font-weight:700;box-shadow:inset 0 0 0 1px rgba(48,75,94,.04)}
+.filter-line.single-select .filter-pill.active{background:#304B5E;border-color:#304B5E;color:#fff;box-shadow:none}
+.search,.field input,.field textarea,.field select{border-radius:8px;border-color:#D3D9DC;background:#fff}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#718A9A;box-shadow:0 0 0 2px rgba(113,138,154,.12)}
+.btn{border-radius:8px;padding:9px 12px;border-color:#D1D8DB;font-weight:600;transition:background .12s,border-color .12s,transform .12s}
+.btn:hover{border-color:#8299A6;background:#F1F4F4}
+.btn.primary{background:#304B5E;border-color:#304B5E;box-shadow:none}
+.btn.primary:hover{background:#3B6074;border-color:#3B6074;transform:translateY(-1px)}
+.module-card,.movement-card,.tree-group,.detail-card,.management-card,.student-list,.video-card{border-radius:11px;box-shadow:none;border-color:#D5DADD}
+.module-card{padding:19px;min-height:132px;transition:border-color .14s,background .14s}
+.module-card:hover,.movement-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(38,63,80,.07);border-color:#9AAEB7}
+.movement-thumb{height:132px;background:linear-gradient(135deg,#E7ECEE 0%,#E9E1E4 100%);color:#526F80}
+.movement-info{padding:13px}
+.movement-info strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.chip{border-radius:6px;padding:4px 8px;margin:2px 3px 2px 0;font-weight:600}
+.chip.green{background:#E5ECEF;color:#405E70}
+.chip.gold{background:#F0E3E7;color:#874C68}
+.tag-picker{border-radius:8px}
+.tag-picker .selected-tag{border-radius:6px;font-weight:600}
+.tag-picker-menu{border-radius:9px;box-shadow:0 8px 20px rgba(38,63,80,.12)}
+.detail-modal{border-radius:14px;padding:22px;box-shadow:0 16px 48px rgba(25,42,54,.18)}
+.detail-block{border-radius:10px;box-shadow:none}
+.modal-close,.profile{border-radius:8px}
+.video-thumb{border-radius:7px;background:linear-gradient(135deg,#E7ECEE,#E9E1E4);color:#526F80}
+.day{border-radius:7px;min-height:51px}
+.day.has-event{background:#E7EDF0;border-color:#AABBC3}
+.notice{border-radius:8px;background:#EEF1F1;color:#526675}
+.form-row{border-color:#E1E5E6}
+.section-label{font-weight:700;letter-spacing:.02em}
+@media(max-width:900px){.sidebar{padding:13px;gap:10px}.nav button{border-radius:7px}}
+
+</style>
 <script>
+
+let quickDialogCallback=null;
+function openQuickDialog(title,description='請填寫以下資訊。'){
+ const overlay=document.getElementById('quickDialog');
+ document.getElementById('quickDialogTitle').textContent=title;
+ document.getElementById('quickDialogDescription').textContent=description;
+ const fields=document.getElementById('quickDialogFields');
+ fields.innerHTML='';
+ const labels=title.includes('教練')?['教練姓名','角色','聯絡方式']:title.includes('學員')?['學員姓名','負責教練','課程分類']:title.includes('課程')?['課程名稱','課程簡介','堂數']:title.includes('影片')?['影片名稱或動作名稱','觀看權限']:title.includes('訓練菜單')?['訓練內容','教練筆記']:['分類／標籤名稱','備註'];
+ labels.forEach((label,i)=>{const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('label');l.textContent=label;let input;if(label==='角色'||label==='負責教練'||label==='課程分類'||label==='觀看權限'){input=document.createElement('select');(label==='角色'?['主教練','教練','助教']:label==='負責教練'?['教練 A','教練 B']:label==='課程分類'?['線上課表','一對一肌力','跑姿指導','三鐵訓練']:['僅教練可見','開放學員觀看']).forEach(v=>{const o=document.createElement('option');o.textContent=v;input.appendChild(o)})}else if(label==='訓練內容'||label==='教練筆記'||label==='課程簡介'||label==='備註'){input=document.createElement('textarea');input.placeholder='請輸入'+label}else{input=document.createElement('input');input.placeholder='請輸入'+label;if(label==='堂數')input.type='number'}input.dataset.quickField=label;wrap.append(l,input);fields.appendChild(wrap)});
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');quickDialogCallback=()=>showToast(title+'：已完成示意操作（尚未保存至資料庫）');
+}
+function closeQuickDialog(){const o=document.getElementById('quickDialog');o.classList.remove('open');o.setAttribute('aria-hidden','true')}
+function confirmQuickDialog(){const vals=[...document.querySelectorAll('#quickDialogFields [data-quick-field]')].map(x=>x.value.trim());if(vals.some(v=>!v)){showToast('請先填寫必要欄位');return}if(quickDialogCallback)quickDialogCallback();closeQuickDialog()}
+function showToast(message){const t=document.getElementById('kuangyuToast');t.textContent=message;t.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function saveMovementDraft(){const name=document.querySelector('#movementFormOverlay input[placeholder="輸入動作名稱"]')?.value.trim();if(!name){showToast('請先輸入動作名稱');return}document.getElementById('movementFormOverlay').classList.remove('open');showToast('「'+name+'」已完成表單示意；正式保存功能將於資料串接階段啟用')}
+
 const titles={home:['教練工作平台','訓練知識、課程教材與學員管理'],movements:['動作資料庫','建立、搜尋與整理工作室的訓練動作'],courses:['系統課程','固定團體課程與教學教材'],students:['學員管理','依教練 → 課程分類 → 學員管理'],coaches:['教練管理','教練帳號、角色與團隊權限']};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSubtitle').textContent=titles[id][1];}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.querySelectorAll('input.search:not(#movementSearch)').forEach(input=>input.addEventListener('input',()=>{const q=input.value.trim();showToast(q?'正在搜尋：'+q:'已清除搜尋條件')}));
 const detail=document.getElementById('studentDetail');
-function renderStudent(name,coach,course){detail.innerHTML=`<div class="row between"><div><div class="eyebrow">STUDENT PROFILE</div><h2 style="margin:7px 0 4px">${name}</h2><div class="muted small">${coach}｜${course}（示意）</div></div><button class="btn">編輯基本資料</button></div><div class="form-row"><strong>基本資料</strong><span>個人資訊、聯絡方式、備註（示意）</span></div><div class="panel" style="padding:15px;margin:16px 0"><div class="row between"><h3>訓練日曆</h3><span class="chip gold">教練專用</span></div><div class="row between" style="margin-bottom:10px"><strong>2026 年 12 月</strong><span class="muted small">‹　›</span></div><div class="calendar" id="calendar"><div class="day head">日</div><div class="day head">一</div><div class="day head">二</div><div class="day head">三</div><div class="day head">四</div><div class="day head">五</div><div class="day head">六</div></div><div class="notice" style="margin-top:10px">訓練日曆僅供教練查看與安排。點選有訓練的日期，查看當日課表與教練筆記。</div></div><div class="panel" style="padding:15px"><div class="row between"><h3>訓練參考影片</h3><span class="chip green">學員可授權觀看</span></div><p class="muted small">從動作資料庫選取影片加入此處，並逐支設定學員觀看權限。</p><div class="video-card"><div class="video-thumb">▶</div><div style="flex:1"><strong style="font-size:13px">髖關節穩定訓練（示意）</strong><div class="muted small" style="margin:5px 0">來源：動作資料庫</div><label class="small"><input class="toggle" type="checkbox" checked> 開放學員觀看</label></div></div><button class="btn" style="margin-top:12px" onclick="alert('第一版示意：從動作資料庫選取影片')">＋ 從動作資料庫加入影片</button></div>`;
-const cal=document.getElementById('calendar');for(let d=1;d<=31;d++){const cell=document.createElement('div');cell.className='day'+([9,13,20].includes(d)?' has-event':'');const btn=document.createElement('button');btn.textContent=d;btn.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));cell.classList.add('selected');document.getElementById('dayDetail')?.remove();const box=document.createElement('div');box.id='dayDetail';box.className='notice';box.style.marginTop='12px';box.innerHTML=`<strong>12 月 ${d} 日｜訓練安排</strong><br>當日訓練菜單：由動作資料庫選取並編排。<br>教練筆記：記錄當日觀察與調整。<br><button class="btn" style="margin-top:8px" onclick="alert('第一版示意：編輯當日訓練菜單')">編輯訓練菜單與教練筆記</button>`;document.querySelector('.calendar').parentElement.appendChild(box)};cell.appendChild(btn);cal.appendChild(cell)} }
+function renderStudent(name,coach,course){detail.innerHTML=`<div class="row between"><div><div class="eyebrow">STUDENT PROFILE</div><h2 style="margin:7px 0 4px">${name}</h2><div class="muted small">${coach}｜${course}（示意）</div></div><button class="btn">編輯基本資料</button></div><div class="form-row"><strong>基本資料</strong><span>個人資訊、聯絡方式、備註（示意）</span></div><div class="panel" style="padding:15px;margin:16px 0"><div class="row between"><h3>訓練日曆</h3><span class="chip gold">教練專用</span></div><div class="row between" style="margin-bottom:10px"><strong>2026 年 12 月</strong><span class="muted small">‹　›</span></div><div class="calendar" id="calendar"><div class="day head">日</div><div class="day head">一</div><div class="day head">二</div><div class="day head">三</div><div class="day head">四</div><div class="day head">五</div><div class="day head">六</div></div><div class="notice" style="margin-top:10px">訓練日曆僅供教練查看與安排。點選有訓練的日期，查看當日課表與教練筆記。</div></div><div class="panel" style="padding:15px"><div class="row between"><h3>訓練參考影片</h3><span class="chip green">學員可授權觀看</span></div><p class="muted small">從動作資料庫選取影片加入此處，並逐支設定學員觀看權限。</p><div class="video-card"><div class="video-thumb">▶</div><div style="flex:1"><strong style="font-size:13px">髖關節穩定訓練（示意）</strong><div class="muted small" style="margin:5px 0">來源：動作資料庫</div><label class="small"><input class="toggle" type="checkbox" checked> 開放學員觀看</label></div></div><button class="btn" style="margin-top:12px" onclick="openQuickDialog('從動作資料庫加入影片','選擇要提供給這位學員參考的動作影片，並設定觀看權限。')">＋ 從動作資料庫加入影片</button></div>`;
+const cal=document.getElementById('calendar');for(let d=1;d<=31;d++){const cell=document.createElement('div');cell.className='day'+([9,13,20].includes(d)?' has-event':'');const btn=document.createElement('button');btn.textContent=d;btn.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));cell.classList.add('selected');document.getElementById('dayDetail')?.remove();const box=document.createElement('div');box.id='dayDetail';box.className='notice';box.style.marginTop='12px';box.innerHTML=`<strong>12 月 ${d} 日｜訓練安排</strong><br>當日訓練菜單：由動作資料庫選取並編排。<br>教練筆記：記錄當日觀察與調整。<br><button class="btn" style="margin-top:8px" onclick="openQuickDialog('編輯訓練菜單與教練筆記','在這裡安排當日動作、訓練內容與教練觀察。')">編輯訓練菜單與教練筆記</button>`;document.querySelector('.calendar').parentElement.appendChild(box)};cell.appendChild(btn);cal.appendChild(cell)} }
 document.querySelectorAll('[data-student]').forEach(b=>b.addEventListener('click',()=>renderStudent(b.dataset.student,b.dataset.coach,b.dataset.course)));
+
+// Searchable, multi-select tag dropdowns. Existing labels can be selected; new labels can be created inline.
+const tagLibraries={
+  difficulty:['初階','中階','進階'],
+  body:['上肢','核心','下肢'],
+  sport:['游泳','騎車','跑步'],
+  purpose:['肌力','穩定性','活動度','協調性','平衡能力','彈跳能力'],
+  personal:['髖關節控制','跑步基礎','肩胛控制']
+};
+function initTagPicker(el){
+  const key=el.dataset.tagPicker;
+  const options=tagLibraries[key]||[];
+  const selected=new Set();
+  el.innerHTML='<div class="tag-picker-selected"></div><input type="text" autocomplete="off" placeholder="'+(el.dataset.placeholder||'搜尋或新增標籤')+'"><div class="tag-picker-menu hidden"></div>';
+  const input=el.querySelector('input'), selectedBox=el.querySelector('.tag-picker-selected'), menu=el.querySelector('.tag-picker-menu');
+  function renderSelected(){selectedBox.innerHTML='';selected.forEach(tag=>{const chip=document.createElement('span');chip.className='selected-tag';chip.textContent=tag;const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','移除'+tag);remove.textContent='×';remove.onclick=()=>{selected.delete(tag);renderSelected();renderMenu()};chip.appendChild(remove);selectedBox.appendChild(chip)})}
+  function renderMenu(){const q=input.value.trim().toLowerCase();menu.innerHTML='';const matches=options.filter(t=>t.toLowerCase().includes(q)&&!selected.has(t));matches.forEach(tag=>{const b=document.createElement('button');b.type='button';b.className='tag-picker-option';b.textContent=tag;b.onclick=()=>{selected.add(tag);input.value='';renderSelected();renderMenu();input.focus()};menu.appendChild(b)});const exact=options.some(t=>t.toLowerCase()===q);if(q&&!exact&&!selected.has(input.value.trim())){const b=document.createElement('button');b.type='button';b.className='tag-picker-option tag-picker-create';b.textContent='＋ 新增標籤「'+input.value.trim()+'」';b.onclick=()=>{const value=input.value.trim();if(!value)return;options.push(value);selected.add(value);input.value='';renderSelected();renderMenu();input.focus()};menu.appendChild(b)}if(!matches.length&&(!q||exact)&&!menu.children.length){const hint=document.createElement('div');hint.className='tag-picker-hint';hint.textContent='沒有其他可選標籤';menu.appendChild(hint)}menu.classList.remove('hidden')}
+  input.addEventListener('focus',renderMenu);input.addEventListener('input',renderMenu);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const create=menu.querySelector('.tag-picker-create');if(create)create.click();else{const first=menu.querySelector('.tag-picker-option');if(first)first.click()}}else if(e.key==='Backspace'&&!input.value&&selected.size){selected.delete([...selected].pop());renderSelected()}});
+  document.addEventListener('click',e=>{if(!el.contains(e.target))menu.classList.add('hidden')});
+}
+document.querySelectorAll('.tag-picker').forEach(initTagPicker);
+
 // Simple drag reorder for movement cards.
 let dragged=null;document.querySelectorAll('.movement-card').forEach(card=>{card.addEventListener('dragstart',()=>{dragged=card;card.style.opacity='.45'});card.addEventListener('dragend',()=>{card.style.opacity='1';dragged=null});card.addEventListener('dragover',e=>e.preventDefault());card.addEventListener('drop',e=>{e.preventDefault();if(dragged&&dragged!==card){const grid=document.getElementById('movementGrid');const cards=[...grid.children];const a=cards.indexOf(dragged),b=cards.indexOf(card);grid.insertBefore(dragged,a<b?card:card.nextSibling)}})});
 
@@ -111,7 +368,70 @@ function hideMovementPanels(){document.getElementById('movementCategories').clas
 function openMovementForm(){document.getElementById('movementFormOverlay').classList.add('open')}
 function openMovementDetail(name){document.getElementById('movementDetailTitle').textContent=name;document.getElementById('movementDetailOverlay').classList.add('open')}
 function filterMovementCards(){const q=document.getElementById('movementSearch').value.trim().toLowerCase();document.querySelectorAll('#movementGrid .movement-card').forEach(c=>c.classList.toggle('hidden',!c.dataset.name.toLowerCase().includes(q)))}
-document.querySelectorAll('.filter-pill').forEach(b=>b.addEventListener('click',()=>{const siblings=[...b.parentElement.querySelectorAll('.filter-pill')];if(siblings.includes(b)&&b.textContent==='全部'){siblings.forEach(x=>x.classList.remove('active'));b.classList.add('active')}else b.classList.toggle('active')}));
+document.querySelectorAll('.filter-line .filter-options').forEach(group=>{
+  const line=group.closest('.filter-line');
+  const pills=[...group.querySelectorAll('.filter-pill')];
+  const allPill=pills.find(p=>p.textContent.trim()==='全部');
+  const singleSelect=line?.classList.contains('single-select');
+  pills.forEach(pill=>pill.addEventListener('click',()=>{
+    if(singleSelect){
+      // 單選：每列只能有一個狀態；選擇其他項目時自動取消原選項。
+      pills.forEach(p=>p.classList.toggle('active',p===pill));
+      return;
+    }
+    // 多選：訓練目的、我的標籤可同時選取；「全部」為獨立狀態。
+    if(pill===allPill){
+      pills.forEach(p=>p.classList.remove('active'));
+      allPill.classList.add('active');
+      return;
+    }
+    pill.classList.toggle('active');
+    if(pill.classList.contains('active')){
+      allPill?.classList.remove('active');
+    }else{
+      const hasSpecificSelection=pills.some(p=>p!==allPill&&p.classList.contains('active'));
+      if(!hasSpecificSelection) allPill?.classList.add('active');
+    }
+  }));
+});
+
+// Temporary training-plan scratchpad (front-end prototype; not persisted yet)
+const scratchpad=[];
+const scratchDefaults={"站姿髖外展":{sets:3,reps:"12 次",note:""},"90/90 髖關節轉換":{sets:3,reps:"10 次",note:""},"四足跪姿髖伸展":{sets:2,reps:"12 次",note:""}};
+function addToScratchpad(name){if(scratchpad.some(x=>x.name===name)){showToast('「'+name+'」已在臨時編排中');openScratchpad();return}const d=scratchDefaults[name]||{sets:3,reps:"10 次",note:""};scratchpad.push({id:Date.now()+Math.random(),name,sets:d.sets,reps:d.reps,note:d.note});renderScratchpad();showToast('已加入臨時編排：'+name)}
+function renderScratchpad(){const box=document.getElementById('scratchItems');if(!box)return;document.getElementById('scratchCount').textContent=scratchpad.length;if(!scratchpad.length){box.innerHTML='<div class="scratch-empty">記事本目前是空的<br><span class="small">回到動作資料庫，按「加入臨時編排」即可開始整理。</span></div>';return}box.innerHTML=scratchpad.map((x,i)=>`<div class="scratch-item" draggable="true" data-scratch-id="${x.id}"><span class="grip">⠿</span><div><strong>${i+1}. ${escapeScratch(x.name)}</strong><input aria-label="動作備註" placeholder="動作備註（選填）" value="${escapeScratch(x.note)}" onchange="updateScratch(${x.id},'note',this.value)" style="margin-top:6px"></div><label class="small">組數<input type="number" min="1" value="${x.sets}" onchange="updateScratch(${x.id},'sets',this.value)"></label><label class="small">次數／時間<input value="${escapeScratch(x.reps)}" onchange="updateScratch(${x.id},'reps',this.value)"></label><button type="button" aria-label="移除動作" onclick="removeScratch(${x.id})">×</button></div>`).join('');wireScratchDrag()}
+function escapeScratch(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateScratch(id,key,value){const item=scratchpad.find(x=>x.id==id);if(item)item[key]=key==='sets'?Math.max(1,Number(value)||1):value}
+function removeScratch(id){const i=scratchpad.findIndex(x=>x.id==id);if(i>=0)scratchpad.splice(i,1);renderScratchpad()}
+function clearScratchpad(){if(!scratchpad.length)return; if(confirm('確定清空目前的臨時編排？')){scratchpad.length=0;document.getElementById('scratchNote').value='';renderScratchpad()}}
+function openScratchpad(){renderScratchpad();document.getElementById('scratchpadOverlay').classList.add('open')}
+function closeScratchpad(){document.getElementById('scratchpadOverlay').classList.remove('open')}
+function openScratchSave(){if(!scratchpad.length){showToast('請先加入至少一個動作');return}document.getElementById('scratchpadOverlay').classList.remove('open');document.getElementById('scratchSaveOverlay').classList.add('open');updateScratchStudents()}
+function closeScratchSave(){document.getElementById('scratchSaveOverlay').classList.remove('open');document.getElementById('scratchpadOverlay').classList.add('open')}
+function updateScratchStudents(){const coach=document.getElementById('scratchCoach').value;const students=coach==='教練 A'?['學員 A','學員 B','學員 C']:['學員 D','學員 E','學員 F'];document.getElementById('scratchStudent').innerHTML=students.map(x=>`<option>${x}</option>`).join('')}
+function saveScratchPlan(){const coach=document.getElementById('scratchCoach').value,student=document.getElementById('scratchStudent').value,date=document.getElementById('scratchDate').value,title=document.getElementById('scratchTitle').value.trim();if(!date||!title){showToast('請填寫訓練日期與訓練名稱');return}const summary=scratchpad.map((x,i)=>`${i+1}. ${x.name}｜${x.sets} 組 × ${x.reps}${x.note?'｜'+x.note:''}`).join('\n');const plan={coach,student,date,title,items:summary,note:document.getElementById('scratchCoachNote').value,temporaryNote:document.getElementById('scratchNote').value};window.__lastScratchPlan=plan;document.getElementById('scratchSaveOverlay').classList.remove('open');scratchpad.length=0;renderScratchpad();showToast(`已建立「${title}」的示意訓練安排：${student}｜${date}（尚未永久保存）`);}
+function wireScratchDrag(){let from=null;document.querySelectorAll('.scratch-item').forEach(el=>{el.addEventListener('dragstart',()=>{from=el;el.style.opacity='.45'});el.addEventListener('dragend',()=>{el.style.opacity='1';from=null});el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();if(!from||from===el)return;const a=scratchpad.findIndex(x=>x.id==from.dataset.scratchId),b=scratchpad.findIndex(x=>x.id==el.dataset.scratchId);const [m]=scratchpad.splice(a,1);scratchpad.splice(b,0,m);renderScratchpad()})})}
+renderScratchpad();
+
+// Ensure every visible button has an intentional interaction in this UI prototype.
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.closest('#quickDialog'))return;
+ if(b.hasAttribute('onclick')||b.hasAttribute('data-page')||b.hasAttribute('data-student')||b.classList.contains('filter-pill'))return;
+ const label=b.textContent.trim().replace(/\s+/g,' ');
+ if(label.includes('新增總分類'))openQuickDialog('新增系統總分類／標籤','建立由系統管理者維護的共用分類或標籤。');
+ else if(label.includes('新增個人分類'))openQuickDialog('新增個人分類／標籤','建立只屬於目前教練的個人分類或標籤。');
+ else if(label.includes('從總分類加入'))openQuickDialog('從總分類加入','選擇要加入個人工作空間的系統標籤。');
+ else if(label.includes('新增主要影片'))openQuickDialog('新增動作影片','輸入影片名稱或影片連結，並指定主要影片或補充影片。');
+ else if(label.includes('個人收藏')){b.classList.toggle('soft');showToast(b.classList.contains('soft')?'已加入個人收藏':'已取消收藏')}
+ else if(label.includes('加入臨時編排'))showToast('請從動作卡片加入臨時編排');
+ else if(label.includes('編輯動作')){closeQuickDialog();openMovementForm();showToast('已開啟動作編輯表單（示意資料）')}
+ else if(label.includes('編輯基本資料'))openQuickDialog('編輯學員基本資料','修改學員的基本資料與聯絡方式。');
+ else if(label.includes('儲存'))showToast('已完成目前表單的示意操作');
+ else if(label.includes('編輯'))openQuickDialog(label,'編輯此區塊的內容。');
+ else showToast(label+'：已開啟操作入口');
+});
+
 </script>
 </body>
 </html>
