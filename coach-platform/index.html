@@ -10,6 +10,22 @@
 
 /* Movement library UI v2 */
 .movement-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.filter-panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}.filter-line{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #E3E4DF}.filter-line:last-child{border:0}.filter-name{font-size:12px;color:var(--muted);padding-top:5px}.filter-options{display:flex;flex-wrap:wrap;gap:6px}.filter-pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 11px;font-size:11px;color:#526675}.filter-pill.active{background:#DCE5E6;border-color:#9CB7C3;color:#263F50}.movement-card{position:relative;transition:.15s}.movement-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.movement-thumb{height:145px;position:relative;background:linear-gradient(135deg,#E2E9E8,#F0E1E5);color:#7896A2}.movement-thumb small{position:absolute;bottom:9px;left:10px;font-size:10px;background:#ffffffd9;padding:5px 8px;border-radius:20px}.movement-info{padding:14px}.movement-meta{font-size:11px;color:var(--muted);margin:7px 0 10px}.movement-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.movement-actions .btn{padding:7px 9px;font-size:11px}.card-grip{position:absolute;right:10px;top:10px;background:#ffffffdc;border-radius:8px;padding:5px 8px;color:#7896A2;font-size:13px}.library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.library-heading h2{margin:0 0 5px;font-size:19px}.library-heading p{margin:0;color:var(--muted);font-size:12px}.detail-overlay{position:fixed;inset:0;background:#263F5080;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.detail-overlay.open{display:flex}.detail-modal{background:var(--paper);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #263F5040}.detail-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.detail-content{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.detail-block{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.detail-block h3{margin:0 0 10px;font-size:13px}.video-placeholder{height:180px;border-radius:11px;background:linear-gradient(135deg,#E2E9E8,#F0E1E5);display:grid;place-items:center;color:#7896A2;font-size:30px}.modal-close{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 11px}.management-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.management-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.management-card h3{margin:0 0 10px}.tag-edit{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag-edit span{background:var(--rose-soft);color:#874C68;border-radius:20px;padding:6px 10px;font-size:11px}.detail-note{font-size:12px;color:#526675;line-height:1.7}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);width:100%}.field textarea{min-height:82px;resize:vertical}
+
+
+/* v3.5 system course workspace */
+.course-detail-layout{display:grid;grid-template-columns:minmax(220px, .72fr) minmax(0,1.5fr);gap:14px;align-items:start}
+.lesson-list{display:grid;gap:6px}
+.lesson-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:#F4F6F5;color:var(--ink);padding:11px;border-radius:8px}
+.lesson-item:hover{border-color:#9AAEB7;background:#EDF1F1}
+.lesson-item.active{background:#E8EDF0;border-color:#8299A6;font-weight:700}
+.lesson-number{font-size:11px;color:var(--muted);min-width:24px}
+.lesson-preview{min-height:360px}
+.lesson-preview h3{margin:0 0 8px}
+.lesson-preview-section{padding:13px 0;border-bottom:1px solid var(--line)}
+.lesson-preview-section:last-child{border-bottom:0}
+.cohort-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.cohort-card{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fff}
+@media(max-width:760px){.course-detail-layout,.cohort-list{grid-template-columns:1fr}}
 @media(max-width:700px){.filter-line{grid-template-columns:1fr;gap:5px}.detail-content,.management-grid,.form-grid{grid-template-columns:1fr}.detail-modal{padding:16px}}
 
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:14px;gap:12px}.brand{display:flex;align-items:baseline;gap:10px}.brand small{margin:0}.nav{display:flex;overflow:auto}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;padding:10px}.main{padding:22px 15px}.student-layout{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -143,14 +159,66 @@ body{background:var(--bg);letter-spacing:.005em;line-height:1.55}
     </section>
 
     <section id="courses" class="page hidden">
-      <div class="toolbar"><input class="search" placeholder="搜尋課程系列"><button class="btn primary" onclick="openQuickDialog('建立課程系列','輸入課程系列名稱、課程簡介與預計堂數。')">＋ 建立課程系列</button></div>
-      <div class="grid grid-2">
-        <div class="panel searchable-card" data-search-text="基礎跑姿課"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎跑姿課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">12 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="openQuickDialog('課程堂次','這裡可以查看堂次、編輯教案，並從動作資料庫加入動作。')">查看課程堂次 →</button></div>
-        <div class="panel searchable-card" data-search-text="基礎跑姿課"><div class="eyebrow">COURSE SERIES</div><h2 style="margin-top:8px">基礎協調課</h2><p class="muted small">固定團體課程教材系列</p><div class="tag-row"><span class="chip">教材版本 V1</span><span class="chip">6 堂（示意）</span></div><button class="btn" style="margin-top:15px" onclick="openQuickDialog('課程堂次','這裡可以查看堂次、編輯教案，並從動作資料庫加入動作。')">查看課程堂次 →</button></div>
+      <div id="courseSeriesView">
+        <div class="library-heading">
+          <div><h2>課程系列</h2><p>管理固定團體課程、教材版本與每期開班。</p></div>
+          <button class="btn primary" type="button" onclick="openCourseSeriesForm()">＋ 建立課程系列</button>
+        </div>
+        <div class="toolbar"><input class="search" id="courseSearch" placeholder="搜尋課程系列名稱" oninput="filterCourseSeries()"><button class="btn" type="button" onclick="showToast('課程系列篩選')">篩選</button></div>
+        <div class="grid grid-2" id="courseSeriesGrid">
+          <article class="panel course-series-card" data-course-name="基礎跑姿課">
+            <div class="row between"><span class="eyebrow">COURSE SERIES</span><span class="chip">教材 V1</span></div>
+            <h2 style="margin:12px 0 5px">基礎跑姿課</h2><p class="muted small">建立跑步動作基礎、身體控制與跑姿整合。</p>
+            <div class="tag-row"><span class="chip">12 堂</span><span class="chip green">固定團體課程</span></div>
+            <div class="row between" style="margin-top:18px"><span class="muted small">教材堂次：12 堂</span><button class="btn primary" type="button" onclick="openCourseSeries('基礎跑姿課')">管理課程 →</button></div>
+          </article>
+          <article class="panel course-series-card" data-course-name="基礎協調課">
+            <div class="row between"><span class="eyebrow">COURSE SERIES</span><span class="chip">教材 V1</span></div>
+            <h2 style="margin:12px 0 5px">基礎協調課</h2><p class="muted small">建立身體協調、節奏控制與動作整合能力。</p>
+            <div class="tag-row"><span class="chip">6 堂</span><span class="chip green">固定團體課程</span></div>
+            <div class="row between" style="margin-top:18px"><span class="muted small">教材堂次：6 堂</span><button class="btn primary" type="button" onclick="openCourseSeries('基礎協調課')">管理課程 →</button></div>
+          </article>
+          <article class="panel course-series-card" data-course-name="泳姿調整課">
+            <div class="row between"><span class="eyebrow">COURSE SERIES</span><span class="chip">教材 V1</span></div>
+            <h2 style="margin:12px 0 5px">泳姿調整課</h2><p class="muted small">針對游泳技術、身體位置與划水動作進行教學。</p>
+            <div class="tag-row"><span class="chip">8 堂</span><span class="chip green">固定團體課程</span></div>
+            <div class="row between" style="margin-top:18px"><span class="muted small">教材堂次：8 堂</span><button class="btn primary" type="button" onclick="openCourseSeries('泳姿調整課')">管理課程 →</button></div>
+          </article>
+        </div>
+        <div class="notice">課程系列保存標準教材；每一期開班引用指定教材版本，實際授課日期、調整與課後反思另外記錄。</div>
       </div>
-      <div class="notice">完整教案與精簡執行版共用同一份教材；每期開班引用指定教材版本，實際授課紀錄獨立保存。</div>
+
+      <div id="courseDetailView" class="hidden">
+        <div class="row between" style="margin-bottom:18px;flex-wrap:wrap">
+          <button class="btn" type="button" onclick="backToCourseSeries()">← 返回課程系列</button>
+          <div class="row"><button class="btn" type="button" onclick="openCourseSeriesForm(true)">編輯系列資料</button><button class="btn primary" type="button" onclick="openCohortForm()">＋ 建立新一期</button></div>
+        </div>
+        <div class="panel">
+          <div class="row between"><div><div class="eyebrow">COURSE SERIES</div><h2 id="courseDetailTitle" style="font-size:23px;margin:8px 0">基礎跑姿課</h2><p id="courseDetailDesc" class="muted small">課程系列簡介</p></div><span class="chip">標準教材</span></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="chip green" id="courseLessonCount">12 堂教材</span><span class="chip">目前版本 V1</span></div>
+        </div>
+        <div class="row between" style="margin:18px 0 12px;flex-wrap:wrap"><h2 style="font-size:17px;margin:0">教材堂次</h2><button class="btn primary" type="button" onclick="openLessonEditor()">＋ 新增堂次</button></div>
+        <div class="course-detail-layout">
+          <div class="panel" style="padding:12px">
+            <div class="row between" style="padding:5px 7px 12px"><strong>堂次列表</strong><span class="muted small">選擇堂次查看教案</span></div>
+            <div id="lessonList" class="lesson-list"></div>
+          </div>
+          <div id="lessonPreview" class="panel lesson-preview">
+            <div class="empty">請選擇左側堂次，查看完整教案內容。</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="row between"><div><h2 style="margin:0 0 5px">開班紀錄</h2><p class="muted small">每一期引用教材版本，並獨立記錄實際授課狀況。</p></div><button class="btn" type="button" onclick="openCohortForm()">＋ 建立新一期</button></div>
+          <div id="cohortList" class="cohort-list"><div class="empty">目前尚無開班紀錄。</div></div>
+        </div>
+      </div>
     </section>
 
+    <div id="courseSeriesOverlay" class="detail-overlay" onclick="if(event.target===this)closeCourseModal('courseSeriesOverlay')"><div class="detail-modal" style="max-width:650px"><div class="detail-header"><div><div class="eyebrow">COURSE SERIES</div><h2 id="courseSeriesFormTitle" style="margin:7px 0">建立課程系列</h2></div><button class="modal-close" type="button" onclick="closeCourseModal('courseSeriesOverlay')">✕ 關閉</button></div><div class="form-grid" style="margin-top:18px"><div class="field"><label>課程系列名稱</label><input id="courseSeriesName" placeholder="例如：基礎跑姿課"></div><div class="field"><label>預計堂數</label><input id="courseSeriesLessons" type="number" min="1" placeholder="例如：12"></div></div><div class="field"><label>課程簡介</label><textarea id="courseSeriesDescription" placeholder="介紹課程目標、適合對象與教學方向"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" type="button" onclick="closeCourseModal('courseSeriesOverlay')">取消</button><button class="btn primary" type="button" onclick="saveCourseSeries()">儲存系列</button></div></div></div>
+
+    <div id="lessonEditorOverlay" class="detail-overlay" onclick="if(event.target===this)closeCourseModal('lessonEditorOverlay')"><div class="detail-modal" style="max-width:820px"><div class="detail-header"><div><div class="eyebrow">LESSON EDITOR</div><h2 id="lessonEditorTitle" style="margin:7px 0">新增堂次教案</h2></div><button class="modal-close" type="button" onclick="closeCourseModal('lessonEditorOverlay')">✕ 關閉</button></div><div class="form-grid" style="margin-top:18px"><div class="field"><label>堂次名稱</label><input id="lessonName" placeholder="例如：支撐與推蹬"></div><div class="field"><label>課程主題</label><input id="lessonTheme" placeholder="輸入本堂課主題"></div></div><div class="field"><label>教學目標</label><textarea id="lessonObjective" placeholder="本堂課希望學員建立的能力"></textarea></div><div class="field"><label>教案流程與動作安排</label><textarea id="lessonContent" style="min-height:150px" placeholder="暖身、動作分解、動作整合、專項應用……"></textarea></div><div class="form-grid"><div class="field"><label>教學口令與提醒</label><textarea id="lessonCues" placeholder="教學口令、常見錯誤與提醒"></textarea></div><div class="field"><label>教練備課筆記</label><textarea id="lessonNotes" placeholder="備課想法與教學觀察"></textarea></div></div><div class="row" style="justify-content:flex-end"><button class="btn" type="button" onclick="closeCourseModal('lessonEditorOverlay')">取消</button><button class="btn primary" type="button" onclick="saveLesson()">儲存教案</button></div></div></div>
+
+    <div id="cohortOverlay" class="detail-overlay" onclick="if(event.target===this)closeCourseModal('cohortOverlay')"><div class="detail-modal" style="max-width:620px"><div class="detail-header"><div><div class="eyebrow">COURSE COHORT</div><h2 style="margin:7px 0">建立新一期</h2></div><button class="modal-close" type="button" onclick="closeCourseModal('cohortOverlay')">✕ 關閉</button></div><p class="muted small">選擇本期要引用的標準教材版本，之後每次授課再記錄實際日期與調整。</p><div class="form-grid"><div class="field"><label>期別名稱</label><input id="cohortName" placeholder="例如：2027 春季班"></div><div class="field"><label>教材版本</label><select id="cohortVersion"><option>V1</option><option>V2</option></select></div><div class="field"><label>開班日期</label><input id="cohortStart" type="date"></div><div class="field"><label>預計堂數</label><input id="cohortLessons" type="number" min="1" placeholder="依課程系列"></div></div><div class="field"><label>開班備註</label><textarea id="cohortNotes" placeholder="本期課程備註（選填）"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" type="button" onclick="closeCourseModal('cohortOverlay')">取消</button><button class="btn primary" type="button" onclick="saveCohort()">建立開班</button></div></div></div>
     <section id="students" class="page hidden">
       <div class="toolbar"><input class="search" placeholder="搜尋教練或學員姓名"><button class="btn primary" onclick="openQuickDialog('新增學員','輸入學員姓名，選擇負責教練與課程分類。')">＋ 新增學員</button></div>
       <div class="student-layout">
@@ -339,7 +407,28 @@ function renderStudent(name,coach,course){detail.innerHTML=`<div class="row betw
 const cal=document.getElementById('calendar');for(let d=1;d<=31;d++){const cell=document.createElement('div');cell.className='day'+([9,13,20].includes(d)?' has-event':'');const btn=document.createElement('button');btn.textContent=d;btn.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('selected'));cell.classList.add('selected');document.getElementById('dayDetail')?.remove();const box=document.createElement('div');box.id='dayDetail';box.className='notice';box.style.marginTop='12px';box.innerHTML=`<strong>12 月 ${d} 日｜訓練安排</strong><br>當日訓練菜單：由動作資料庫選取並編排。<br>教練筆記：記錄當日觀察與調整。<br><button class="btn" style="margin-top:8px" onclick="openQuickDialog('編輯訓練菜單與教練筆記','在這裡安排當日動作、訓練內容與教練觀察。')">編輯訓練菜單與教練筆記</button>`;document.querySelector('.calendar').parentElement.appendChild(box)};cell.appendChild(btn);cal.appendChild(cell)} }
 document.querySelectorAll('[data-student]').forEach(b=>b.addEventListener('click',()=>renderStudent(b.dataset.student,b.dataset.coach,b.dataset.course)));
 
-// Searchable, multi-select tag dropdowns. Existing labels can be selected; new labels can be created inline.
+
+// System course UI state (front-end prototype only; no persistent storage yet)
+const courseStore={
+ '基礎跑姿課':{description:'建立跑步動作基礎、身體控制與跑姿整合。',lessons:12,items:[],cohorts:[]},
+ '基礎協調課':{description:'建立身體協調、節奏控制與動作整合能力。',lessons:6,items:[],cohorts:[]},
+ '泳姿調整課':{description:'針對游泳技術、身體位置與划水動作進行教學。',lessons:8,items:[],cohorts:[]}
+};
+let currentCourseName='基礎跑姿課',editingLessonIndex=null,selectedLessonIndex=0;
+function openCourseSeries(name){currentCourseName=name;const c=courseStore[name];document.getElementById('courseSeriesView').classList.add('hidden');document.getElementById('courseDetailView').classList.remove('hidden');document.getElementById('courseDetailTitle').textContent=name;document.getElementById('courseDetailDesc').textContent=c.description;document.getElementById('courseLessonCount').textContent=c.lessons+' 堂教材';renderLessonList();renderCohorts();if(c.items.length)selectLesson(0);else document.getElementById('lessonPreview').innerHTML='<div class="empty">尚未建立堂次教案。<br><span class="small">可以先新增堂次，再逐步編排完整教材。</span></div>'}
+function backToCourseSeries(){document.getElementById('courseDetailView').classList.add('hidden');document.getElementById('courseSeriesView').classList.remove('hidden')}
+function closeCourseModal(id){document.getElementById(id).classList.remove('open')}
+function openCourseSeriesForm(edit=false){document.getElementById('courseSeriesFormTitle').textContent=edit?'編輯課程系列':'建立課程系列';if(edit){const c=courseStore[currentCourseName];document.getElementById('courseSeriesName').value=currentCourseName;document.getElementById('courseSeriesLessons').value=c.lessons;document.getElementById('courseSeriesDescription').value=c.description}else{document.getElementById('courseSeriesName').value='';document.getElementById('courseSeriesLessons').value='';document.getElementById('courseSeriesDescription').value=''}document.getElementById('courseSeriesOverlay').classList.add('open')}
+function saveCourseSeries(){const name=document.getElementById('courseSeriesName').value.trim(),lessons=Number(document.getElementById('courseSeriesLessons').value),desc=document.getElementById('courseSeriesDescription').value.trim();if(!name||!lessons){showToast('請填寫課程名稱與預計堂數');return}courseStore[name]=courseStore[name]||{items:[],cohorts:[]};courseStore[name].lessons=lessons;courseStore[name].description=desc;const card=document.createElement('article');card.className='panel course-series-card';card.dataset.courseName=name;card.innerHTML=`<div class="row between"><span class="eyebrow">COURSE SERIES</span><span class="chip">教材 V1</span></div><h2 style="margin:12px 0 5px">${escapeScratch(name)}</h2><p class="muted small">${escapeScratch(desc)}</p><div class="tag-row"><span class="chip">${lessons} 堂</span><span class="chip green">固定團體課程</span></div><div class="row between" style="margin-top:18px"><span class="muted small">教材堂次：${lessons} 堂</span><button class="btn primary" type="button" onclick="openCourseSeries('${escapeScratch(name).replace(/'/g,"\\'")}')">管理課程 →</button></div>`;const existing=[...document.querySelectorAll('.course-series-card')].find(x=>x.dataset.courseName===name);if(existing)existing.replaceWith(card);else document.getElementById('courseSeriesGrid').appendChild(card);closeCourseModal('courseSeriesOverlay');showToast('課程系列已加入目前畫面（尚未永久保存）');if(!document.getElementById('courseDetailView').classList.contains('hidden'))openCourseSeries(name)}
+function filterCourseSeries(){const q=document.getElementById('courseSearch').value.trim().toLowerCase();document.querySelectorAll('.course-series-card').forEach(c=>c.classList.toggle('hidden',!c.dataset.courseName.toLowerCase().includes(q)))}
+function renderLessonList(){const c=courseStore[currentCourseName],box=document.getElementById('lessonList');const count=Math.max(c.lessons,c.items.length);let out='';for(let i=0;i<count;i++){const item=c.items[i];out+=`<button type="button" class="lesson-item ${i===selectedLessonIndex?'active':''}" onclick="selectLesson(${i})"><span class="lesson-number">${String(i+1).padStart(2,'0')}</span><span>${escapeScratch(item?.name||'第 '+(i+1)+' 堂')}</span></button>`}box.innerHTML=out}
+function selectLesson(index){selectedLessonIndex=index;renderLessonList();const item=courseStore[currentCourseName].items[index];const preview=document.getElementById('lessonPreview');if(!item){preview.innerHTML=`<div class="eyebrow">LESSON ${String(index+1).padStart(2,'0')}</div><h2 style="margin:8px 0">第 ${index+1} 堂</h2><p class="muted small">尚未建立完整教案。</p><button class="btn primary" type="button" onclick="openLessonEditor(${index})">建立本堂教案</button>`;return}preview.innerHTML=`<div class="row between"><div><div class="eyebrow">LESSON ${String(index+1).padStart(2,'0')}</div><h2 style="margin:8px 0">${escapeScratch(item.name)}</h2></div><button class="btn" type="button" onclick="openLessonEditor(${index})">編輯教案</button></div><div class="lesson-preview-section"><h3>課程主題</h3><div class="detail-note">${escapeScratch(item.theme||'尚未填寫')}</div></div><div class="lesson-preview-section"><h3>教學目標</h3><div class="detail-note">${escapeScratch(item.objective||'尚未填寫')}</div></div><div class="lesson-preview-section"><h3>教案流程與動作安排</h3><div class="detail-note" style="white-space:pre-wrap">${escapeScratch(item.content||'尚未填寫')}</div></div><div class="lesson-preview-section"><h3>教學口令與提醒</h3><div class="detail-note" style="white-space:pre-wrap">${escapeScratch(item.cues||'尚未填寫')}</div></div><div class="lesson-preview-section"><h3>教練備課筆記</h3><div class="detail-note" style="white-space:pre-wrap">${escapeScratch(item.notes||'尚未填寫')}</div></div>`}
+function openLessonEditor(index){editingLessonIndex=Number.isInteger(index)?index:null;const item=editingLessonIndex!==null?courseStore[currentCourseName].items[editingLessonIndex]:null;document.getElementById('lessonEditorTitle').textContent=item?'編輯堂次教案':'新增堂次教案';document.getElementById('lessonName').value=item?.name||'';document.getElementById('lessonTheme').value=item?.theme||'';document.getElementById('lessonObjective').value=item?.objective||'';document.getElementById('lessonContent').value=item?.content||'';document.getElementById('lessonCues').value=item?.cues||'';document.getElementById('lessonNotes').value=item?.notes||'';document.getElementById('lessonEditorOverlay').classList.add('open')}
+function saveLesson(){const name=document.getElementById('lessonName').value.trim();if(!name){showToast('請輸入堂次名稱');return}const item={name,theme:document.getElementById('lessonTheme').value,objective:document.getElementById('lessonObjective').value,content:document.getElementById('lessonContent').value,cues:document.getElementById('lessonCues').value,notes:document.getElementById('lessonNotes').value};const c=courseStore[currentCourseName];if(editingLessonIndex!==null)c.items[editingLessonIndex]=item;else{c.items.push(item);if(c.items.length>c.lessons)c.lessons=c.items.length;selectedLessonIndex=c.items.length-1}closeCourseModal('lessonEditorOverlay');document.getElementById('courseLessonCount').textContent=c.lessons+' 堂教材';renderLessonList();selectLesson(selectedLessonIndex);showToast('教案已更新目前畫面（尚未永久保存）')}
+function openCohortForm(){document.getElementById('cohortLessons').value=courseStore[currentCourseName].lessons;document.getElementById('cohortName').value='';document.getElementById('cohortStart').value='';document.getElementById('cohortNotes').value='';document.getElementById('cohortOverlay').classList.add('open')}
+function saveCohort(){const name=document.getElementById('cohortName').value.trim();if(!name){showToast('請輸入期別名稱');return}const c=courseStore[currentCourseName];c.cohorts.push({name,version:document.getElementById('cohortVersion').value,start:document.getElementById('cohortStart').value,lessons:document.getElementById('cohortLessons').value,notes:document.getElementById('cohortNotes').value});closeCourseModal('cohortOverlay');renderCohorts();showToast('開班紀錄已加入目前畫面（尚未永久保存）')}
+function renderCohorts(){const box=document.getElementById('cohortList'),items=courseStore[currentCourseName].cohorts;if(!items.length){box.innerHTML='<div class="empty">目前尚無開班紀錄。</div>';return}box.innerHTML=items.map(x=>`<div class="cohort-card"><div class="row between"><strong>${escapeScratch(x.name)}</strong><span class="chip">${escapeScratch(x.version)}</span></div><p class="muted small">${escapeScratch(x.start||'尚未設定開班日期')}｜${escapeScratch(x.lessons)} 堂</p><p class="muted small">${escapeScratch(x.notes||'')}</p></div>`).join('')}
+\n// Searchable, multi-select tag dropdowns. Existing labels can be selected; new labels can be created inline.
 const tagLibraries={
   difficulty:['初階','中階','進階'],
   body:['上肢','核心','下肢'],
